@@ -1,0 +1,29 @@
+
+# Subscription Period
+
+Subscription Period schema.
+
+## Enumeration
+
+`SubscriptionPeriod`
+
+## Fields
+
+| Name |
+|  --- |
+| `Daily` |
+| `Weekly` |
+| `Biweekly` |
+| `Monthly` |
+| `Quarterly` |
+| `Semiannually` |
+| `Annually` |
+
+## Example
+
+```ts
+import { SubscriptionPeriod } from 'univapay-client-sdk';
+
+const subscriptionPeriod = SubscriptionPeriod.Annually;
+```
+

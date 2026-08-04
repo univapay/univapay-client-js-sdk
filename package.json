@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "dist/cjs/index.js",
+  "typings": "dist/cjs/types/index.d.ts",
+  "module": "dist/esm/index.js",
+  "files": [
+    "dist",
+    "src",
+    "test"
+  ],
+  "engines": {
+    "node": ">=14.17.0"
+  },
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.esm.json & tsc -p tsconfig.cjs.json && node ./scripts/split-package-json.mjs",
+    "prepare": "rimraf dist && tsc -p tsconfig.esm.json & tsc -p tsconfig.cjs.json && node ./scripts/split-package-json.mjs",
+    "test": "jest --passWithNoTests",
+    "test:coverage": "jest --coverage --passWithNoTests",
+    "lint": "eslint **/*.ts --ignore-path .eslintignore",
+    "lint:fix": "eslint **/*.ts --ignore-path .eslintignore --fix"
+  },
+  "peerDependencies": {},
+  "prettier": {
+    "printWidth": 80,
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "quoteProps": "preserve"
+  },
+  "name": "univapay-client-sdk",
+  "description": "OpenAPI specification for the Univapay Online Payment API.  ## Authentication (JWT) This API uses JWT (JSON Web Tokens) for authentication via the HTTP `Authorization` header. To authenticate, you must generate an **Application Token** in the Univapay dashboard.  This generates two components: 1. **Token (`{jwt}`)** 2. **Secret (`{secret}`)**    ### ⚠️ Security Warning   The **Secret** grants extensive privileges (e.g., creating charges, capturing authorized card charges, refunding).    **NEVER expose the `{secret}` in frontend application code** (e.g., consumer browsers) or public repositories. It is strictly for backend server-to-server communication.    *Univapay is not responsible for accidents caused by leaked secrets.*    ### Bearer Auth Formats   Depending on where you are calling the API from, the Bearer format changes:    * **Frontend / Browser (No Secret)**: `Bearer {jwt}`     *(Used for Widgets or Inline Forms. You must register your allowed domains in the dashboard when creating the token).*   * **Backend / Server (With Secret)**: `Bearer {secret}.{jwt}`     *(Required for all backend processing).*  We will assume that all requests are going to originate from a backend server thus, all requests will require the secret    ### Token Types   * **Store Token**: Grants full access to requests for that specific store.   * **Merchant Token**: Can't create transaction tokens but can access data from multiple stores.",
+  "author": {
+    "name": "Developer",
+    "email": "dev@univapay.com",
+    "url": "https://univapay.com"
+  },
+  "devDependencies": {
+    "@apimatic/test-utilities": "^0.1.2",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.4.0",
+    "@typescript-eslint/eslint-plugin": "^5.52.0",
+    "@typescript-eslint/parser": "^5.52.0",
+    "eslint": "^8.34.0",
+    "express": "^4.18.2",
+    "jest": "^29.4.3",
+    "rimraf": "^3.0.2",
+    "ts-jest": "29.2.6",
+    "typescript": "^5.2.0"
+  },
+  "dependencies": {
+    "@apimatic/authentication-adapters": "^0.5.14",
+    "@apimatic/axios-client-adapter": "^0.3.20",
+    "@apimatic/core": "^0.10.30",
+    "@apimatic/json-bigint": "^1.2.0",
+    "@apimatic/schema": "^0.7.21",
+    "tslib": "^2.5.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/univapay/univapay-client-js-sdk.git"
+  },
+  "bugs": {
+    "url": "https://univapay.com",
+    "email": "support@univapay.com"
+  },
+  "keywords": [],
+  "contributors": [],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/types/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./metadata": {
+      "import": {
+        "types": "./dist/esm/types/metadata/index.d.ts",
+        "default": "./dist/esm/metadata/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/types/metadata/index.d.ts",
+        "default": "./dist/cjs/metadata/index.js"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+
+# Subscription
+
+The Subscription object represents a recurring payment schedule.
+
+*This model accepts additional fields of type unknown.*
+
+## Structure
+
+`Subscription`
+
+## Fields
+
+| Name | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `id` | `string \| undefined` | Optional | Unique identifier. |
+| `storeId` | `string \| undefined` | Optional | Store identifier. |
+| `transactionTokenId` | `string \| undefined` | Optional | Transaction token identifier. |
+| `amount` | `number \| undefined` | Optional | Amount in the smallest currency unit. |
+| `currency` | `string \| undefined` | Optional | ISO-4217 currency code. |
+| `amountFormatted` | `number \| undefined` | Optional | Amount formatted for display. |
+| `initialAmount` | `number \| null \| undefined` | Optional | Initial amount in the smallest currency unit. |
+| `initialAmountFormatted` | `number \| null \| undefined` | Optional | Initial amount formatted for display. |
+| `subsequentCyclesStart` | `string \| null \| undefined` | Optional | Timestamp when recurring cycles begin. |
+| `scheduleSettings` | [`SubscriptionScheduleSettings \| undefined`](../../doc/models/subscription-schedule-settings.md) | Optional | Schedule settings applied to a subscription. |
+| `onlyDirectCurrency` | `boolean \| undefined` | Optional | Whether only direct currency processing is allowed. |
+| `firstChargeCaptureAfter` | `string \| null \| undefined` | Optional | ISO-8601 Duration (e.g., P3D). |
+| `firstChargeAuthorizationOnly` | `boolean \| undefined` | Optional | Whether the first charge is authorization-only. |
+| `status` | [`SubscriptionStatus \| undefined`](../../doc/models/subscription-status.md) | Optional | Subscription Status schema. |
+| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `mode` | [`ChargeMode \| undefined`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
+| `createdOn` | `string \| undefined` | Optional | Timestamp when the resource was created. |
+| `period` | [`SubscriptionPeriod \| undefined`](../../doc/models/subscription-period.md) | Optional | Subscription Period schema. |
+| `nextPayment` | [`SubscriptionNextPayment \| undefined`](../../doc/models/subscription-next-payment.md) | Optional | Next scheduled payment details for a subscription. |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
+
+## Example
+
+```ts
+import {
+  ChargeMode,
+  Subscription,
+  SubscriptionPeriod,
+  SubscriptionStatus,
+} from 'univapay-client-sdk';
+
+const subscription: Subscription = {
+  id: '11ef335e-9aa5-c54a-8313-7f9847da313a',
+  storeId: '11edf541-c42d-653c-8c3d-dfe0a55f95c0',
+  transactionTokenId: '11ef32a7-3a71-8662-803f-1bc27702eeec',
+  amount: 1250,
+  currency: 'USD',
+  amountFormatted: 12.5,
+  scheduleSettings: {
+  },
+  onlyDirectCurrency: false,
+  firstChargeAuthorizationOnly: false,
+  status: SubscriptionStatus.Current,
+  metadata: {
+    orderId: '12345',
+  },
+  mode: ChargeMode.Live,
+  createdOn: '2024-06-26T01:51:28.627023Z',
+  period: SubscriptionPeriod.Monthly,
+  nextPayment: {
+  },
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
+```
+

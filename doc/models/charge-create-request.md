@@ -1,0 +1,47 @@
+
+# Charge Create Request
+
+Request payload for creating a charge.
+
+*This model accepts additional fields of type unknown.*
+
+## Structure
+
+`ChargeCreateRequest`
+
+## Fields
+
+| Name | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `transactionTokenId` | `string` | Required | Transaction token identifier. |
+| `amount` | `number` | Required | The charge amount. |
+| `currency` | `string` | Required | ISO-4217 currency code.<br><br>**Default**: `'JPY'` |
+| `capture` | `boolean \| undefined` | Optional | If false, creates an Authorization only (Hold).<br><br>**Default**: `true` |
+| `captureAt` | `string \| undefined` | Optional | Auto-capture date for cards, or payment deadline for Konbini/Bank. Note: Time specification is ignored for 7-Eleven, Seicomart, and PayEasy. |
+| `merchantTransactionId` | `string \| undefined` | Optional | Unique transaction ID for the merchant.  Required/used by specific brands like we_chat, we_chat_mpm, and we_chat_online.<br><br>**Constraints**: *Maximum Length*: `32` |
+| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `clientMetadata` | [`ChargeCreateRequestClientMetadata \| undefined`](../../doc/models/charge-create-request-client-metadata.md) | Optional | Charge Create Request Client Metadata schema. |
+| `redirect` | [`ChargeCreateRequestRedirect \| undefined`](../../doc/models/charge-create-request-redirect.md) | Optional | Charge Create Request Redirect schema. |
+| `threeDs` | [`ChargeCreateRequestThreeDs \| undefined`](../../doc/models/charge-create-request-three-ds.md) | Optional | Charge Create Request Three Ds schema. |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
+
+## Example
+
+```ts
+import { ChargeCreateRequest } from 'univapay-client-sdk';
+
+const chargeCreateRequest: ChargeCreateRequest = {
+  transactionTokenId: 'af834c88-7a8f-47ac-aee9-0386a0f98b0d',
+  amount: 1000,
+  currency: 'JPY',
+  capture: false,
+  captureAt: '2016-03-13T12:52:32.123Z',
+  merchantTransactionId: 'merchant_transaction_id0',
+  metadata: {},
+  clientMetadata: {},
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
+```
+

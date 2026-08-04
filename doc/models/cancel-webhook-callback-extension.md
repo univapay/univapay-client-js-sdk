@@ -1,0 +1,50 @@
+
+# Cancel Webhook Callback Extension
+
+Cancel-specific webhook payload extension.
+
+*This model accepts additional fields of type unknown.*
+
+## Structure
+
+`CancelWebhookCallbackExtension`
+
+## Fields
+
+| Name | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `data` | [`Cancel \| undefined`](../../doc/models/cancel.md) | Optional | Represents a cancellation request for a charge. |
+| `additionalProperties` | `Record<string, unknown>` | Optional | - |
+
+## Example
+
+```ts
+import {
+  CancelStatus,
+  CancelWebhookCallbackExtension,
+  ChargeMode,
+} from 'univapay-client-sdk';
+
+const cancelWebhookCallbackExtension: CancelWebhookCallbackExtension = {
+  data: {
+    id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+    chargeId: '6efb4e5c-690a-40f3-a4f1-0e19c5f84e98',
+    storeId: '76cf4a64-02bc-4cb3-9a28-74622e5928a1',
+    status: CancelStatus.Successful,
+    error: null,
+    metadata: {
+      orderId: 'order_12345',
+    },
+    mode: ChargeMode.Live,
+    createdOn: '2026-04-09T07:35:50.000000Z',
+    updatedOn: '2026-04-09T07:36:00.000000Z',
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
+  },
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
+```
+

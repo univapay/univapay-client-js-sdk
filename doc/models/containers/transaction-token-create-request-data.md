@@ -1,0 +1,80 @@
+
+# Transaction Token Create Request Data
+
+Transaction Token Create Request Data schema.
+
+## Class Name
+
+`TransactionTokenCreateRequestData`
+
+## Cases
+
+| Type |
+|  --- |
+| [`TokenCreateCardData`](../../../doc/models/token-create-card-data.md) |
+| [`TokenCreateKonbiniData`](../../../doc/models/token-create-konbini-data.md) |
+| [`TokenCreateOnlineData`](../../../doc/models/token-create-online-data.md) |
+| [`TokenCreateBankTransferData`](../../../doc/models/token-create-bank-transfer-data.md) |
+
+## TokenCreateCardData
+
+### Initialization Code
+
+#### Example
+
+```ts
+const value: TransactionTokenCreateRequestData = {
+  cardNumber: '4242424242424242',
+  expMonth: '12',
+  expYear: '2026',
+};
+```
+
+## TokenCreateKonbiniData
+
+### Initialization Code
+
+#### Example
+
+```ts
+const value: TransactionTokenCreateRequestData = {
+  customerName: 'Taro Yamada',
+  convenienceStore: BaseKonbiniDataConvenienceStore.SevenEleven,
+  phoneNumber: {
+    countryCode: '81',
+    localNumber: '08012341234',
+  },
+  expirationPeriod: 'P7D',
+  expirationTimeShift: '23:59:59+09:00',
+};
+```
+
+## TokenCreateOnlineData
+
+### Initialization Code
+
+#### Example
+
+```ts
+const value: TransactionTokenCreateRequestData = {
+  brand: BaseOnlineDataBrand.WeChatOnline,
+  callMethod: BaseOnlineDataCallMethod.Web,
+  userIdentifier: 'wechat_open_id_12345',
+};
+```
+
+## TokenCreateBankTransferData
+
+### Initialization Code
+
+#### Example
+
+```ts
+const value: TransactionTokenCreateRequestData = {
+  brand: 'aozora_bank',
+  expirationPeriod: 'PT168H',
+  expirationTimeShift: '23:59:59+09:00',
+  name: 'Taro Yamada',
+};
+```
+
