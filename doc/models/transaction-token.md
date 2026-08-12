@@ -50,12 +50,31 @@ const transactionToken: TransactionToken = {
   usageLimit: 'example',
   confirmed: true,
   metadata: {
-    'customer_id': null
+    'customer_id': 'cust_12345'
   },
   createdOn: '2026-04-09T07:35:50Z',
   updatedOn: '2026-04-09T07:35:50Z',
   lastUsedOn: '2026-04-09T07:35:50.000000Z',
-  data: null,
+  data: {
+    card: {
+      cardholder: 'TARO YAMADA',
+      expMonth: 12,
+      expYear: 2026,
+      cardBin: 'card_bin0',
+      lastFour: '4242',
+      brand: 'visa',
+      additionalProperties: {
+        'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+      },
+    },
+    billing: {},
+    cvvAuthorize: {},
+    cvvAuthorizeCheck: {},
+    threeDs: {},
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
+  },
   additionalProperties: {
     'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },

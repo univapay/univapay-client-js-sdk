@@ -25,9 +25,6 @@ import { MerchantWebhookConvenienceConfiguration } from 'univapay-client-sdk';
 const merchantWebhookConvenienceConfiguration: MerchantWebhookConvenienceConfiguration = {
   enabled: true,
   expiration: 'P3D',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

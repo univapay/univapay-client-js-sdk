@@ -52,9 +52,6 @@ const merchantWebhookBankTransferConfiguration: MerchantWebhookBankTransferConfi
   depositReceivedNotificationEnabled: true,
   remindNotificationPeriod: 'P2D',
   remindNotificationEnabled: true,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

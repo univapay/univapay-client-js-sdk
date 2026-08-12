@@ -19,16 +19,9 @@ Schedule-related settings.
 ## Example
 
 ```ts
-import {
-  SubscriptionTerminationMode,
-  SuspendScheduleSettings,
-} from 'univapay-client-sdk';
+import { SuspendScheduleSettings } from 'univapay-client-sdk';
 
 const suspendScheduleSettings: SuspendScheduleSettings = {
-  terminationMode: SubscriptionTerminationMode.Immediate,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

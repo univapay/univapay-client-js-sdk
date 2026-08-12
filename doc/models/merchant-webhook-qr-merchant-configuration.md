@@ -23,9 +23,6 @@ import { MerchantWebhookQrMerchantConfiguration } from 'univapay-client-sdk';
 
 const merchantWebhookQrMerchantConfiguration: MerchantWebhookQrMerchantConfiguration = {
   enabled: false,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

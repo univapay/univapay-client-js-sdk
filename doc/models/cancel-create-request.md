@@ -24,14 +24,6 @@ import { CancelCreateRequest } from 'univapay-client-sdk';
 const cancelCreateRequest: CancelCreateRequest = {
   metadata: {
     orderId: 'ORD-987',
-    univapayName: 'univapay-name8',
-    univapayPhoneNumber: 'univapay-phone-number2',
-    additionalProperties: {
-      'exampleAdditionalProperty': 'String4'
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

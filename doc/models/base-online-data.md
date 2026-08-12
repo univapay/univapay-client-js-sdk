@@ -23,23 +23,9 @@ Base Online Data schema.
 ## Example
 
 ```ts
-import {
-  BaseOnlineData,
-  BaseOnlineDataBrand,
-  BaseOnlineDataCallMethod,
-  BaseOnlineDataOsType,
-  BaseOnlineDataUserIdentifierSource,
-} from 'univapay-client-sdk';
+import { BaseOnlineData } from 'univapay-client-sdk';
 
 const baseOnlineData: BaseOnlineData = {
-  brand: BaseOnlineDataBrand.PayPayOnline,
-  callMethod: BaseOnlineDataCallMethod.Web,
-  osType: BaseOnlineDataOsType.Android,
-  userIdentifier: 'user_identifier4',
-  userIdentifierSource: BaseOnlineDataUserIdentifierSource.Provided,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

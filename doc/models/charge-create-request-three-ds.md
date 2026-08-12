@@ -20,17 +20,9 @@ Charge Create Request Three Ds schema.
 ## Example
 
 ```ts
-import {
-  ChargeCreateRequestThreeDs,
-  ChargeCreateRequestThreeDsMode,
-} from 'univapay-client-sdk';
+import { ChargeCreateRequestThreeDs } from 'univapay-client-sdk';
 
 const chargeCreateRequestThreeDs: ChargeCreateRequestThreeDs = {
-  redirectEndpoint: 'redirect_endpoint8',
-  mode: ChargeCreateRequestThreeDsMode.Normal,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

@@ -21,18 +21,9 @@ Fields that can be updated on the next scheduled payment.
 ## Example
 
 ```ts
-import {
-  SubscriptionTerminateWithStatus,
-  SubscriptionUpdateNextPayment,
-} from 'univapay-client-sdk';
+import { SubscriptionUpdateNextPayment } from 'univapay-client-sdk';
 
 const subscriptionUpdateNextPayment: SubscriptionUpdateNextPayment = {
-  dueDate: '2016-03-13T12:52:32.123Z',
-  amount: 120,
-  terminateWithStatus: SubscriptionTerminateWithStatus.Suspended,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

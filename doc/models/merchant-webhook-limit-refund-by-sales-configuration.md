@@ -29,9 +29,6 @@ const merchantWebhookLimitRefundBySalesConfiguration: MerchantWebhookLimitRefund
   enabled: true,
   period: 'monthly',
   rollingWindow: true,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

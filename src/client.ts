@@ -34,7 +34,7 @@ import { HttpClient } from './clientAdapter.js';
 // Hand-authored extensions live in extensions.ts (a file APIMatic never
 // generates) to avoid regeneration conflicts. Importing it also augments the
 // generated API classes with the poll* helpers.
-import { withIdempotencyHeader } from './extensions.js';
+import { readUuidClaim, withIdempotencyHeader } from './extensions.js';
 
 export class Client implements ClientInterface {
   private _config: Readonly<Configuration>;
@@ -64,7 +64,7 @@ export class Client implements ClientInterface {
         ? this._config.httpClientOptions.timeout
         : this._config.timeout;
     this._userAgent = updateUserAgent(
-      'TypeScript-SDK/1.0.0 (OS: {os-info}, Engine: {engine}/{engine-version})'
+      'TypeScript-SDK/1.0.1 (OS: {os-info}, Engine: {engine}/{engine-version})'
     );
     this._requestBuilderFactory = createRequestHandlerFactory(
       (server) => getBaseUri(server, this._config),
@@ -89,6 +89,41 @@ export class Client implements ClientInterface {
 
   public getRequestBuilderFactory(): SdkRequestBuilderFactory {
     return this._requestBuilderFactory;
+  }
+
+  /**
+   * The merchant this client's app token was issued for, decoded from the
+   * configured JWT.
+   *
+   * Both merchant-level and store-level app tokens carry a merchant, so this
+   * is set for either kind of token.
+   *
+   * @returns The merchant id as a UUID string, or null if no JWT is configured
+   *          or its `merchant_id` claim is absent or not a UUID.
+   */
+  public getCurrentMerchantId(): string | null {
+    return readUuidClaim(
+      this._config.bearerAuthCredentials?.jwtToken,
+      'merchant_id'
+    );
+  }
+
+  /**
+   * The store this client's app token was issued for, decoded from the
+   * configured JWT.
+   *
+   * Only store-level app tokens are scoped to a store. A merchant-level token
+   * carries no `store_id` claim, so this returns null for one — use
+   * {@link StoresApi} to list the merchant's stores instead.
+   *
+   * @returns The store id as a UUID string, or null if no JWT is configured or
+   *          its `store_id` claim is absent or not a UUID.
+   */
+  public getCurrentStoreId(): string | null {
+    return readUuidClaim(
+      this._config.bearerAuthCredentials?.jwtToken,
+      'store_id'
+    );
   }
 
   /**

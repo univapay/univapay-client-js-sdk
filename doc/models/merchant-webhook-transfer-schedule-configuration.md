@@ -34,13 +34,8 @@ const merchantWebhookTransferScheduleConfiguration: MerchantWebhookTransferSched
   waitPeriod: 'P7D',
   period: 'weekly',
   fullPeriodRequired: false,
-  dayOfWeek: 'day_of_week8',
-  weekOfMonth: 26,
   weeklyClosingDay: 'sunday',
   weeklyPayoutDay: 'friday',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

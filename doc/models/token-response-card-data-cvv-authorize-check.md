@@ -27,9 +27,6 @@ const tokenResponseCardDataCvvAuthorizeCheck: TokenResponseCardDataCvvAuthorizeC
   status: 'successful',
   chargeId: null,
   date: '2026-04-09T07:35:50Z',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

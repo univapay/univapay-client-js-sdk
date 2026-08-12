@@ -23,20 +23,9 @@ Schedule settings applied to a subscription.
 ## Example
 
 ```ts
-import {
-  SubscriptionScheduleSettings,
-  SubscriptionTerminationMode,
-} from 'univapay-client-sdk';
+import { SubscriptionScheduleSettings } from 'univapay-client-sdk';
 
 const subscriptionScheduleSettings: SubscriptionScheduleSettings = {
-  startOn: '2016-03-13T12:52:32.123Z',
-  zoneId: 'zone_id0',
-  preserveEndOfMonth: false,
-  retryInterval: 'retry_interval4',
-  terminationMode: SubscriptionTerminationMode.Immediate,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

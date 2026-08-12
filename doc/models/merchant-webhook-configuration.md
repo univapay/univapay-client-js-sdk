@@ -55,12 +55,8 @@ const merchantWebhookConfiguration: MerchantWebhookConfiguration = {
     {
       amount: 100,
       currency: 'JPY',
-      additionalProperties: {
-        'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-      },
     }
   ],
-  logoUrl: 'logo_url4',
   country: 'JP',
   language: 'ja',
   displayTimeZone: 'Asia/Tokyo',
@@ -218,9 +214,6 @@ const merchantWebhookConfiguration: MerchantWebhookConfiguration = {
   },
   platformCredentialsEnabled: true,
   taggedPlatformCredentialsEnabled: false,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

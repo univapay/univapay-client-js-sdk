@@ -27,12 +27,6 @@ import {
 const subscriptionSuspendRequest: SubscriptionSuspendRequest = {
   scheduleSettings: {
     terminationMode: SubscriptionTerminationMode.OnNextPayment,
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

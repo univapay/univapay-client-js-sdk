@@ -21,25 +21,13 @@ Request body for updating a refund. All fields are optional. Omitted fields are 
 ## Example
 
 ```ts
-import {
-  RefundReasonRequest,
-  RefundUpdateRequest,
-} from 'univapay-client-sdk';
+import { RefundUpdateRequest } from 'univapay-client-sdk';
 
 const refundUpdateRequest: RefundUpdateRequest = {
   metadata: {
     orderId: '12345',
-    univapayName: 'univapay-name8',
-    univapayPhoneNumber: 'univapay-phone-number2',
-    additionalProperties: {
-      'exampleAdditionalProperty': 'String4'
-    },
   },
   message: 'Updated reason note',
-  reason: RefundReasonRequest.Duplicate,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

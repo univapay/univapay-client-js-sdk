@@ -22,19 +22,10 @@ Request body for updating a webhook. All fields are optional. Omitted fields are
 ## Example
 
 ```ts
-import { WebhookTrigger, WebhookUpdateRequest } from 'univapay-client-sdk';
+import { WebhookUpdateRequest } from 'univapay-client-sdk';
 
 const webhookUpdateRequest: WebhookUpdateRequest = {
-  triggers: [
-    WebhookTrigger.SubscriptionCreated,
-    WebhookTrigger.BankTransferStatusUpdated
-  ],
-  url: 'url6',
-  authToken: 'auth_token8',
   active: false,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

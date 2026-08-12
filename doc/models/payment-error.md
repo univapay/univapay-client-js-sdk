@@ -28,9 +28,6 @@ const paymentError: PaymentError = {
   code: 301,
   message: 'Card number error.',
   detail: 'The provided card number failed validation.',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

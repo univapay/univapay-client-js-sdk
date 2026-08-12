@@ -30,10 +30,6 @@ const store: Store = {
   createdOn: '2026-04-09T07:35:50.000000Z',
   configuration: {
     percentFee: 3.6,
-    flatFees: [
-      null
-    ],
-    logoUrl: 'logo_url4',
     country: 'JP',
     language: 'ja',
     minimumChargeAmounts: [
@@ -67,12 +63,6 @@ const store: Store = {
       matchAmount: true,
       expiration: 'P7D',
     },
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

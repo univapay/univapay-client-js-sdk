@@ -23,9 +23,6 @@ import { CustomsDeclarationPatchRequest } from 'univapay-client-sdk';
 
 const customsDeclarationPatchRequest: CustomsDeclarationPatchRequest = {
   merchantCustomsNo: '1234567891',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

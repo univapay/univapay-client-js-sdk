@@ -37,7 +37,6 @@ const customsDeclarationWebhookCallback: CustomsDeclarationWebhookCallback = {
     chargeId: '11ef0000-0000-4000-8000-000000000001',
     merchantId: '11ef0000-0000-4000-8000-000000000020',
     storeId: '11ef0000-0000-4000-8000-000000000022',
-    platformId: '00000550-0000-0000-0000-000000000000',
     mode: 'test',
     gateway: 'wechat_online',
     declaration: {
@@ -54,12 +53,6 @@ const customsDeclarationWebhookCallback: CustomsDeclarationWebhookCallback = {
     },
     status: CustomsDeclarationWebhookStatus.Successful,
     createdOn: '2026-04-09T07:35:50.000000Z',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

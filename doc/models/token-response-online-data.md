@@ -28,20 +28,13 @@ Token Response Online Data schema.
 import {
   BaseOnlineDataBrand,
   BaseOnlineDataCallMethod,
-  BaseOnlineDataOsType,
-  BaseOnlineDataUserIdentifierSource,
   TokenResponseOnlineData,
 } from 'univapay-client-sdk';
 
 const tokenResponseOnlineData: TokenResponseOnlineData = {
   brand: BaseOnlineDataBrand.WeChatOnline,
   callMethod: BaseOnlineDataCallMethod.Web,
-  osType: BaseOnlineDataOsType.Android,
   userIdentifier: 'wechat_open_id_12345',
-  userIdentifierSource: BaseOnlineDataUserIdentifierSource.Provided,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

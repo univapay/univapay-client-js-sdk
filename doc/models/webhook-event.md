@@ -26,17 +26,9 @@ Represents a single delivery attempt of a webhook event, including the payload s
 ## Example
 
 ```ts
-import { WebhookEvent, WebhookTrigger } from 'univapay-client-sdk';
+import { WebhookEvent } from 'univapay-client-sdk';
 
 const webhookEvent: WebhookEvent = {
-  id: '000000b4-0000-0000-0000-000000000000',
-  webhookId: '00002482-0000-0000-0000-000000000000',
-  event: WebhookTrigger.TokenCvvAuthUpdated,
-  data: { 'key1': 'val1', 'key2': 'val2' },
-  successful: false,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

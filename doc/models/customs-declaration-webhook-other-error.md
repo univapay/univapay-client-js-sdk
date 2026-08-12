@@ -26,15 +26,7 @@ import { CustomsDeclarationWebhookOtherError } from 'univapay-client-sdk';
 
 const customsDeclarationWebhookOtherError: CustomsDeclarationWebhookOtherError = {
   type: 'related_item',
-  credentialsId: '00000b8c-0000-0000-0000-000000000000',
-  message: [
-    'message4',
-    'message3'
-  ],
   itemName: 'charge',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

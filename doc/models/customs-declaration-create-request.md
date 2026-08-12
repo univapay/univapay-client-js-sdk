@@ -29,9 +29,6 @@ const customsDeclarationCreateRequest: CustomsDeclarationCreateRequest = {
   merchantCustomsNo: '1234567890',
   certificateId: 'AB1234567',
   certificateName: 'TARO YAMADA',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

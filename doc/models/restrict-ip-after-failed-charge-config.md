@@ -27,9 +27,6 @@ const restrictIpAfterFailedChargeConfig: RestrictIpAfterFailedChargeConfig = {
   enabled: true,
   count: 5,
   cooldown: 'PT1H',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

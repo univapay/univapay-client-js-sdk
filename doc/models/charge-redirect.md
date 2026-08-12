@@ -23,11 +23,6 @@ Charge Redirect schema.
 import { ChargeRedirect } from 'univapay-client-sdk';
 
 const chargeRedirect: ChargeRedirect = {
-  endpoint: 'endpoint8',
-  redirectId: '00001874-0000-0000-0000-000000000000',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

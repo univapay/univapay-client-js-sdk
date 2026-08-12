@@ -23,9 +23,6 @@ import { MerchantWebhookOnlineConfiguration } from 'univapay-client-sdk';
 
 const merchantWebhookOnlineConfiguration: MerchantWebhookOnlineConfiguration = {
   enabled: true,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

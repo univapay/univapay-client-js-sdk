@@ -26,16 +26,6 @@ import {
 
 const merchantWebhookRecurringCvvConfirmationConfig: MerchantWebhookRecurringCvvConfirmationConfig = {
   enabled: false,
-  threshold: [
-    null,
-    {
-    },
-    {
-    }
-  ],
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

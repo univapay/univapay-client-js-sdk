@@ -38,14 +38,8 @@ const merchantWebhookSubscriptionPlanConfiguration: MerchantWebhookSubscriptionP
   minChargeAmount: {
     amount: 3000,
     currency: 'JPY',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   maxPayoutPeriod: 'P12M',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

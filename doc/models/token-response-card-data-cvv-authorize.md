@@ -31,9 +31,6 @@ const tokenResponseCardDataCvvAuthorize: TokenResponseCardDataCvvAuthorize = {
   chargeId: null,
   credentialsId: null,
   currency: 'JPY',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

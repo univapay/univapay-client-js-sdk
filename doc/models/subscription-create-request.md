@@ -40,14 +40,7 @@ const subscriptionCreateRequest: SubscriptionCreateRequest = {
   transactionTokenId: '11ef32a7-3a71-8662-803f-1bc27702eeec',
   amount: 1250,
   currency: 'USD',
-  initialAmount: 194,
   period: SubscriptionPeriod.Monthly,
-  cyclicalPeriod: 'cyclical_period4',
-  scheduleSettings: {},
-  installmentPlan: {},
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

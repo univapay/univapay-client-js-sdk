@@ -42,6 +42,7 @@ import {
   Subscription,
   SubscriptionPeriod,
   SubscriptionStatus,
+  SubscriptionTerminationMode,
 } from 'univapay-client-sdk';
 
 const subscription: Subscription = {
@@ -52,17 +53,38 @@ const subscription: Subscription = {
   currency: 'USD',
   amountFormatted: 12.5,
   scheduleSettings: {
+    startOn: '2016-03-13T12:52:32.123Z',
+    zoneId: 'zone_id8',
+    preserveEndOfMonth: false,
+    retryInterval: 'retry_interval2',
+    terminationMode: SubscriptionTerminationMode.Immediate,
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
   },
   onlyDirectCurrency: false,
   firstChargeAuthorizationOnly: false,
   status: SubscriptionStatus.Current,
   metadata: {
     orderId: '12345',
+    univapayName: 'univapay-name8',
+    univapayPhoneNumber: 'univapay-phone-number2',
+    additionalProperties: {
+      'exampleAdditionalProperty': 'String4'
+    },
   },
   mode: ChargeMode.Live,
   createdOn: '2024-06-26T01:51:28.627023Z',
   period: SubscriptionPeriod.Monthly,
   nextPayment: {
+    id: '00000110-0000-0000-0000-000000000000',
+    dueDate: '2016-03-13T12:52:32.123Z',
+    zoneId: 'zone_id8',
+    amount: 126,
+    currency: 'currency8',
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
   },
   additionalProperties: {
     'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }

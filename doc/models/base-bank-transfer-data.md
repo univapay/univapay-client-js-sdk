@@ -27,9 +27,6 @@ const baseBankTransferData: BaseBankTransferData = {
   brand: 'aozora_bank',
   expirationPeriod: 'PT168H',
   expirationTimeShift: '23:59:59+09:00',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

@@ -27,9 +27,6 @@ const merchantWebhookQrScanConfiguration: MerchantWebhookQrScanConfiguration = {
   forbiddenQrScanGateways: [
     'wechat'
   ],
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

@@ -27,9 +27,6 @@ import {
 const merchantWebhookLimitChargeByCardConfiguration: MerchantWebhookLimitChargeByCardConfiguration = {
   quantityOfCharges: 5,
   durationWindow: 'PT24H',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

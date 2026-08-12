@@ -23,9 +23,6 @@ import { MerchantWebhookCheckoutToggle } from 'univapay-client-sdk';
 
 const merchantWebhookCheckoutToggle: MerchantWebhookCheckoutToggle = {
   enabled: true,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

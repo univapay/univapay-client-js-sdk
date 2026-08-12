@@ -40,6 +40,10 @@ const transactionTokenList: TransactionTokenList = {
       userData: {
         cardholderName: 'TARO YAMADA',
         email: 'taro@example.com',
+        brand: 'brand0',
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
       },
       additionalProperties: {
         'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
@@ -60,6 +64,10 @@ const transactionTokenList: TransactionTokenList = {
       userData: {
         cardholderName: 'HANAKO SUZUKI',
         email: 'hanako@example.com',
+        brand: 'brand0',
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
       },
       additionalProperties: {
         'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }

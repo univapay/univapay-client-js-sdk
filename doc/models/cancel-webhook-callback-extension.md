@@ -38,12 +38,6 @@ const cancelWebhookCallbackExtension: CancelWebhookCallbackExtension = {
     mode: ChargeMode.Live,
     createdOn: '2026-04-09T07:35:50.000000Z',
     updatedOn: '2026-04-09T07:36:00.000000Z',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

@@ -27,24 +27,12 @@ const transactionTokenUpdateRequest: TransactionTokenUpdateRequest = {
   email: 'new_email@test.com',
   metadata: {
     orderId: '12345',
-    univapayName: 'univapay-name8',
-    univapayPhoneNumber: 'univapay-phone-number2',
-    additionalProperties: {
-      'exampleAdditionalProperty': 'String4'
-    },
   },
   data: {
     cvv: '123',
     cardholder: 'TARO YAMADA',
-    cardNumber: 'card_number6',
     expMonth: 12,
     expYear: 2028,
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

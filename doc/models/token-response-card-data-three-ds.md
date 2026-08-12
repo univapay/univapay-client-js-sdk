@@ -36,9 +36,6 @@ const tokenResponseCardDataThreeDs: TokenResponseCardDataThreeDs = {
   redirectId: null,
   exempted: false,
   error: null,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

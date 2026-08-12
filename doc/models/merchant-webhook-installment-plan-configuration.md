@@ -33,9 +33,6 @@ const merchantWebhookInstallmentPlanConfiguration: MerchantWebhookInstallmentPla
   cardProcessor: {
     revolving: true,
     fixedCycle: true,
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   supportedPaymentTypes: [
     'card'
@@ -43,15 +40,9 @@ const merchantWebhookInstallmentPlanConfiguration: MerchantWebhookInstallmentPla
   minChargeAmount: {
     amount: 3000,
     currency: 'JPY',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   maxPayoutPeriod: 'P12M',
   onlyWithProcessor: true,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

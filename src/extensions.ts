@@ -207,3 +207,92 @@ SubscriptionsApi.prototype.pollSubscription = async function (
   }
   return this.getSubscription(storeId, id, true, requestOptions);
 };
+
+// ── App token (JWT) claim decoding ──────────────────────────────────────────
+//
+// A UnivaPay app token JWT carries the context it was issued for. A
+// store-level token has both `merchant_id` and `store_id`; a merchant-level
+// token has only `merchant_id`. The generated client exposes these as
+// `getCurrentMerchantId()` / `getCurrentStoreId()`.
+//
+// Decoding only reads the payload segment — it does NOT verify the signature,
+// which is deliberate. The value is the caller's own credential, already
+// trusted by virtue of being configured on the client; nothing here is an
+// authorization decision. Never use these values to authenticate a third
+// party's token.
+
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Decodes a base64url segment to a UTF-8 string, or null if it is not valid base64url. */
+function decodeBase64Url(segment: string): string | null {
+  if (!/^[A-Za-z0-9_-]+={0,2}$/.test(segment)) {
+    return null;
+  }
+  const base64 = segment.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64.padEnd(
+    base64.length + ((4 - (base64.length % 4)) % 4),
+    '='
+  );
+  try {
+    if (typeof Buffer !== 'undefined') {
+      return Buffer.from(padded, 'base64').toString('utf8');
+    }
+    // Browser fallback: atob yields a byte string, so re-decode it as UTF-8.
+    const binary = atob(padded);
+    const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+    return new TextDecoder('utf-8').decode(bytes);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Decodes the payload of a JWT without verifying its signature.
+ *
+ * Returns null unless the token is a well-formed three-segment JWT whose
+ * payload segment is base64url-encoded JSON describing an object.
+ */
+export function decodeJwtPayload(
+  jwtToken?: string | null
+): Record<string, unknown> | null {
+  if (!jwtToken) {
+    return null;
+  }
+  const segments = jwtToken.split('.');
+  if (segments.length !== 3) {
+    return null;
+  }
+  const json = decodeBase64Url(segments[1]);
+  if (json === null) {
+    return null;
+  }
+  try {
+    const payload = JSON.parse(json);
+    if (typeof payload !== 'object' || payload === null || Array.isArray(payload)) {
+      return null;
+    }
+    return payload as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Reads a claim from a JWT payload and returns it only if it is a UUID.
+ *
+ * Anything else — claim absent, null, a non-string, or a string that is not a
+ * UUID — yields null, so a caller never has to distinguish "not set" from
+ * "could not decode".
+ */
+export function readUuidClaim(
+  jwtToken: string | null | undefined,
+  claim: string
+): string | null {
+  const payload = decodeJwtPayload(jwtToken);
+  if (payload === null) {
+    return null;
+  }
+  const value = payload[claim];
+  return typeof value === 'string' && UUID_PATTERN.test(value) ? value : null;
+}

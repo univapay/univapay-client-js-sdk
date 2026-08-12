@@ -20,18 +20,9 @@ Configuration for credit card company side installments.
 ## Example
 
 ```ts
-import {
-  InstallmentFixedCycles,
-  InstallmentPlanType,
-  SubscriptionInstallmentPlan,
-} from 'univapay-client-sdk';
+import { SubscriptionInstallmentPlan } from 'univapay-client-sdk';
 
 const subscriptionInstallmentPlan: SubscriptionInstallmentPlan = {
-  planType: InstallmentPlanType.Revolving,
-  fixedCycles: InstallmentFixedCycles.Cycles3,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

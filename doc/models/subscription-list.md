@@ -42,6 +42,10 @@ const subscriptionList: SubscriptionList = {
         cardholderName: 'taro yamada',
         email: 'taro@test.com',
         brand: 'visa',
+        gateway: 'gateway6',
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
       },
       additionalProperties: {
         'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
@@ -64,6 +68,10 @@ const subscriptionList: SubscriptionList = {
         cardholderName: 'hanako suzuki',
         email: 'hanako@test.com',
         brand: 'mastercard',
+        gateway: 'gateway6',
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
       },
       additionalProperties: {
         'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }

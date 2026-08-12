@@ -39,6 +39,11 @@ const cancelList: CancelList = {
       },
       metadata: {
         orderId: 'ORD-987',
+        univapayName: 'univapay-name8',
+        univapayPhoneNumber: 'univapay-phone-number2',
+        additionalProperties: {
+          'exampleAdditionalProperty': 'String4'
+        },
       },
       mode: ChargeMode.Live,
       createdOn: '2026-04-09T07:35:50.000000Z',
@@ -62,6 +67,11 @@ const cancelList: CancelList = {
       },
       metadata: {
         orderId: 'ORD-988',
+        univapayName: 'univapay-name8',
+        univapayPhoneNumber: 'univapay-phone-number2',
+        additionalProperties: {
+          'exampleAdditionalProperty': 'String4'
+        },
       },
       mode: ChargeMode.Live,
       createdOn: '2026-04-10T10:00:00.000000Z',

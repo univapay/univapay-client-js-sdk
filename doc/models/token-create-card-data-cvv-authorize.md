@@ -25,9 +25,6 @@ import { TokenCreateCardDataCvvAuthorize } from 'univapay-client-sdk';
 const tokenCreateCardDataCvvAuthorize: TokenCreateCardDataCvvAuthorize = {
   enabled: false,
   currency: 'JPY',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

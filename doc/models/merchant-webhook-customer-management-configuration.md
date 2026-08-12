@@ -31,9 +31,6 @@ const merchantWebhookCustomerManagementConfiguration: MerchantWebhookCustomerMan
     'end_user'
   ],
   defaultMode: 'live',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

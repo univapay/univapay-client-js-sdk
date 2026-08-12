@@ -30,15 +30,6 @@ const merchantWebhookRecurringTokenConfiguration: MerchantWebhookRecurringTokenC
   chargeWaitPeriod: 'P7D',
   cardChargeCvvConfirmation: {
     enabled: false,
-    threshold: [
-      null
-    ],
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

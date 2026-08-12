@@ -21,18 +21,9 @@ Configuration for limited-cycle subscriptions (Univapay side).
 ## Example
 
 ```ts
-import {
-  PlanSettingsType,
-  SubscriptionPlanSettings,
-} from 'univapay-client-sdk';
+import { SubscriptionPlanSettings } from 'univapay-client-sdk';
 
 const subscriptionPlanSettings: SubscriptionPlanSettings = {
-  planType: PlanSettingsType.FixedCycles,
-  fixedCycles: 240,
-  fixedCycleAmount: 50,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

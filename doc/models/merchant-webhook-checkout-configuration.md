@@ -25,18 +25,9 @@ import { MerchantWebhookCheckoutConfiguration } from 'univapay-client-sdk';
 const merchantWebhookCheckoutConfiguration: MerchantWebhookCheckoutConfiguration = {
   ecEmail: {
     enabled: true,
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   ecProducts: {
     enabled: true,
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

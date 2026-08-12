@@ -45,9 +45,20 @@ const chargeList: ChargeList = {
       onlyDirectCurrency: false,
       status: ChargeStatus.Successful,
       error: {
+        code: 24,
+        message: 'message4',
+        detail: 'detail0',
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
       },
       metadata: {
         orderId: 'ORD-2001',
+        univapayName: 'univapay-name8',
+        univapayPhoneNumber: 'univapay-phone-number2',
+        additionalProperties: {
+          'exampleAdditionalProperty': 'String4'
+        },
       },
       mode: ChargeMode.Test,
       createdOn: '2024-06-25T07:29:12.854865Z',
@@ -70,9 +81,20 @@ const chargeList: ChargeList = {
       onlyDirectCurrency: false,
       status: ChargeStatus.Successful,
       error: {
+        code: 24,
+        message: 'message4',
+        detail: 'detail0',
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
       },
       metadata: {
         orderId: 'ORD-2002',
+        univapayName: 'univapay-name8',
+        univapayPhoneNumber: 'univapay-phone-number2',
+        additionalProperties: {
+          'exampleAdditionalProperty': 'String4'
+        },
       },
       mode: ChargeMode.Test,
       createdOn: '2024-06-25T07:19:19.507637Z',

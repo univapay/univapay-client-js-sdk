@@ -38,14 +38,6 @@ const tokenCreateCardData: TokenCreateCardData = {
   cardNumber: '4242424242424242',
   expMonth: '12',
   expYear: '2026',
-  cardholder: 'cardholder8',
-  cvv: 'cvv0',
-  line1: 'line14',
-  line2: 'line26',
-  state: 'state2',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

@@ -25,13 +25,6 @@ A dictionary containing necessary key-value pairs for sending the request.
 import { IssuerTokenPayload } from 'univapay-client-sdk';
 
 const issuerTokenPayload: IssuerTokenPayload = {
-  requestData: 'request_data2',
-  sSpcd: 'sSpcd2',
-  sCptok: 'sCptok4',
-  sTerkn: 'sTerkn2',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

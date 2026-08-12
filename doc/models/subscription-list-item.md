@@ -65,9 +65,6 @@ const subscriptionListItem: SubscriptionListItem = {
     email: 'test@test.com',
     brand: 'visa',
   },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

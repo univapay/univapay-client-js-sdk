@@ -43,9 +43,6 @@ const tokenResponseCardDataCard: TokenResponseCardDataCard = {
   category: 'standard',
   issuer: null,
   subBrand: 'none',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

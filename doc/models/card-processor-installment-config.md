@@ -25,9 +25,6 @@ import { CardProcessorInstallmentConfig } from 'univapay-client-sdk';
 const cardProcessorInstallmentConfig: CardProcessorInstallmentConfig = {
   revolving: true,
   fixedCycle: true,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

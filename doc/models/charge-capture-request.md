@@ -25,9 +25,6 @@ import { ChargeCaptureRequest } from 'univapay-client-sdk';
 const chargeCaptureRequest: ChargeCaptureRequest = {
   amount: 1000,
   currency: 'JPY',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

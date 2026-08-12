@@ -42,12 +42,6 @@ const bankTransferStatusWebhookCallbackExtension: BankTransferStatusWebhookCallb
     chargeMetadata: {
       orderId: 'order_12345',
     },
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

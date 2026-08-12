@@ -34,15 +34,9 @@ const tokenCreateKonbiniData: TokenCreateKonbiniData = {
   phoneNumber: {
     countryCode: '81',
     localNumber: '08012341234',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   expirationPeriod: 'P7D',
   expirationTimeShift: '23:59:59+09:00',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

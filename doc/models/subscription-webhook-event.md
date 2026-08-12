@@ -58,12 +58,6 @@ const subscriptionWebhookEvent: SubscriptionWebhookEvent = {
     mode: ChargeMode.Test,
     createdOn: '2024-06-26T01:51:28.627023Z',
     period: SubscriptionPeriod.Monthly,
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

@@ -39,9 +39,6 @@ const tokenResponseBankTransferData: TokenResponseBankTransferData = {
   branchName: 'Test Branch',
   accountNumber: '1234567',
   accountHolderName: 'TARO YAMADA',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

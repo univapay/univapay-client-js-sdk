@@ -25,11 +25,6 @@ import { GenericMetadata } from 'univapay-client-sdk';
 
 const genericMetadata: GenericMetadata = {
   orderId: '12345',
-  univapayName: 'univapay-name4',
-  univapayPhoneNumber: 'univapay-phone-number8',
-  additionalProperties: {
-    'exampleAdditionalProperty': 'String4'
-  },
 };
 ```
 

@@ -29,9 +29,6 @@ const subscriptionPatchPaymentRequest: SubscriptionPatchPaymentRequest = {
   isPaid: false,
   terminateWithStatus: null,
   retryInterval: 'P3D',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

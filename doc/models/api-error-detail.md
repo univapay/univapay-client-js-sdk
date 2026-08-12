@@ -25,9 +25,6 @@ import { ApiErrorDetail } from 'univapay-client-sdk';
 const apiErrorDetail: ApiErrorDetail = {
   field: 'card_number',
   reason: 'INVALID_CARD_NUMBER',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

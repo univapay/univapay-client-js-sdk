@@ -27,34 +27,18 @@ Request payload for updating a subscription.
 import {
   SubscriptionTerminationMode,
   SubscriptionUpdateRequest,
-  SubscriptionUpdateStatus,
 } from 'univapay-client-sdk';
 
 const subscriptionUpdateRequest: SubscriptionUpdateRequest = {
   transactionTokenId: '11ef3362-3700-c54a-9baa-6f7e6527c9d9',
-  amount: 230,
   metadata: {
     orderId: '12345',
-    univapayName: 'univapay-name8',
-    univapayPhoneNumber: 'univapay-phone-number2',
-    additionalProperties: {
-      'exampleAdditionalProperty': 'String4'
-    },
   },
-  status: SubscriptionUpdateStatus.Suspended,
   scheduleSettings: {
     terminationMode: SubscriptionTerminationMode.OnNextPayment,
-    startOn: '2016-03-13T12:52:32.123Z',
-    retryInterval: 'retry_interval2',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   nextPayment: {
     dueDate: '2030-01-01',
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

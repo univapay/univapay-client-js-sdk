@@ -29,9 +29,6 @@ const storeListItem: StoreListItem = {
   name: 'Tokyo Store',
   merchantName: 'Example Merchant',
   createdOn: '2026-04-09T07:35:50.000000Z',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

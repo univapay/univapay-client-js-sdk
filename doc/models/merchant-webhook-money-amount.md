@@ -25,9 +25,6 @@ import { MerchantWebhookMoneyAmount } from 'univapay-client-sdk';
 const merchantWebhookMoneyAmount: MerchantWebhookMoneyAmount = {
   amount: 1000,
   currency: 'JPY',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

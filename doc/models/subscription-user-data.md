@@ -27,14 +27,6 @@ Customer-facing payment method summary data.
 import { SubscriptionUserData } from 'univapay-client-sdk';
 
 const subscriptionUserData: SubscriptionUserData = {
-  type: 'type8',
-  cardholderName: 'cardholder_name2',
-  email: 'email4',
-  brand: 'brand6',
-  gateway: 'gateway2',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

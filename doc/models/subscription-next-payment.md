@@ -33,14 +33,6 @@ Next scheduled payment details for a subscription.
 import { SubscriptionNextPayment } from 'univapay-client-sdk';
 
 const subscriptionNextPayment: SubscriptionNextPayment = {
-  id: '00000e0e-0000-0000-0000-000000000000',
-  dueDate: '2016-03-13T12:52:32.123Z',
-  zoneId: 'zone_id4',
-  amount: 176,
-  currency: 'currency8',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

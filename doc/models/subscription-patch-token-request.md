@@ -23,9 +23,6 @@ import { SubscriptionPatchTokenRequest } from 'univapay-client-sdk';
 
 const subscriptionPatchTokenRequest: SubscriptionPatchTokenRequest = {
   transactionTokenId: '11ef3362-3700-c54a-9baa-6f7e6527c9d9',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

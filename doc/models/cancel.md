@@ -44,6 +44,11 @@ const cancel: Cancel = {
   },
   metadata: {
     orderId: '12345',
+    univapayName: 'univapay-name8',
+    univapayPhoneNumber: 'univapay-phone-number2',
+    additionalProperties: {
+      'exampleAdditionalProperty': 'String4'
+    },
   },
   mode: ChargeMode.Live,
   createdOn: '2026-04-09T07:35:50.000000Z',

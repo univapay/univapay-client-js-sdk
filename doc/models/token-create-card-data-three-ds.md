@@ -23,11 +23,6 @@ Token Create Card Data Three Ds schema.
 import { TokenCreateCardDataThreeDs } from 'univapay-client-sdk';
 
 const tokenCreateCardDataThreeDs: TokenCreateCardDataThreeDs = {
-  enabled: false,
-  redirectEndpoint: 'redirect_endpoint0',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

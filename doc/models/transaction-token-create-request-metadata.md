@@ -27,11 +27,6 @@ import { TransactionTokenCreateRequestMetadata } from 'univapay-client-sdk';
 const transactionTokenCreateRequestMetadata: TransactionTokenCreateRequestMetadata = {
   univapayReferenceId: 'ref-998877',
   univapayCustomerId: '0fd29949-07d5-4a91-8eaf-fbce0897d944',
-  univapayName: 'univapay-name2',
-  univapayPhoneNumber: 'univapay-phone-number6',
-  additionalProperties: {
-    'exampleAdditionalProperty': 'String8'
-  },
 };
 ```
 

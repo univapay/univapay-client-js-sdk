@@ -39,17 +39,6 @@ const issuerToken: IssuerToken = {
   callMethod: IssuerTokenCallMethod.HttpPost,
   payload: {
     requestData: 'example',
-    sSpcd: 'sSpcd6',
-    sCptok: 'sCptok0',
-    sTerkn: 'sTerkn6',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  accountId: 'account_id2',
-  branchCode: 'branch_code8',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

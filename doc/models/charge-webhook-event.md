@@ -51,12 +51,6 @@ const chargeWebhookEvent: ChargeWebhookEvent = {
     error: null,
     mode: ChargeMode.Test,
     createdOn: '2024-06-26T01:51:30.000000Z',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

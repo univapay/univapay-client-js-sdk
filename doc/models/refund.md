@@ -53,9 +53,17 @@ const refund: Refund = {
     code: 301,
     message: 'Card number error.',
     detail: 'The provided card number failed validation.',
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
   },
   metadata: {
     orderId: '12345',
+    univapayName: 'univapay-name8',
+    univapayPhoneNumber: 'univapay-phone-number2',
+    additionalProperties: {
+      'exampleAdditionalProperty': 'String4'
+    },
   },
   mode: ChargeMode.Live,
   createdOn: '2026-04-09T07:35:50Z',

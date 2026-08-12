@@ -30,9 +30,6 @@ const baseKonbiniData: BaseKonbiniData = {
   customerName: 'Taro Yamada',
   convenienceStore: BaseKonbiniDataConvenienceStore.SevenEleven,
   expirationPeriod: 'P7D',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

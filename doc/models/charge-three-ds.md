@@ -23,11 +23,6 @@ Charge Three Ds schema.
 import { ChargeThreeDs } from 'univapay-client-sdk';
 
 const chargeThreeDs: ChargeThreeDs = {
-  redirectEndpoint: 'redirect_endpoint0',
-  mode: 'mode6',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

@@ -29,9 +29,6 @@ const webhookCreateRequest: WebhookCreateRequest = {
   ],
   url: 'https://example.com/webhooks/payments',
   authToken: 'my-secret-token',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

@@ -25,9 +25,6 @@ import { TokenCreatePhoneNumber } from 'univapay-client-sdk';
 const tokenCreatePhoneNumber: TokenCreatePhoneNumber = {
   countryCode: '81',
   localNumber: '08012341234',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

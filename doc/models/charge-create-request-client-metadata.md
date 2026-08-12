@@ -23,9 +23,6 @@ import { ChargeCreateRequestClientMetadata } from 'univapay-client-sdk';
 
 const chargeCreateRequestClientMetadata: ChargeCreateRequestClientMetadata = {
   ipAddress: '198.51.100.14',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

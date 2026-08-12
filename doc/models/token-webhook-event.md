@@ -44,16 +44,10 @@ const tokenWebhookEvent: TokenWebhookEvent = {
     type: TransactionTokenType.Recurring,
     confirmed: true,
     metadata: {
-      'customer_id': null
+      'customer_id': 'cust_12345'
     },
     createdOn: '2026-04-09T07:35:50.000000Z',
     updatedOn: '2026-04-09T07:35:50.000000Z',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

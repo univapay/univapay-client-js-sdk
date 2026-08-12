@@ -29,9 +29,6 @@ const customsDeclarationWebhookResult: CustomsDeclarationWebhookResult = {
   tradeId: 'wx_trade_12345',
   transactionId: 'wx_txn_12345',
   chargeTransactionId: 'wx_charge_12345',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

@@ -22,10 +22,6 @@ Charge Create Request Redirect schema.
 import { ChargeCreateRequestRedirect } from 'univapay-client-sdk';
 
 const chargeCreateRequestRedirect: ChargeCreateRequestRedirect = {
-  endpoint: 'endpoint8',
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

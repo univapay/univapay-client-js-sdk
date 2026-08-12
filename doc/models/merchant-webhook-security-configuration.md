@@ -34,15 +34,10 @@ import { MerchantWebhookSecurityConfiguration } from 'univapay-client-sdk';
 const merchantWebhookSecurityConfiguration: MerchantWebhookSecurityConfiguration = {
   cardChargeCooldown: 'PT5M',
   subscriptionCooldown: 'PT10M',
-  idempotentCardChargeCooldown: 'idempotent_card_charge_cooldown2',
-  idempotentSubscriptionCooldown: 'idempotent_subscription_cooldown6',
   restrictIpAfterFailedCharge: {
     enabled: true,
     count: 5,
     cooldown: 'PT1H',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   refundPercentLimit: 100,
   confirmationRequired: false,
@@ -51,9 +46,6 @@ const merchantWebhookSecurityConfiguration: MerchantWebhookSecurityConfiguration
     enabled: true,
     period: 'monthly',
     rollingWindow: true,
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

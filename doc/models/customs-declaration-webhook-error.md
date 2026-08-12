@@ -31,21 +31,9 @@ const customsDeclarationWebhookError: CustomsDeclarationWebhookError = {
   others: [
     {
       type: 'related_item',
-      credentialsId: '000013b6-0000-0000-0000-000000000000',
-      message: [
-        'message4',
-        'message5',
-        'message6'
-      ],
       itemName: 'charge',
-      additionalProperties: {
-        'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-      },
     }
   ],
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

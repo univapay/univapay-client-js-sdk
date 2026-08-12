@@ -41,8 +41,20 @@ const refundList: RefundList = {
       reason: RefundReasonResponse.CustomerRequest,
       message: 'Customer returned item',
       error: {
+        code: 24,
+        message: 'message4',
+        detail: 'detail0',
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
       },
       metadata: {
+        orderId: 'order_id0',
+        univapayName: 'univapay-name8',
+        univapayPhoneNumber: 'univapay-phone-number2',
+        additionalProperties: {
+          'exampleAdditionalProperty': 'String4'
+        },
       },
       mode: ChargeMode.Live,
       createdOn: '2026-04-09T07:35:50.000000Z',
@@ -62,9 +74,20 @@ const refundList: RefundList = {
       reason: RefundReasonResponse.Duplicate,
       message: 'Duplicate charge',
       error: {
+        code: 24,
+        message: 'message4',
+        detail: 'detail0',
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
       },
       metadata: {
         orderId: 'ORD-1002',
+        univapayName: 'univapay-name8',
+        univapayPhoneNumber: 'univapay-phone-number2',
+        additionalProperties: {
+          'exampleAdditionalProperty': 'String4'
+        },
       },
       mode: ChargeMode.Live,
       createdOn: '2026-04-10T10:00:00.000000Z',

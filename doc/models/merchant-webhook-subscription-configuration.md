@@ -33,9 +33,6 @@ const merchantWebhookSubscriptionConfiguration: MerchantWebhookSubscriptionConfi
   suspendOnCancel: true,
   allowMerchantAmountPatch: false,
   allowMerchantDueDatePatch: false,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

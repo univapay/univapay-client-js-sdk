@@ -31,14 +31,8 @@ import { MerchantWebhookCardBrandPercentFees } from 'univapay-client-sdk';
 
 const merchantWebhookCardBrandPercentFees: MerchantWebhookCardBrandPercentFees = {
   visa: 3.6,
-  americanExpress: 133.02,
   mastercard: 3.6,
-  maestro: 115.58,
-  discover: 104.6,
   jcb: 3.8,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

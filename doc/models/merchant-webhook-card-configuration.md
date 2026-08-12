@@ -41,14 +41,9 @@ const merchantWebhookCardConfiguration: MerchantWebhookCardConfiguration = {
   enabled: true,
   debitEnabled: true,
   prepaidEnabled: false,
-  debitAuthorizationEnabled: false,
-  prepaidAuthorizationEnabled: false,
   foreignCardsAllowed: false,
   threeDsRequired: true,
   allowDirectTokenCreation: false,
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 

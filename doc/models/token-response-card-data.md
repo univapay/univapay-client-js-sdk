@@ -41,9 +41,6 @@ const tokenResponseCardData: TokenResponseCardData = {
     category: 'standard',
     issuer: null,
     subBrand: 'none',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   billing: {
     line1: '1-1-1',
@@ -56,9 +53,6 @@ const tokenResponseCardData: TokenResponseCardData = {
       countryCode: 81,
       localNumber: '08012341234',
     },
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   cvvAuthorize: {
     enabled: true,
@@ -66,17 +60,11 @@ const tokenResponseCardData: TokenResponseCardData = {
     chargeId: null,
     credentialsId: null,
     currency: 'JPY',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   cvvAuthorizeCheck: {
     status: 'successful',
     chargeId: null,
     date: '2026-04-09T07:35:50Z',
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
   },
   threeDs: {
     enabled: true,
@@ -85,12 +73,6 @@ const tokenResponseCardData: TokenResponseCardData = {
     redirectId: null,
     exempted: false,
     error: null,
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },
 };
 ```

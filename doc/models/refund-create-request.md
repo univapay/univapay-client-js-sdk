@@ -33,10 +33,6 @@ const refundCreateRequest: RefundCreateRequest = {
   currency: 'JPY',
   reason: RefundReasonRequest.CustomerRequest,
   message: 'Customer returned item',
-  metadata: {},
-  additionalProperties: {
-    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-  },
 };
 ```
 
