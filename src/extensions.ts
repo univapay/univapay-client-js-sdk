@@ -100,6 +100,34 @@ declare module './controllers/subscriptionsApi.js' {
   }
 }
 
+// Valid transitions out of each non-final charge status; polling stops only
+// when the charge reaches a status reachable from where it started — e.g.
+// polling an `awaiting` charge (3DS) waits for `authorized`, it does not stop
+// on `awaiting`.
+const chargeTransitions: Partial<Record<ChargeStatus, readonly ChargeStatus[]>> = {
+  [ChargeStatus.Pending]: [
+    ChargeStatus.Awaiting,
+    ChargeStatus.Authorized,
+    ChargeStatus.Successful,
+    ChargeStatus.Failed,
+    ChargeStatus.Error,
+    ChargeStatus.Canceled,
+  ],
+  [ChargeStatus.Awaiting]: [
+    ChargeStatus.Authorized,
+    ChargeStatus.Successful,
+    ChargeStatus.Failed,
+    ChargeStatus.Error,
+    ChargeStatus.Canceled,
+  ],
+  [ChargeStatus.Authorized]: [
+    ChargeStatus.Successful,
+    ChargeStatus.Failed,
+    ChargeStatus.Error,
+    ChargeStatus.Canceled,
+  ],
+};
+
 ChargesApi.prototype.pollCharge = async function (
   this: ChargesApi,
   storeId: string,
@@ -107,27 +135,31 @@ ChargesApi.prototype.pollCharge = async function (
   maxAttempts: number = 10,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<Charge>> {
-  const terminalStatuses = [
-    ChargeStatus.Successful,
-    ChargeStatus.Failed,
-    ChargeStatus.Error,
-    ChargeStatus.Canceled,
-    ChargeStatus.Authorized,
-    ChargeStatus.Awaiting,
-  ];
+  // Instant read (no hold) to key the transition map off the charge's current
+  // status; a held first read could observe a transition and re-key the map
+  // one state too far.
+  let response = await this.getCharge(storeId, id, undefined, requestOptions);
+  const status = response.result?.status;
+  const targets = chargeTransitions[status ?? ChargeStatus.Pending];
+  if (!targets) {
+    // Already in a final status polling cannot leave.
+    return response;
+  }
   let attempts = 0;
   while (attempts < maxAttempts) {
-    const response = await this.getCharge(storeId, id, true, requestOptions);
+    response = await this.getCharge(storeId, id, true, requestOptions);
     if (
       response.result &&
       response.result.status &&
-      terminalStatuses.includes(response.result.status)
+      targets.includes(response.result.status)
     ) {
       return response;
     }
     attempts++;
   }
-  return this.getCharge(storeId, id, true, requestOptions);
+  // Attempts exhausted: a poll timeout, not a failure — fall back to the
+  // webhook rather than treating the charge as failed.
+  return response;
 };
 
 CancelsApi.prototype.pollCancel = async function (

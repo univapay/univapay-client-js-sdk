@@ -17,6 +17,7 @@ export const DEFAULT_CONFIGURATION: Configuration = {
   timeout: 30000,
   environment: Environment.Production,
   baseUrl: 'https://api.univapay.com',
+  directDebitBaseUrl: 'https://direct-debit.gopay-services.com',
 };
 
 /** Default values for retry configuration parameters. */

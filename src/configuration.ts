@@ -25,6 +25,7 @@ export interface Configuration {
   timeout: number;
   environment: Environment;
   baseUrl: string;
+  directDebitBaseUrl: string;
   bearerAuthCredentials?: {
     secretKey: string;
     jwtToken: string;
@@ -62,6 +63,7 @@ export namespace Configuration {
     config.timeout = envVariables.TIMEOUT;
     config.environment = envVariables.ENVIRONMENT;
     config.baseUrl = envVariables.BASE_URL;
+    config.directDebitBaseUrl = envVariables.DIRECT_DEBIT_BASE_URL;
 
     if (envVariables.SECRET_KEY || envVariables.JWT_TOKEN) {
       if (!envVariables.SECRET_KEY || !envVariables.JWT_TOKEN) {
@@ -231,6 +233,7 @@ const configurationSchema: Schema<Partial<Configuration>> = object({
     ),
   ],
   baseUrl: ['baseUrl', optional(string())],
+  directDebitBaseUrl: ['directDebitBaseUrl', optional(string())],
   logging: [
     'logging',
     optional(

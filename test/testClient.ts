@@ -12,7 +12,8 @@ function createConfigurationFromEnvironment(): Partial<Configuration> {
   const config: Partial<Configuration> = {};
 
   const environment = process.env.UNIVAPAY_CLIENT_SDK_ENVIRONMENT;
-  const baseUrl = process.env.BASE_URL ?? process.env.UNIVAPAY_CLIENT_SDK_BASE_URL;
+  const baseUrl = process.env.UNIVAPAY_CLIENT_SDK_BASE_URL;
+  const directDebitBaseUrl = process.env.UNIVAPAY_CLIENT_SDK_DIRECT_DEBIT_BASE_URL;
   const timeout = process.env.UNIVAPAY_CLIENT_SDK_TIMEOUT;
   const secretKey = process.env.UNIVAPAY_CLIENT_SDK_SECRET_KEY;
   const jwtToken = process.env.UNIVAPAY_CLIENT_SDK_JWT_TOKEN;
@@ -23,6 +24,10 @@ function createConfigurationFromEnvironment(): Partial<Configuration> {
 
   if (baseUrl !== undefined) {
     config.baseUrl = baseUrl;
+  }
+
+  if (directDebitBaseUrl !== undefined) {
+    config.directDebitBaseUrl = directDebitBaseUrl;
   }
 
   if (timeout !== undefined && timeout !== '') {

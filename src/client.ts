@@ -64,7 +64,7 @@ export class Client implements ClientInterface {
         ? this._config.httpClientOptions.timeout
         : this._config.timeout;
     this._userAgent = updateUserAgent(
-      'TypeScript-SDK/1.0.1 (OS: {os-info}, Engine: {engine}/{engine-version})'
+      'TypeScript-SDK/1.0.2 (OS: {os-info}, Engine: {engine}/{engine-version})'
     );
     this._requestBuilderFactory = createRequestHandlerFactory(
       (server) => getBaseUri(server, this._config),
@@ -166,6 +166,9 @@ function getBaseUri(server: Server = 'default', config: Configuration): string {
   if (config.environment === Environment.Production) {
     if (server === 'default') {
       return pathTemplate`${new SkipEncode(config.baseUrl)}`;
+    }
+    if (server === 'directDebit') {
+      return pathTemplate`${new SkipEncode(config.directDebitBaseUrl)}`;
     }
   }
   throw new Error('Could not get Base URL. Invalid environment or server.');

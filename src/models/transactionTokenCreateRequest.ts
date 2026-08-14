@@ -29,6 +29,7 @@ import {
   transactionTokenCreateRequestTypeSchema,
 } from './transactionTokenCreateRequestType.js';
 
+/** Request payload for creating a transaction token, which represents a payment method to charge against. */
 export interface TransactionTokenCreateRequest {
   /** Transaction Token Create Request Payment Type schema. */
   paymentType: TransactionTokenCreateRequestPaymentType;

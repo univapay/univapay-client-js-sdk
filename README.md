@@ -36,10 +36,10 @@ We will assume that all requests are going to originate from a backend server th
 Run the following command from your project directory to install the package from npm:
 
 ```bash
-npm install univapay-client-sdk@1.0.1
+npm install univapay-client-sdk@1.0.2
 ```
 
-For additional package details, see the [Npm page for the univapay-client-sdk@1.0.1 npm](https://www.npmjs.com/package/univapay-client-sdk/v/1.0.1).
+For additional package details, see the [Npm page for the univapay-client-sdk@1.0.2 npm](https://www.npmjs.com/package/univapay-client-sdk/v/1.0.2).
 
 ## Test the SDK
 
@@ -66,6 +66,7 @@ The following parameters are configurable for the API Client:
 | Parameter | Type | Description |
 |  --- | --- | --- |
 | baseUrl | `string` | Base URL for the API<br>*Default*: `'https://api.univapay.com'` |
+| directDebitBaseUrl | `string` | Base URL for the Direct Debit API<br>*Default*: `'https://direct-debit.gopay-services.com'` |
 | environment | [`Environment`](README.md#environments) | The API environment. <br> **Default: `Environment.Production`** |
 | timeout | `number` | Timeout for API calls.<br>*Default*: `30000` |
 | httpClientOptions | [`Partial<HttpClientOptions>`](doc/http-client-options.md) | Stable configurable http client options. |
@@ -96,6 +97,7 @@ const client = new Client({
     }
   },
   baseUrl: 'https://api.univapay.com',
+  directDebitBaseUrl: 'https://direct-debit.gopay-services.com',
 });
 ```
 
@@ -159,6 +161,7 @@ This API uses the following authentication schemes.
 ## List of APIs
 
 * [Transaction Tokens](doc/controllers/transaction-tokens.md)
+* [Direct Debit](doc/controllers/direct-debit.md)
 * [Charges](doc/controllers/charges.md)
 * [Refunds](doc/controllers/refunds.md)
 * [Subscriptions](doc/controllers/subscriptions.md)

@@ -47,6 +47,7 @@ const client = Client.fromEnvironment({
 TIMEOUT=30000
 ENVIRONMENT=production
 BASE_URL=https://api.univapay.com
+DIRECT_DEBIT_BASE_URL=https://direct-debit.gopay-services.com
 
 # Authentication Credentials
 ACCESS_TOKEN=accesstoken

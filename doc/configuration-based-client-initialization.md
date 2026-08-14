@@ -43,6 +43,7 @@ const client = Client.fromJsonConfig(JSON.stringify(configModule.default));
   "timeout": 30000,
   "environment": "production",
   "baseUrl": "https://api.univapay.com",
+  "directDebitBaseUrl": "https://direct-debit.gopay-services.com",
   "bearerAuthCredentials": {
     "accessToken": "accesstoken"
   },
