@@ -24,7 +24,7 @@ Token Response Card Data Cvv Authorize Check schema.
 import { TokenResponseCardDataCvvAuthorizeCheck } from 'univapay-client-sdk';
 
 const tokenResponseCardDataCvvAuthorizeCheck: TokenResponseCardDataCvvAuthorizeCheck = {
-  status: 'successful',
+  status: 'current',
   chargeId: null,
   date: '2026-04-09T07:35:50Z',
 };

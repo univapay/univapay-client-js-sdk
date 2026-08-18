@@ -6,15 +6,18 @@
 
 import {
   CursorDirectionQuery,
+  EnableTokenThreeDsRequest,
+  ModeQuery,
   ThreeDsIssuerToken,
   TokenResponseCardDataThreeDsStatus,
   TransactionToken,
+  TransactionTokenActiveFilter,
   TransactionTokenCreateRequest,
   TransactionTokenCreateRequestPaymentType,
   TransactionTokenCreateRequestType,
   TransactionTokenList,
+  TransactionTokenListType,
   TransactionTokenMode,
-  TransactionTokenPaymentType,
   TransactionTokensApi,
   TransactionTokenType,
   TransactionTokenUpdateRequest,
@@ -74,23 +77,7 @@ describe('TransactionTokensApi', () => {
     expectHeadersToMatch(response.headers, expectedHeaders);
 
     const expected: TransactionToken = {
-      id: '11f11e85-e9e9-b198-b990-c3a715943241',
-      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
-      email: 'test@test.com',
-      paymentType: TransactionTokenPaymentType.Card,
-      active: true,
-      mode: TransactionTokenMode.Live,
-      type: TransactionTokenType.Recurring,
-      usageLimit: null,
-      confirmed: null,
-      metadata: {
-        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
-        'univapay-name': 'test',
-        'univapay-phone-number': '+81 08012341234'
-      },
-      createdOn: '2026-03-13T02:39:52.908468Z',
-      updatedOn: '2026-03-13T02:39:52.908468Z',
-      lastUsedOn: null,
+      paymentType: 'card',
       data: {
         card: {
           cardholder: 'TEST TEST',
@@ -137,6 +124,22 @@ describe('TransactionTokensApi', () => {
           error: null,
         },
       },
+      id: '11f11e85-e9e9-b198-b990-c3a715943241',
+      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
+      email: 'test@test.com',
+      active: true,
+      mode: TransactionTokenMode.Live,
+      type: TransactionTokenType.Recurring,
+      usageLimit: null,
+      confirmed: null,
+      metadata: {
+        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
+        'univapay-name': 'test',
+        'univapay-phone-number': '+81 08012341234'
+      },
+      createdOn: '2026-03-13T02:39:52.908468Z',
+      updatedOn: '2026-03-13T02:39:52.908468Z',
+      lastUsedOn: null,
     };
 
     expect(response.result).not.toBeNull();
@@ -148,6 +151,16 @@ describe('TransactionTokensApi', () => {
   });
 
   it('should Test listAllTransactionTokens', async () => {
+    const search = 'tokyo';
+
+    const customerId = '8a3f1b8e-2c1a-4b7a-9c2e-6f6b6f6e2b10';
+
+    const type = TransactionTokenListType.Recurring;
+
+    const mode = ModeQuery.Live;
+
+    const active = TransactionTokenActiveFilter.Active;
+
     const limit = 10;
 
     const cursor = '3541d4fa-596d-428e-8a36-f274e1b3d505';
@@ -155,7 +168,16 @@ describe('TransactionTokensApi', () => {
     const cursorDirection = CursorDirectionQuery.Desc;
 
     const response = await makeApiCall(
-      () => controller.listAllTransactionTokens(limit, cursor, cursorDirection)
+      () => controller.listAllTransactionTokens(
+        search,
+        customerId,
+        type,
+        mode,
+        active,
+        limit,
+        cursor,
+        cursorDirection
+      )
     );
 
     expect(response.statusCode).toBe(200);
@@ -233,6 +255,16 @@ describe('TransactionTokensApi', () => {
   it('should Test listStoreTransactionTokens', async () => {
     const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
 
+    const search = 'tokyo';
+
+    const customerId = '8a3f1b8e-2c1a-4b7a-9c2e-6f6b6f6e2b10';
+
+    const type = TransactionTokenListType.Recurring;
+
+    const mode = ModeQuery.Live;
+
+    const active = TransactionTokenActiveFilter.Active;
+
     const limit = 10;
 
     const cursor = '3541d4fa-596d-428e-8a36-f274e1b3d505';
@@ -242,6 +274,11 @@ describe('TransactionTokensApi', () => {
     const response = await makeApiCall(
       () => controller.listStoreTransactionTokens(
         storeId,
+        search,
+        customerId,
+        type,
+        mode,
+        active,
         limit,
         cursor,
         cursorDirection
@@ -325,8 +362,10 @@ describe('TransactionTokensApi', () => {
 
     const id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4';
 
+    const polling = true;
+
     const response = await makeApiCall(
-      () => controller.getTransactionToken(storeId, id)
+      () => controller.getTransactionToken(storeId, id, polling)
     );
 
     expect(response.statusCode).toBe(200);
@@ -336,23 +375,7 @@ describe('TransactionTokensApi', () => {
     expectHeadersToMatch(response.headers, expectedHeaders);
 
     const expected: TransactionToken = {
-      id: '11f11e85-e9e9-b198-b990-c3a715943241',
-      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
-      email: 'test@test.com',
-      paymentType: TransactionTokenPaymentType.Card,
-      active: true,
-      mode: TransactionTokenMode.Live,
-      type: TransactionTokenType.Recurring,
-      usageLimit: null,
-      confirmed: null,
-      metadata: {
-        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
-        'univapay-name': 'test',
-        'univapay-phone-number': '+81 08012341234'
-      },
-      createdOn: '2026-03-13T02:39:52.908468Z',
-      updatedOn: '2026-03-13T02:39:52.908468Z',
-      lastUsedOn: null,
+      paymentType: 'card',
       data: {
         card: {
           cardholder: 'TEST TEST',
@@ -399,6 +422,22 @@ describe('TransactionTokensApi', () => {
           error: null,
         },
       },
+      id: '11f11e85-e9e9-b198-b990-c3a715943241',
+      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
+      email: 'test@test.com',
+      active: true,
+      mode: TransactionTokenMode.Live,
+      type: TransactionTokenType.Recurring,
+      usageLimit: null,
+      confirmed: null,
+      metadata: {
+        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
+        'univapay-name': 'test',
+        'univapay-phone-number': '+81 08012341234'
+      },
+      createdOn: '2026-03-13T02:39:52.908468Z',
+      updatedOn: '2026-03-13T02:39:52.908468Z',
+      lastUsedOn: null,
     };
 
     expect(response.result).not.toBeNull();
@@ -453,23 +492,7 @@ describe('TransactionTokensApi', () => {
     expectHeadersToMatch(response.headers, expectedHeaders);
 
     const expected: TransactionToken = {
-      id: '11f11e85-e9e9-b198-b990-c3a715943241',
-      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
-      email: 'test@test.com',
-      paymentType: TransactionTokenPaymentType.Card,
-      active: true,
-      mode: TransactionTokenMode.Live,
-      type: TransactionTokenType.Recurring,
-      usageLimit: null,
-      confirmed: null,
-      metadata: {
-        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
-        'univapay-name': 'test',
-        'univapay-phone-number': '+81 08012341234'
-      },
-      createdOn: '2026-03-13T02:39:52.908468Z',
-      updatedOn: '2026-03-13T02:39:52.908468Z',
-      lastUsedOn: null,
+      paymentType: 'card',
       data: {
         card: {
           cardholder: 'TEST TEST',
@@ -516,6 +539,22 @@ describe('TransactionTokensApi', () => {
           error: null,
         },
       },
+      id: '11f11e85-e9e9-b198-b990-c3a715943241',
+      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
+      email: 'test@test.com',
+      active: true,
+      mode: TransactionTokenMode.Live,
+      type: TransactionTokenType.Recurring,
+      usageLimit: null,
+      confirmed: null,
+      metadata: {
+        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
+        'univapay-name': 'test',
+        'univapay-phone-number': '+81 08012341234'
+      },
+      createdOn: '2026-03-13T02:39:52.908468Z',
+      updatedOn: '2026-03-13T02:39:52.908468Z',
+      lastUsedOn: null,
     };
 
     expect(response.result).not.toBeNull();
@@ -536,6 +575,190 @@ describe('TransactionTokensApi', () => {
     );
 
     expect(response.statusCode).toBe(204);
+  });
+
+  it('should Test enableTokenThreeDs', async () => {
+    const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
+
+    const id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4';
+
+    const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';
+
+    const body: EnableTokenThreeDsRequest = {
+      redirectEndpoint: 'https://univapay.com/3ds-redirect',
+    };
+
+    const response = await makeApiCall(
+      () => controller.enableTokenThreeDs(storeId, id, idempotencyKey, body)
+    );
+
+    expect(response.statusCode).toBe(200);
+
+    const expectedHeaders = { 'Content-Type': ['application/json', true] };
+
+    expectHeadersToMatch(response.headers, expectedHeaders);
+
+    const expected: TransactionToken = {
+      paymentType: 'card',
+      data: {
+        card: {
+          cardholder: 'TEST TEST',
+          expMonth: 9,
+          expYear: 2026,
+          cardBin: '424242',
+          lastFour: '424242',
+          brand: 'visa',
+          cardType: 'credit',
+          country: 'JP',
+          category: 'standard',
+          issuer: 'issuer',
+          subBrand: 'none',
+        },
+        billing: {
+          line1: null,
+          line2: null,
+          state: null,
+          city: null,
+          country: null,
+          zip: null,
+          phoneNumber: {
+            countryCode: 81,
+            localNumber: '08012341234',
+          },
+        },
+        cvvAuthorize: {
+          enabled: false,
+          status: null,
+          chargeId: null,
+          credentialsId: null,
+          currency: null,
+        },
+        cvvAuthorizeCheck: {
+          status: null,
+          chargeId: null,
+          date: null,
+        },
+        threeDs: {
+          enabled: true,
+          status: TokenResponseCardDataThreeDsStatus.Pending,
+          redirectEndpoint: 'https://univapay.com/redirect/index.html',
+          exempted: false,
+          error: null,
+        },
+      },
+      id: '11f11e85-e9e9-b198-b990-c3a715943241',
+      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
+      email: 'test@test.com',
+      active: true,
+      mode: TransactionTokenMode.Live,
+      type: TransactionTokenType.Recurring,
+      usageLimit: null,
+      confirmed: null,
+      metadata: {
+        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
+        'univapay-name': 'test',
+        'univapay-phone-number': '+81 08012341234'
+      },
+      createdOn: '2026-03-13T02:39:52.908468Z',
+      updatedOn: '2026-03-13T02:39:52.908468Z',
+      lastUsedOn: null,
+    };
+
+    expect(response.result).not.toBeNull();
+    expectMatchingWithOptions(
+      expected,
+      response.result,
+      { allowExtra: true, isOrdered: false, checkValues: false }
+    );
+  });
+
+  it('should Test disableTokenThreeDs', async () => {
+    const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
+
+    const id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4';
+
+    const response = await makeApiCall(
+      () => controller.disableTokenThreeDs(storeId, id)
+    );
+
+    expect(response.statusCode).toBe(200);
+
+    const expectedHeaders = { 'Content-Type': ['application/json', true] };
+
+    expectHeadersToMatch(response.headers, expectedHeaders);
+
+    const expected: TransactionToken = {
+      paymentType: 'card',
+      data: {
+        card: {
+          cardholder: 'TEST TEST',
+          expMonth: 9,
+          expYear: 2026,
+          cardBin: '424242',
+          lastFour: '424242',
+          brand: 'visa',
+          cardType: 'credit',
+          country: 'JP',
+          category: 'standard',
+          issuer: 'issuer',
+          subBrand: 'none',
+        },
+        billing: {
+          line1: null,
+          line2: null,
+          state: null,
+          city: null,
+          country: null,
+          zip: null,
+          phoneNumber: {
+            countryCode: 81,
+            localNumber: '08012341234',
+          },
+        },
+        cvvAuthorize: {
+          enabled: false,
+          status: null,
+          chargeId: null,
+          credentialsId: null,
+          currency: null,
+        },
+        cvvAuthorizeCheck: {
+          status: null,
+          chargeId: null,
+          date: null,
+        },
+        threeDs: {
+          enabled: true,
+          status: TokenResponseCardDataThreeDsStatus.Pending,
+          redirectEndpoint: 'https://univapay.com/redirect/index.html',
+          exempted: false,
+          error: null,
+        },
+      },
+      id: '11f11e85-e9e9-b198-b990-c3a715943241',
+      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
+      email: 'test@test.com',
+      active: true,
+      mode: TransactionTokenMode.Live,
+      type: TransactionTokenType.Recurring,
+      usageLimit: null,
+      confirmed: null,
+      metadata: {
+        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
+        'univapay-name': 'test',
+        'univapay-phone-number': '+81 08012341234'
+      },
+      createdOn: '2026-03-13T02:39:52.908468Z',
+      updatedOn: '2026-03-13T02:39:52.908468Z',
+      lastUsedOn: null,
+    };
+
+    expect(response.result).not.toBeNull();
+    expectMatchingWithOptions(
+      expected,
+      response.result,
+      { allowExtra: true, isOrdered: false, checkValues: false }
+    );
   });
 
   it('should Test getTokenThreeDsIssuerToken', async () => {

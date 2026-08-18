@@ -4,6 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
+import { TokenEvent } from '../../models/tokenEvent';
 import { TokenWebhookEvent } from '../../models/tokenWebhookEvent';
 import { isUnknownEvent, UnknownEvent } from '../unknownEvent';
 import { TokenEventParsingResult } from './tokenEventParsingResult';
@@ -13,6 +14,18 @@ import { TokenEventParsingResult } from './tokenEventParsingResult';
  */
 export type TokenParsingResult = TokenEventParsingResult | UnknownEvent;
 
+// CUSTOMIZATION (S6, documented library limitation): every `token_*` webhook shares
+// one wire shape (TokenWebhookEvent) discriminated only by the `event` field, so the
+// spec's oneOf maps all seven `event` values to the *same* schema reference. The
+// generated per-event guards below used to all delegate to
+// `TokenEventParsingResult.isTokenWebhookEvent(result)`, i.e. "is this shape valid at
+// all" — never checking which event it actually was. Worse, @apimatic/schema's oneOf
+// resolver appears to memoize type identity per schema object the first time it
+// validates a discriminator value against a shared schema reference, so re-validating
+// the *same* schema under a *different* discriminator key intermittently returns
+// false (only the first-seen keys, 'token_created'/'token_updated', kept passing).
+// Fixed here by checking the mapped `event` discriminator directly instead of
+// re-running the shared-schema validity check — simpler and actually correct.
 export namespace TokenParsingResult {
   /**
    * Validation method to narrow down the parsing result
@@ -34,7 +47,7 @@ export namespace TokenParsingResult {
   export function isTokenCreatedEvent(
     result: TokenParsingResult
   ): result is TokenWebhookEvent {
-    return TokenEventParsingResult.isTokenWebhookEvent(result);
+    return !isUnknownEvent(result) && result.event === TokenEvent.TokenCreated;
   }
 
   /**
@@ -46,7 +59,7 @@ export namespace TokenParsingResult {
   export function isTokenUpdatedEvent(
     result: TokenParsingResult
   ): result is TokenWebhookEvent {
-    return TokenEventParsingResult.isTokenWebhookEvent(result);
+    return !isUnknownEvent(result) && result.event === TokenEvent.TokenUpdated;
   }
 
   /**
@@ -58,7 +71,10 @@ export namespace TokenParsingResult {
   export function isTokenThreeDsUpdatedEvent(
     result: TokenParsingResult
   ): result is TokenWebhookEvent {
-    return TokenEventParsingResult.isTokenWebhookEvent(result);
+    return (
+      !isUnknownEvent(result) &&
+      result.event === TokenEvent.TokenThreeDSUpdated
+    );
   }
 
   /**
@@ -70,7 +86,10 @@ export namespace TokenParsingResult {
   export function isTokenCvvAuthUpdatedEvent(
     result: TokenParsingResult
   ): result is TokenWebhookEvent {
-    return TokenEventParsingResult.isTokenWebhookEvent(result);
+    return (
+      !isUnknownEvent(result) &&
+      result.event === TokenEvent.TokenCvvAuthUpdated
+    );
   }
 
   /**
@@ -82,7 +101,10 @@ export namespace TokenParsingResult {
   export function isTokenCvvAuthCheckUpdatedEvent(
     result: TokenParsingResult
   ): result is TokenWebhookEvent {
-    return TokenEventParsingResult.isTokenWebhookEvent(result);
+    return (
+      !isUnknownEvent(result) &&
+      result.event === TokenEvent.TokenCvvAuthCheckUpdated
+    );
   }
 
   /**
@@ -94,7 +116,7 @@ export namespace TokenParsingResult {
   export function isTokenReplacedEvent(
     result: TokenParsingResult
   ): result is TokenWebhookEvent {
-    return TokenEventParsingResult.isTokenWebhookEvent(result);
+    return !isUnknownEvent(result) && result.event === TokenEvent.TokenReplaced;
   }
 
   /**
@@ -106,6 +128,9 @@ export namespace TokenParsingResult {
   export function isRecurringTokenDeletedEvent(
     result: TokenParsingResult
   ): result is TokenWebhookEvent {
-    return TokenEventParsingResult.isTokenWebhookEvent(result);
+    return (
+      !isUnknownEvent(result) &&
+      result.event === TokenEvent.RecurringTokenDeleted
+    );
   }
 }

@@ -62,7 +62,7 @@ export interface SubscriptionCreateRequest {
   firstChargeCaptureAfter?: string;
   /** A free-form dictionary for custom metadata. */
   metadata?: GenericMetadata;
-  /** Charge Create Request Three Ds schema. */
+  /** Charge Create Request Three Ds schema. Either supply `mode` (and optionally `redirect_endpoint`) to have Univapay run 3DS, or supply all six external-MPI fields (`authentication_value` through `transaction_status`) when 3DS authentication was already completed outside of Univapay — in that case `mode` is set to `provided` automatically and must not be sent. */
   threeDs?: ChargeCreateRequestThreeDs;
   additionalProperties?: Record<string, unknown>;
 }

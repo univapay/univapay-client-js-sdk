@@ -560,15 +560,15 @@ describe('ChargesApi', () => {
 
     const id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4';
 
+    const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';
+
     const body: ChargeCaptureRequest = {
       amount: 1000,
       currency: 'JPY',
     };
 
-    const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';
-
     const response = await makeApiCall(
-      () => controller.captureCharge(storeId, id, body, idempotencyKey)
+      () => controller.captureCharge(storeId, id, idempotencyKey, body)
     );
 
     expect(response.statusCode).toBe(200);

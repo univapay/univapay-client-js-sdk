@@ -16,7 +16,7 @@ A free-form dictionary for custom metadata.
 | `orderId` | `string \| undefined` | Optional | Example of a custom metadata key. |
 | `univapayName` | `string \| undefined` | Optional | Consumer name passed to payment processors that require it (e.g., konbini, bank transfer). |
 | `univapayPhoneNumber` | `string \| undefined` | Optional | Consumer phone number passed to payment processors that require it. |
-| `additionalProperties` | [`Record<string, GenericMetadataValue>`](../../doc/models/containers/generic-metadata-value.md) | Optional | Allowed values for metadata properties. |
+| `additionalProperties` | [`Record<string, GenericMetadataValue>`](../../doc/models/containers/generic-metadata-value.md) | Optional | Allowed values for metadata properties. Values may be a string, number, boolean, null, or an array of any of the above — but not a nested object; the server rejects metadata whose direct property values are JSON objects. |
 
 ## Example
 

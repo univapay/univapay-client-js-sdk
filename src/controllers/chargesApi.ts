@@ -606,29 +606,33 @@ export class ChargesApi extends BaseApi {
 
   /**
    * Captures a previously authorized charge (where `capture` was set to false during creation).  The
-   * capture amount must be less than or equal to the authorized amount, and the currency must match.
+   * capture amount must be less than or equal to the authorized amount, and the currency must match. The
+   * request body — and both of its fields — is optional: if omitted entirely, the full outstanding
+   * authorized amount (in the originally requested currency) is captured.
    *
    * @param storeId         The unique identifier of the store.
    * @param id              The unique identifier of the resource.
-   * @param body            Request payload for capturing an authorized charge.
    * @param idempotencyKey  An optional idempotency key to prevent double charges and
    *                                                       duplicate operations. We recommend a randomly generated UUID
    *                                                       (v4).
+   * @param body            Optional request payload for capturing an authorized charge.
+   *                                                       Omit entirely to capture the full outstanding authorized
+   *                                                       amount.
    * @return Response from the API call
    */
   async captureCharge(
     storeId: string,
     id: string,
-    body: ChargeCaptureRequest,
     idempotencyKey?: string,
+    body?: ChargeCaptureRequest,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<unknown | undefined>> {
     const req = this.createRequest('POST');
     const mapped = req.prepareArgs({
       storeId: [storeId, string()],
       id: [id, string()],
-      body: [body, chargeCaptureRequestSchema],
       idempotencyKey: [idempotencyKey, optional(string())],
+      body: [body, optional(chargeCaptureRequestSchema)],
     });
     req.header('Content-Type', 'application/json');
     req.header('Idempotency-Key', mapped.idempotencyKey);

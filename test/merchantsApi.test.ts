@@ -57,11 +57,69 @@ describe('MerchantsApi', () => {
           notifyCustomer: true,
           notifyOnWebhookFailure: true,
         },
+        recurringTokenConfiguration: {
+          recurringType: 'infinite',
+          chargeWaitPeriod: 'P7D',
+          cardChargeCvvConfirmation: {
+            enabled: false,
+          },
+        },
+        securityConfiguration: {
+          cardChargeCooldown: 'PT5M',
+          subscriptionCooldown: 'PT10M',
+          restrictIpAfterFailedCharge: {
+            enabled: true,
+            count: 5,
+            cooldown: 'PT1H',
+          },
+          refundPercentLimit: 100,
+          confirmationRequired: false,
+          minRefundThreshold: 100,
+          limitRefundBySales: {
+            enabled: true,
+            period: 'monthly',
+            rollingWindow: true,
+          },
+        },
+        installmentsConfiguration: {
+          enabled: true,
+          cardProcessor: {
+            revolving: true,
+            fixedCycle: true,
+          },
+          supportedPaymentTypes: [
+            'card'
+          ],
+          minChargeAmount: {
+            amount: 3000,
+            currency: 'JPY',
+          },
+          maxPayoutPeriod: 'P12M',
+          onlyWithProcessor: true,
+        },
+        cardBrandPercentFees: {
+          visa: 3.6,
+          mastercard: 3.6,
+          jcb: 3.8,
+        },
         cardConfiguration: {
           enabled: true,
           debitEnabled: true,
           prepaidEnabled: false,
           threeDsRequired: true,
+        },
+        qrScanConfiguration: {
+          enabled: true,
+          forbiddenQrScanGateways: [
+            'wechat'
+          ],
+        },
+        convenienceConfiguration: {
+          enabled: true,
+          expiration: 'P3D',
+        },
+        paidyConfiguration: {
+          enabled: false,
         },
         onlineConfiguration: {
           enabled: true,

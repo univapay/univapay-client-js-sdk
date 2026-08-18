@@ -15,6 +15,18 @@ import {
 } from '../schema.js';
 import { GenericMetadata, genericMetadataSchema } from './genericMetadata.js';
 import {
+  SubscriptionInstallmentPlan,
+  subscriptionInstallmentPlanSchema,
+} from './subscriptionInstallmentPlan.js';
+import {
+  SubscriptionPeriod,
+  subscriptionPeriodSchema,
+} from './subscriptionPeriod.js';
+import {
+  SubscriptionPlanSettings,
+  subscriptionPlanSettingsSchema,
+} from './subscriptionPlanSettings.js';
+import {
   SubscriptionUpdateNextPayment,
   subscriptionUpdateNextPaymentSchema,
 } from './subscriptionUpdateNextPayment.js';
@@ -33,6 +45,16 @@ export interface SubscriptionUpdateRequest {
   transactionTokenId?: string;
   /** The recurring charge amount (applied to the cycle after the next one).  Not available for limited-cycle subscriptions.  To change the immediate next payment amount, update `next_payment.amount` instead. */
   amount?: number;
+  /** Subscription Period schema. */
+  period?: SubscriptionPeriod;
+  /** ISO-8601 Duration for custom frequency (e.g., P3D, P2M). Cannot be used together with `period`. Only allowed before the subscription's first payment has been paid. */
+  cyclicalPeriod?: string;
+  /** Different amount for the first charge. Only allowed while the subscription status is still editable (before it has started) and requires the App Token Secret. */
+  initialAmount?: number;
+  /** Configuration for limited-cycle subscriptions (Univapay side). */
+  subscriptionPlan?: SubscriptionPlanSettings;
+  /** Configuration for credit card company side installments. */
+  installmentPlan?: SubscriptionInstallmentPlan;
   /** A free-form dictionary for custom metadata. */
   metadata?: GenericMetadata;
   /** Update the subscription status.  `suspended`: Pause the subscription.  `unpaid`: Resume a suspended subscription. */
@@ -50,6 +72,17 @@ export const subscriptionUpdateRequestSchema: Schema<SubscriptionUpdateRequest> 
       {
         transactionTokenId: ['transaction_token_id', optional(string())],
         amount: ['amount', optional(number())],
+        period: ['period', optional(subscriptionPeriodSchema)],
+        cyclicalPeriod: ['cyclical_period', optional(string())],
+        initialAmount: ['initial_amount', optional(number())],
+        subscriptionPlan: [
+          'subscription_plan',
+          optional(subscriptionPlanSettingsSchema),
+        ],
+        installmentPlan: [
+          'installment_plan',
+          optional(subscriptionInstallmentPlanSchema),
+        ],
         metadata: ['metadata', optional(genericMetadataSchema)],
         status: ['status', optional(subscriptionUpdateStatusSchema)],
         scheduleSettings: [

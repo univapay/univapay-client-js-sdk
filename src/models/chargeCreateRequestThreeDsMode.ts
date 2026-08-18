@@ -14,6 +14,8 @@ export enum ChargeCreateRequestThreeDsMode {
   Require = 'require',
   Force = 'force',
   Skip = 'skip',
+  IfAvailable = 'if_available',
+  Provided = 'provided',
 }
 
 /**

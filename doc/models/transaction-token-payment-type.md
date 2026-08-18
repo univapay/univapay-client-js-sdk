@@ -16,12 +16,14 @@ Transaction Token Payment Type schema.
 | `Online` |
 | `Konbini` |
 | `BankTransfer` |
+| `QrScan` |
+| `QrMerchant` |
 
 ## Example
 
 ```ts
 import { TransactionTokenPaymentType } from 'univapay-client-sdk';
 
-const transactionTokenPaymentType = TransactionTokenPaymentType.Paidy;
+const transactionTokenPaymentType = TransactionTokenPaymentType.Card;
 ```
 

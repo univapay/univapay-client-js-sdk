@@ -6,6 +6,14 @@
 
 import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
 import {
+  CreateCustomerIdRequest,
+  createCustomerIdRequestSchema,
+} from '../models/createCustomerIdRequest.js';
+import {
+  CreateCustomerIdResponse,
+  createCustomerIdResponseSchema,
+} from '../models/createCustomerIdResponse.js';
+import {
   CursorDirectionQuery,
   cursorDirectionQuerySchema,
 } from '../models/cursorDirectionQuery.js';
@@ -179,5 +187,87 @@ export class StoresApi extends BaseApi {
     req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
     req.authenticate([{ jwtToken: true }]);
     return req.callAsJson(storeSchema, requestOptions);
+  }
+
+  /**
+   * Derives a deterministic, store-scoped UUID from a local customer identifier supplied by the merchant.
+   * Calling this endpoint again with the same `customer_id` for the same store always returns the same
+   * UUID — the operation has no side effects (nothing is persisted), so it is safe to call repeatedly
+   * and does not require an `Idempotency-Key`. App Token Secret is required.
+   *
+   * @param storeId      The unique identifier of the store.
+   * @param body         Request payload for deriving a customer ID.
+   * @return Response from the API call
+   */
+  async createCustomerId(
+    storeId: string,
+    body: CreateCustomerIdRequest,
+    requestOptions?: RequestOptions
+  ): Promise<ApiResponse<CreateCustomerIdResponse>> {
+    const req = this.createRequest('POST');
+    const mapped = req.prepareArgs({
+      storeId: [storeId, string()],
+      body: [body, createCustomerIdRequestSchema],
+    });
+    req.header('Content-Type', 'application/json');
+    req.json(mapped.body);
+    req.appendTemplatePath`/stores/${mapped.storeId}/create_customer_id`;
+    req.throwOn(
+      400,
+      ExternalApiError,
+      true,
+      'HTTP 400 Bad Request: {$response.body#/code}'
+    );
+    req.throwOn(
+      401,
+      ExternalApiError,
+      true,
+      'HTTP 401 Unauthorized: {$response.body#/code}'
+    );
+    req.throwOn(
+      403,
+      ExternalApiError,
+      true,
+      'HTTP 403 Forbidden: {$response.body#/code}'
+    );
+    req.throwOn(
+      404,
+      ExternalApiError,
+      true,
+      'HTTP 404 Not Found: {$response.body#/code}'
+    );
+    req.throwOn(
+      429,
+      ApiError,
+      true,
+      'HTTP 429 Rate Limited: {$response.body#/code}'
+    );
+    req.throwOn(
+      409,
+      ApiError,
+      true,
+      'HTTP 409 Conflict: {$response.body#/code}'
+    );
+    req.throwOn(
+      500,
+      ApiError,
+      true,
+      'HTTP 500 Server Error: {$response.body#/code}'
+    );
+    req.throwOn(
+      503,
+      ApiError,
+      true,
+      'HTTP 503 Unavailable: {$response.body#/code}'
+    );
+    req.throwOn(
+      504,
+      ApiError,
+      true,
+      'HTTP 504 Timeout: {$response.body#/code}'
+    );
+    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
+    req.authenticate([{ jwtToken: true }]);
+    return req.callAsJson(createCustomerIdResponseSchema, requestOptions);
   }
 }

@@ -38,6 +38,14 @@ import {
   subscriptionPaymentListSchema,
 } from '../models/subscriptionPaymentList.js';
 import {
+  SubscriptionSimulationPayment,
+  subscriptionSimulationPaymentSchema,
+} from '../models/subscriptionSimulationPayment.js';
+import {
+  SubscriptionSimulationRequest,
+  subscriptionSimulationRequestSchema,
+} from '../models/subscriptionSimulationRequest.js';
+import {
   SubscriptionStatus,
   subscriptionStatusSchema,
 } from '../models/subscriptionStatus.js';
@@ -49,7 +57,7 @@ import {
   SubscriptionUpdateRequest,
   subscriptionUpdateRequestSchema,
 } from '../models/subscriptionUpdateRequest.js';
-import { boolean, number, optional, string } from '../schema.js';
+import { array, boolean, number, optional, string } from '../schema.js';
 import { BaseApi } from './baseApi.js';
 import { ApiError } from '@apimatic/core';
 import { ExternalApiError } from '../errors/externalApiError.js';
@@ -84,6 +92,9 @@ export class SubscriptionsApi extends BaseApi {
   /**
    * Lists all subscriptions across all stores.
    *
+   * @param search           Search by metadata values.
+   * @param status           Filter subscriptions by current status.
+   * @param mode             Filter subscriptions by processing mode.
    * @param limit            Maximum number of resources to return in one page.
    * @param cursor           Cursor pointing to the resource after which pagination should
    *                                                 continue.
@@ -91,6 +102,9 @@ export class SubscriptionsApi extends BaseApi {
    * @return Response from the API call
    */
   async listAllSubscriptions(
+    search?: string,
+    status?: SubscriptionStatus,
+    mode?: ChargeMode,
     limit?: number,
     cursor?: string,
     cursorDirection?: CursorDirectionQuery,
@@ -98,15 +112,107 @@ export class SubscriptionsApi extends BaseApi {
   ): Promise<ApiResponse<SubscriptionList>> {
     const req = this.createRequest('GET', '/subscriptions');
     const mapped = req.prepareArgs({
+      search: [search, optional(string())],
+      status: [status, optional(subscriptionStatusSchema)],
+      mode: [mode, optional(chargeModeSchema)],
       limit: [limit, optional(number())],
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
+    req.query('search', mapped.search, unindexedPrefix);
+    req.query('status', mapped.status, unindexedPrefix);
+    req.query('mode', mapped.mode, unindexedPrefix);
     req.query('limit', mapped.limit, unindexedPrefix);
     req.query('cursor', mapped.cursor, unindexedPrefix);
     req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
     req.authenticate([{ jwtToken: true }]);
     return req.callAsJson(subscriptionListSchema, requestOptions);
+  }
+
+  /**
+   * Simulates the payment schedule that a subscription would follow, without creating a live
+   * subscription or a transaction token. Returns a bare array of the scheduled payments that would
+   * result from the given amount, currency, period (or cyclical period), and plan settings.
+   *
+   * @param idempotencyKey  An optional idempotency key to prevent double
+   *                                                                charges and duplicate operations. We recommend a
+   *                                                                randomly generated UUID (v4).
+   * @param body            Subscription Plan Simulation request
+   * @return Response from the API call
+   */
+  async simulateSubscriptionPlan(
+    idempotencyKey?: string,
+    body?: SubscriptionSimulationRequest,
+    requestOptions?: RequestOptions
+  ): Promise<ApiResponse<SubscriptionSimulationPayment[]>> {
+    const req = this.createRequest('POST', '/subscriptions/simulate_plan');
+    const mapped = req.prepareArgs({
+      idempotencyKey: [idempotencyKey, optional(string())],
+      body: [body, optional(subscriptionSimulationRequestSchema)],
+    });
+    req.header('Content-Type', 'application/json');
+    req.header('Idempotency-Key', mapped.idempotencyKey);
+    req.json(mapped.body);
+    req.throwOn(
+      400,
+      ExternalApiError,
+      true,
+      'HTTP 400 Bad Request: {$response.body#/code}'
+    );
+    req.throwOn(
+      401,
+      ExternalApiError,
+      true,
+      'HTTP 401 Unauthorized: {$response.body#/code}'
+    );
+    req.throwOn(
+      403,
+      ExternalApiError,
+      true,
+      'HTTP 403 Forbidden: {$response.body#/code}'
+    );
+    req.throwOn(
+      429,
+      ApiError,
+      true,
+      'HTTP 429 Rate Limited: {$response.body#/code}'
+    );
+    req.throwOn(
+      404,
+      ApiError,
+      true,
+      'HTTP 404 Not Found: {$response.body#/code}'
+    );
+    req.throwOn(
+      409,
+      ApiError,
+      true,
+      'HTTP 409 Conflict: {$response.body#/code}'
+    );
+    req.throwOn(
+      500,
+      ApiError,
+      true,
+      'HTTP 500 Server Error: {$response.body#/code}'
+    );
+    req.throwOn(
+      503,
+      ApiError,
+      true,
+      'HTTP 503 Unavailable: {$response.body#/code}'
+    );
+    req.throwOn(
+      504,
+      ApiError,
+      true,
+      'HTTP 504 Timeout: {$response.body#/code}'
+    );
+    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
+    req.authenticate([{ jwtToken: true }]);
+    return req.callAsJson(
+      array(subscriptionSimulationPaymentSchema),
+      requestOptions
+    );
   }
 
   /**
@@ -151,6 +257,96 @@ export class SubscriptionsApi extends BaseApi {
     req.appendTemplatePath`/stores/${mapped.storeId}/subscriptions`;
     req.authenticate([{ jwtToken: true }]);
     return req.callAsJson(subscriptionListSchema, requestOptions);
+  }
+
+  /**
+   * Simulates the payment schedule that a subscription would follow for a specific store, without
+   * creating a live subscription or a transaction token. Returns a bare array of the scheduled payments
+   * that would result from the given amount, currency, period (or cyclical period), and plan settings.
+   *
+   * @param storeId         The unique identifier of the store.
+   * @param idempotencyKey  An optional idempotency key to prevent double
+   *                                                                charges and duplicate operations. We recommend a
+   *                                                                randomly generated UUID (v4).
+   * @param body            Subscription Plan Simulation request
+   * @return Response from the API call
+   */
+  async simulateStoreSubscriptionPlan(
+    storeId: string,
+    idempotencyKey?: string,
+    body?: SubscriptionSimulationRequest,
+    requestOptions?: RequestOptions
+  ): Promise<ApiResponse<SubscriptionSimulationPayment[]>> {
+    const req = this.createRequest('POST');
+    const mapped = req.prepareArgs({
+      storeId: [storeId, string()],
+      idempotencyKey: [idempotencyKey, optional(string())],
+      body: [body, optional(subscriptionSimulationRequestSchema)],
+    });
+    req.header('Content-Type', 'application/json');
+    req.header('Idempotency-Key', mapped.idempotencyKey);
+    req.json(mapped.body);
+    req.appendTemplatePath`/stores/${mapped.storeId}/subscriptions/simulate_plan`;
+    req.throwOn(
+      400,
+      ExternalApiError,
+      true,
+      'HTTP 400 Bad Request: {$response.body#/code}'
+    );
+    req.throwOn(
+      401,
+      ExternalApiError,
+      true,
+      'HTTP 401 Unauthorized: {$response.body#/code}'
+    );
+    req.throwOn(
+      403,
+      ExternalApiError,
+      true,
+      'HTTP 403 Forbidden: {$response.body#/code}'
+    );
+    req.throwOn(
+      429,
+      ApiError,
+      true,
+      'HTTP 429 Rate Limited: {$response.body#/code}'
+    );
+    req.throwOn(
+      404,
+      ApiError,
+      true,
+      'HTTP 404 Not Found: {$response.body#/code}'
+    );
+    req.throwOn(
+      409,
+      ApiError,
+      true,
+      'HTTP 409 Conflict: {$response.body#/code}'
+    );
+    req.throwOn(
+      500,
+      ApiError,
+      true,
+      'HTTP 500 Server Error: {$response.body#/code}'
+    );
+    req.throwOn(
+      503,
+      ApiError,
+      true,
+      'HTTP 503 Unavailable: {$response.body#/code}'
+    );
+    req.throwOn(
+      504,
+      ApiError,
+      true,
+      'HTTP 504 Timeout: {$response.body#/code}'
+    );
+    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
+    req.authenticate([{ jwtToken: true }]);
+    return req.callAsJson(
+      array(subscriptionSimulationPaymentSchema),
+      requestOptions
+    );
   }
 
   /**

@@ -22,7 +22,7 @@ Request payload for creating a charge.
 | `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
 | `clientMetadata` | [`ChargeCreateRequestClientMetadata \| undefined`](../../doc/models/charge-create-request-client-metadata.md) | Optional | Charge Create Request Client Metadata schema. |
 | `redirect` | [`ChargeCreateRequestRedirect \| undefined`](../../doc/models/charge-create-request-redirect.md) | Optional | Charge Create Request Redirect schema. |
-| `threeDs` | [`ChargeCreateRequestThreeDs \| undefined`](../../doc/models/charge-create-request-three-ds.md) | Optional | Charge Create Request Three Ds schema. |
+| `threeDs` | [`ChargeCreateRequestThreeDs \| undefined`](../../doc/models/charge-create-request-three-ds.md) | Optional | Charge Create Request Three Ds schema. Either supply `mode` (and optionally `redirect_endpoint`) to have Univapay run 3DS, or supply all six external-MPI fields (`authentication_value` through `transaction_status`) when 3DS authentication was already completed outside of Univapay — in that case `mode` is set to `provided` automatically and must not be sent. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example

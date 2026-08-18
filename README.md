@@ -36,10 +36,10 @@ We will assume that all requests are going to originate from a backend server th
 Run the following command from your project directory to install the package from npm:
 
 ```bash
-npm install univapay-client-sdk@1.0.2
+npm install univapay-client-sdk@1.1.0
 ```
 
-For additional package details, see the [Npm page for the univapay-client-sdk@1.0.2 npm](https://www.npmjs.com/package/univapay-client-sdk/v/1.0.2).
+For additional package details, see the [Npm page for the univapay-client-sdk@1.1.0 npm](https://www.npmjs.com/package/univapay-client-sdk/v/1.1.0).
 
 ## Test the SDK
 
@@ -162,6 +162,7 @@ This API uses the following authentication schemes.
 
 * [Transaction Tokens](doc/controllers/transaction-tokens.md)
 * [Direct Debit](doc/controllers/direct-debit.md)
+* [Transaction History](doc/controllers/transaction-history.md)
 * [Charges](doc/controllers/charges.md)
 * [Refunds](doc/controllers/refunds.md)
 * [Subscriptions](doc/controllers/subscriptions.md)
@@ -169,6 +170,7 @@ This API uses the following authentication schemes.
 * [Merchants](doc/controllers/merchants.md)
 * [Stores](doc/controllers/stores.md)
 * [Webhooks](doc/controllers/webhooks.md)
+* [Checkout](doc/controllers/checkout.md)
 
 ## Webhooks
 

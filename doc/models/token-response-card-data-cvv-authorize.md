@@ -27,7 +27,7 @@ import { TokenResponseCardDataCvvAuthorize } from 'univapay-client-sdk';
 
 const tokenResponseCardDataCvvAuthorize: TokenResponseCardDataCvvAuthorize = {
   enabled: true,
-  status: 'successful',
+  status: 'current',
   chargeId: null,
   credentialsId: null,
   currency: 'JPY',

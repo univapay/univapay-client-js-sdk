@@ -20,10 +20,14 @@ import {
   SubscriptionPaymentList,
   SubscriptionPeriod,
   SubscriptionsApi,
+  SubscriptionSimulationPayment,
+  SubscriptionSimulationPeriod,
+  SubscriptionSimulationRequest,
   SubscriptionStatus,
   SubscriptionSuspendRequest,
   SubscriptionTerminationMode,
   SubscriptionUpdateRequest,
+  TransactionTokenPaymentType,
 } from '../src';
 import { testClient } from './testClient.js';
 import {
@@ -69,6 +73,13 @@ describe('SubscriptionsApi', () => {
       initialAmount: 1000,
       initialAmountFormatted: 10,
       subsequentCyclesStart: null,
+      scheduleSettings: {
+        startOn: '2024-06-26',
+        zoneId: 'Asia/Tokyo',
+        preserveEndOfMonth: false,
+        retryInterval: 'P7D',
+        terminationMode: SubscriptionTerminationMode.Immediate,
+      },
       onlyDirectCurrency: false,
       firstChargeAuthorizationOnly: false,
       status: SubscriptionStatus.Current,
@@ -98,6 +109,12 @@ describe('SubscriptionsApi', () => {
   });
 
   it('should Test listAllSubscriptions', async () => {
+    const search = 'order_id:12345';
+
+    const status = SubscriptionStatus.Current;
+
+    const mode = ChargeMode.Live;
+
     const limit = 10;
 
     const cursor = '3541d4fa-596d-428e-8a36-f274e1b3d505';
@@ -105,7 +122,14 @@ describe('SubscriptionsApi', () => {
     const cursorDirection = CursorDirectionQuery.Desc;
 
     const response = await makeApiCall(
-      () => controller.listAllSubscriptions(limit, cursor, cursorDirection)
+      () => controller.listAllSubscriptions(
+        search,
+        status,
+        mode,
+        limit,
+        cursor,
+        cursorDirection
+      )
     );
 
     expect(response.statusCode).toBe(200);
@@ -123,7 +147,14 @@ describe('SubscriptionsApi', () => {
           amount: 1250,
           currency: 'USD',
           amountFormatted: 12.5,
+          scheduleSettings: {
+            zoneId: 'Asia/Tokyo',
+            retryInterval: 'P7D',
+            terminationMode: SubscriptionTerminationMode.Immediate,
+          },
           status: SubscriptionStatus.Current,
+          mode: ChargeMode.Live,
+          createdOn: '2024-06-26T01:51:28.627023Z',
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_TEST店舗',
           paymentType: 'card',
@@ -142,7 +173,14 @@ describe('SubscriptionsApi', () => {
           amount: 3000,
           currency: 'JPY',
           amountFormatted: 3000,
+          scheduleSettings: {
+            zoneId: 'Asia/Tokyo',
+            retryInterval: 'P7D',
+            terminationMode: SubscriptionTerminationMode.Immediate,
+          },
           status: SubscriptionStatus.Current,
+          mode: ChargeMode.Live,
+          createdOn: '2024-07-11T09:20:00.627023Z',
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_Online店舗',
           paymentType: 'card',
@@ -161,7 +199,14 @@ describe('SubscriptionsApi', () => {
           amount: 9800,
           currency: 'JPY',
           amountFormatted: 9800,
+          scheduleSettings: {
+            zoneId: 'Asia/Tokyo',
+            retryInterval: 'P7D',
+            terminationMode: SubscriptionTerminationMode.OnNextPayment,
+          },
           status: SubscriptionStatus.Suspended,
+          mode: ChargeMode.Live,
+          createdOn: '2024-08-15T13:05:22.627023Z',
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_Osaka店舗',
           paymentType: 'card',
@@ -177,6 +222,62 @@ describe('SubscriptionsApi', () => {
       hasMore: false,
       totalHits: 3,
     };
+
+    expect(response.result).not.toBeNull();
+    expectMatchingWithOptions(
+      expected,
+      response.result,
+      { allowExtra: true, isOrdered: false, checkValues: false }
+    );
+  });
+
+  it('should Test simulateSubscriptionPlan', async () => {
+    const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';
+
+    const body: SubscriptionSimulationRequest = {
+      amount: 1000,
+      currency: 'JPY',
+      paymentType: TransactionTokenPaymentType.Card,
+      scheduleSettings: {
+        zoneId: 'Asia/Tokyo',
+      },
+      period: SubscriptionSimulationPeriod.Monthly,
+    };
+
+    const response = await makeApiCall(
+      () => controller.simulateSubscriptionPlan(idempotencyKey, body)
+    );
+
+    expect(response.statusCode).toBe(200);
+
+    const expectedHeaders = { 'Content-Type': ['application/json', true] };
+
+    expectHeadersToMatch(response.headers, expectedHeaders);
+
+    const expected: SubscriptionSimulationPayment[] = [
+      {
+        dueDate: '2026-09-01',
+        zoneId: 'Asia/Tokyo',
+        amount: 1000,
+        currency: 'JPY',
+        isPaid: false,
+        isLastPayment: false,
+        successfulPaymentDate: null,
+        terminateWithStatus: null,
+        retryInterval: null,
+      },
+      {
+        dueDate: '2026-10-01',
+        zoneId: 'Asia/Tokyo',
+        amount: 1000,
+        currency: 'JPY',
+        isPaid: false,
+        isLastPayment: true,
+        successfulPaymentDate: null,
+        terminateWithStatus: null,
+        retryInterval: null,
+      }
+    ];
 
     expect(response.result).not.toBeNull();
     expectMatchingWithOptions(
@@ -228,7 +329,14 @@ describe('SubscriptionsApi', () => {
           amount: 1250,
           currency: 'USD',
           amountFormatted: 12.5,
+          scheduleSettings: {
+            zoneId: 'Asia/Tokyo',
+            retryInterval: 'P7D',
+            terminationMode: SubscriptionTerminationMode.Immediate,
+          },
           status: SubscriptionStatus.Current,
+          mode: ChargeMode.Live,
+          createdOn: '2024-06-26T01:51:28.627023Z',
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_TEST店舗',
           paymentType: 'card',
@@ -247,7 +355,14 @@ describe('SubscriptionsApi', () => {
           amount: 5000,
           currency: 'JPY',
           amountFormatted: 5000,
+          scheduleSettings: {
+            zoneId: 'Asia/Tokyo',
+            retryInterval: 'P7D',
+            terminationMode: SubscriptionTerminationMode.Immediate,
+          },
           status: SubscriptionStatus.Current,
+          mode: ChargeMode.Live,
+          createdOn: '2024-07-01T10:00:00.627023Z',
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_TEST店舗',
           paymentType: 'card',
@@ -266,7 +381,14 @@ describe('SubscriptionsApi', () => {
           amount: 9800,
           currency: 'JPY',
           amountFormatted: 9800,
+          scheduleSettings: {
+            zoneId: 'Asia/Tokyo',
+            retryInterval: 'P7D',
+            terminationMode: SubscriptionTerminationMode.OnNextPayment,
+          },
           status: SubscriptionStatus.Suspended,
+          mode: ChargeMode.Live,
+          createdOn: '2024-08-15T13:05:22.627023Z',
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_TEST店舗',
           paymentType: 'card',
@@ -282,6 +404,68 @@ describe('SubscriptionsApi', () => {
       hasMore: false,
       totalHits: 3,
     };
+
+    expect(response.result).not.toBeNull();
+    expectMatchingWithOptions(
+      expected,
+      response.result,
+      { allowExtra: true, isOrdered: false, checkValues: false }
+    );
+  });
+
+  it('should Test simulateStoreSubscriptionPlan', async () => {
+    const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
+
+    const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';
+
+    const body: SubscriptionSimulationRequest = {
+      amount: 1000,
+      currency: 'JPY',
+      paymentType: TransactionTokenPaymentType.Card,
+      scheduleSettings: {
+        zoneId: 'Asia/Tokyo',
+      },
+      period: SubscriptionSimulationPeriod.Monthly,
+    };
+
+    const response = await makeApiCall(
+      () => controller.simulateStoreSubscriptionPlan(
+        storeId,
+        idempotencyKey,
+        body
+      )
+    );
+
+    expect(response.statusCode).toBe(200);
+
+    const expectedHeaders = { 'Content-Type': ['application/json', true] };
+
+    expectHeadersToMatch(response.headers, expectedHeaders);
+
+    const expected: SubscriptionSimulationPayment[] = [
+      {
+        dueDate: '2026-09-01',
+        zoneId: 'Asia/Tokyo',
+        amount: 1000,
+        currency: 'JPY',
+        isPaid: false,
+        isLastPayment: false,
+        successfulPaymentDate: null,
+        terminateWithStatus: null,
+        retryInterval: null,
+      },
+      {
+        dueDate: '2026-10-01',
+        zoneId: 'Asia/Tokyo',
+        amount: 1000,
+        currency: 'JPY',
+        isPaid: false,
+        isLastPayment: true,
+        successfulPaymentDate: null,
+        terminateWithStatus: null,
+        retryInterval: null,
+      }
+    ];
 
     expect(response.result).not.toBeNull();
     expectMatchingWithOptions(
@@ -808,6 +992,13 @@ describe('SubscriptionsApi', () => {
       amount: 1250,
       currency: 'USD',
       amountFormatted: 12.5,
+      scheduleSettings: {
+        startOn: '2024-07-01',
+        zoneId: 'Asia/Tokyo',
+        preserveEndOfMonth: false,
+        retryInterval: 'P7D',
+        terminationMode: SubscriptionTerminationMode.OnNextPayment,
+      },
       status: SubscriptionStatus.Suspended,
       mode: ChargeMode.Test,
       createdOn: '2024-06-26T01:51:28.627023Z',
@@ -850,6 +1041,13 @@ describe('SubscriptionsApi', () => {
       amount: 1250,
       currency: 'USD',
       amountFormatted: 12.5,
+      scheduleSettings: {
+        startOn: '2024-07-01',
+        zoneId: 'Asia/Tokyo',
+        preserveEndOfMonth: false,
+        retryInterval: 'P7D',
+        terminationMode: SubscriptionTerminationMode.Immediate,
+      },
       status: SubscriptionStatus.Unpaid,
       mode: ChargeMode.Test,
       createdOn: '2024-06-26T01:51:28.627023Z',
@@ -897,6 +1095,13 @@ describe('SubscriptionsApi', () => {
       amount: 1250,
       currency: 'USD',
       amountFormatted: 12.5,
+      scheduleSettings: {
+        startOn: '2024-07-01',
+        zoneId: 'Asia/Tokyo',
+        preserveEndOfMonth: false,
+        retryInterval: 'P7D',
+        terminationMode: SubscriptionTerminationMode.Immediate,
+      },
       status: SubscriptionStatus.Current,
       mode: ChargeMode.Test,
       createdOn: '2024-06-26T01:51:28.627023Z',

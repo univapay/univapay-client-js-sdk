@@ -13,17 +13,20 @@ import {
   unknown,
 } from '../schema.js';
 
-/** Request payload for capturing an authorized charge. */
+/** Request payload for capturing an authorized charge. Both fields are optional; omit the entire body to capture the full outstanding amount. */
 export interface ChargeCaptureRequest {
-  /** The amount to capture. Must be less than or equal to the authorized amount. */
-  amount: number;
-  /** ISO-4217 currency code. Must exactly match the currency used during authorization. */
-  currency: string;
+  /** The amount to capture. Must be less than or equal to the authorized amount. If omitted, the full outstanding authorized amount is captured. */
+  amount?: number;
+  /** ISO-4217 currency code. Must exactly match the currency used during authorization. If omitted, defaults to the currency originally requested on the charge. */
+  currency?: string;
   additionalProperties?: Record<string, unknown>;
 }
 
 export const chargeCaptureRequestSchema: Schema<ChargeCaptureRequest> = typedExpandoObject(
-  { amount: ['amount', number()], currency: ['currency', string()] },
+  {
+    amount: ['amount', optional(number())],
+    currency: ['currency', optional(string())],
+  },
   'additionalProperties',
   optional(unknown())
 );

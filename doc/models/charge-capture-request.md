@@ -1,7 +1,7 @@
 
 # Charge Capture Request
 
-Request payload for capturing an authorized charge.
+Request payload for capturing an authorized charge. Both fields are optional; omit the entire body to capture the full outstanding amount.
 
 *This model accepts additional fields of type unknown.*
 
@@ -13,8 +13,8 @@ Request payload for capturing an authorized charge.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `amount` | `number` | Required | The amount to capture. Must be less than or equal to the authorized amount. |
-| `currency` | `string` | Required | ISO-4217 currency code. Must exactly match the currency used during authorization. |
+| `amount` | `number \| undefined` | Optional | The amount to capture. Must be less than or equal to the authorized amount. If omitted, the full outstanding authorized amount is captured. |
+| `currency` | `string \| undefined` | Optional | ISO-4217 currency code. Must exactly match the currency used during authorization. If omitted, defaults to the currency originally requested on the charge. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example

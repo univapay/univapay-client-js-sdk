@@ -1,13 +1,13 @@
 
-# Transaction Token
+# Paidy Transaction Token
 
-Stored transaction token resource.
+Stored transaction token resource for a `paidy` payment type.
 
 *This model accepts additional fields of type unknown.*
 
 ## Structure
 
-`TransactionToken`
+`PaidyTransactionToken`
 
 ## Fields
 
@@ -16,7 +16,6 @@ Stored transaction token resource.
 | `id` | `string \| undefined` | Optional | Unique identifier. |
 | `storeId` | `string \| undefined` | Optional | Store identifier. |
 | `email` | `string \| null \| undefined` | Optional | Customer email address. |
-| `paymentType` | [`TransactionTokenPaymentType \| undefined`](../../doc/models/transaction-token-payment-type.md) | Optional | Transaction Token Payment Type schema. |
 | `active` | `boolean \| undefined` | Optional | Whether the resource is active. |
 | `mode` | [`TransactionTokenMode \| undefined`](../../doc/models/transaction-token-mode.md) | Optional | Transaction Token Mode schema. |
 | `type` | [`TransactionTokenType \| undefined`](../../doc/models/transaction-token-type.md) | Optional | Transaction Token Type schema. |
@@ -26,24 +25,41 @@ Stored transaction token resource.
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the resource was created. |
 | `updatedOn` | `string \| undefined` | Optional | Timestamp when the resource was last updated. |
 | `lastUsedOn` | `string \| null \| undefined` | Optional | Timestamp when the token was last used. |
-| `data` | [`TransactionTokenData \| undefined`](../../doc/models/containers/transaction-token-data.md) | Optional | Transaction token data payload. The actual structure depends on `payment_type` — card, konbini, online (QR / 3DS), or bank transfer. |
+| `paymentType` | `string` | Required, Constant | Payment method type. Always `paidy` for this variant.<br><br>**Value**: `'paidy'` |
+| `data` | [`TokenResponsePaidyData`](../../doc/models/token-response-paidy-data.md) | Required | Token Response Paidy Data schema. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example
 
 ```ts
 import {
-  TransactionToken,
+  PaidyTransactionToken,
   TransactionTokenMode,
-  TransactionTokenPaymentType,
   TransactionTokenType,
 } from 'univapay-client-sdk';
 
-const transactionToken: TransactionToken = {
+const paidyTransactionToken: PaidyTransactionToken = {
+  paymentType: 'paidy',
+  data: {
+    paidyToken: 'paidy-token-abc123',
+    phoneNumber: '08012341234',
+    shippingAddress: {
+      zip: '105-0011',
+      line1: '1-1-1',
+      line2: 'line24',
+      city: 'Minato',
+      state: 'Tokyo',
+      additionalProperties: {
+        'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+      },
+    },
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
+  },
   id: '6426bbd2-17bd-41bf-883b-1fe970db48ee',
   storeId: 'fc264608-9a9e-495e-844e-a08129a81af4',
   email: 'test@univapay.com',
-  paymentType: TransactionTokenPaymentType.Card,
   active: true,
   mode: TransactionTokenMode.Live,
   type: TransactionTokenType.OneTime,
@@ -55,26 +71,6 @@ const transactionToken: TransactionToken = {
   createdOn: '2026-04-09T07:35:50Z',
   updatedOn: '2026-04-09T07:35:50Z',
   lastUsedOn: '2026-04-09T07:35:50.000000Z',
-  data: {
-    card: {
-      cardholder: 'TARO YAMADA',
-      expMonth: 12,
-      expYear: 2026,
-      cardBin: 'card_bin0',
-      lastFour: '4242',
-      brand: 'visa',
-      additionalProperties: {
-        'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-      },
-    },
-    billing: {},
-    cvvAuthorize: {},
-    cvvAuthorizeCheck: {},
-    threeDs: {},
-    additionalProperties: {
-      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-    },
-  },
   additionalProperties: {
     'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
   },

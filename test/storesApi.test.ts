@@ -4,7 +4,14 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { CursorDirectionQuery, Store, StoreList, StoresApi } from '../src';
+import {
+  CreateCustomerIdRequest,
+  CreateCustomerIdResponse,
+  CursorDirectionQuery,
+  Store,
+  StoreList,
+  StoresApi,
+} from '../src';
 import { testClient } from './testClient.js';
 import {
   expectHeadersToMatch,
@@ -115,11 +122,69 @@ describe('StoresApi', () => {
           notifyCustomer: true,
           notifyOnWebhookFailure: true,
         },
+        recurringTokenConfiguration: {
+          recurringType: 'infinite',
+          chargeWaitPeriod: 'P7D',
+          cardChargeCvvConfirmation: {
+            enabled: false,
+          },
+        },
+        securityConfiguration: {
+          cardChargeCooldown: 'PT5M',
+          subscriptionCooldown: 'PT10M',
+          restrictIpAfterFailedCharge: {
+            enabled: true,
+            count: 5,
+            cooldown: 'PT1H',
+          },
+          refundPercentLimit: 100,
+          confirmationRequired: false,
+          minRefundThreshold: 100,
+          limitRefundBySales: {
+            enabled: true,
+            period: 'monthly',
+            rollingWindow: true,
+          },
+        },
+        installmentsConfiguration: {
+          enabled: true,
+          cardProcessor: {
+            revolving: true,
+            fixedCycle: true,
+          },
+          supportedPaymentTypes: [
+            'card'
+          ],
+          minChargeAmount: {
+            amount: 3000,
+            currency: 'JPY',
+          },
+          maxPayoutPeriod: 'P12M',
+          onlyWithProcessor: true,
+        },
+        cardBrandPercentFees: {
+          visa: 3.6,
+          mastercard: 3.6,
+          jcb: 3.8,
+        },
         cardConfiguration: {
           enabled: true,
           debitEnabled: true,
           prepaidEnabled: false,
           threeDsRequired: true,
+        },
+        qrScanConfiguration: {
+          enabled: true,
+          forbiddenQrScanGateways: [
+            'wechat'
+          ],
+        },
+        convenienceConfiguration: {
+          enabled: true,
+          expiration: 'P3D',
+        },
+        paidyConfiguration: {
+          enabled: false,
         },
         onlineConfiguration: {
           enabled: true,
@@ -130,6 +195,35 @@ describe('StoresApi', () => {
           expiration: 'P7D',
         },
       },
+    };
+
+    expect(response.result).not.toBeNull();
+    expectMatchingWithOptions(
+      expected,
+      response.result,
+      { allowExtra: true, isOrdered: false, checkValues: false }
+    );
+  });
+
+  it('should Test createCustomerId', async () => {
+    const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
+
+    const body: CreateCustomerIdRequest = {
+      customerId: 'local-customer-1902',
+    };
+
+    const response = await makeApiCall(
+      () => controller.createCustomerId(storeId, body)
+    );
+
+    expect(response.statusCode).toBe(200);
+
+    const expectedHeaders = { 'Content-Type': ['application/json', true] };
+
+    expectHeadersToMatch(response.headers, expectedHeaders);
+
+    const expected: CreateCustomerIdResponse = {
+      customerId: '8a3f1b8e-2c1a-4b7a-9c2e-6f6b6f6e2b10',
     };
 
     expect(response.result).not.toBeNull();

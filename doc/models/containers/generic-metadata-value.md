@@ -1,7 +1,7 @@
 
 # Generic Metadata Value
 
-Allowed values for metadata properties.
+Allowed values for metadata properties. Values may be a string, number, boolean, null, or an array of any of the above — but not a nested object; the server rejects metadata whose direct property values are JSON objects.
 
 ## Class Name
 
@@ -14,6 +14,7 @@ Allowed values for metadata properties.
 | `string` |
 | `number` |
 | `boolean` |
+| `unknown[]` |
 
 ## string
 
@@ -43,5 +44,18 @@ const value: GenericMetadataValue = 10;
 
 ```ts
 const value: GenericMetadataValue = true;
+```
+
+## unknown[]
+
+### Initialization Code
+
+#### Example
+
+```ts
+const value: GenericMetadataValue = [
+  'sale',
+  'promo'
+];
 ```
 

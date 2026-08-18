@@ -4,15 +4,24 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { anyOf, boolean, number, Schema, string } from '../../schema.js';
+import {
+  anyOf,
+  array,
+  boolean,
+  number,
+  Schema,
+  string,
+  unknown,
+} from '../../schema.js';
 
 /** This is a container type for any-of types. */
-export type GenericMetadataValue = string | number | boolean;
+export type GenericMetadataValue = string | number | boolean | unknown[];
 
 export const genericMetadataValueSchema: Schema<GenericMetadataValue> = anyOf([
   string(),
   number(),
   boolean(),
+  array(unknown()),
 ]);
 
 export namespace GenericMetadataValue {
@@ -41,5 +50,14 @@ export namespace GenericMetadataValue {
    */
   export function isBoolean(value: unknown): value is boolean {
     return typeof value === 'boolean';
+  }
+
+  /**
+   * Validation method to narrow down union type to unknown[] type case.
+   *
+   * This is Array of Object case.
+   */
+  export function isArrayOfUnknown(value: unknown): value is unknown[] {
+    return Array.isArray(value);
   }
 }
