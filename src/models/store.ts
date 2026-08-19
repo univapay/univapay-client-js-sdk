@@ -25,7 +25,7 @@ export interface Store {
   name?: string;
   /** Timestamp when the store was created. */
   createdOn?: string;
-  /** Store-scoped configuration snapshot serialized by gyron-payments-api. It uses the same flattened serializer as merchant configuration, but omits `transfer_schedule`. */
+  /** Store-scoped configuration snapshot as serialized by the backend. It uses the same flattened serializer as merchant configuration, but omits `transfer_schedule`. */
   configuration?: MerchantWebhookConfiguration;
   additionalProperties?: Record<string, unknown>;
 }

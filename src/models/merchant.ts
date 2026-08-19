@@ -35,7 +35,7 @@ export interface Merchant {
   financeNotificationEmail?: string | null;
   /** Whether the merchant has completed verification. */
   verified?: boolean;
-  /** Merchant configuration snapshot serialized by gyron-payments-api. */
+  /** Merchant configuration snapshot as serialized by the backend. */
   configuration?: MerchantWebhookConfiguration;
   /** Timestamp when the merchant was created. */
   createdOn?: string;

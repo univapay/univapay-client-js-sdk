@@ -89,7 +89,7 @@ import {
   merchantWebhookUserTransactionsConfigurationSchema,
 } from './merchantWebhookUserTransactionsConfiguration.js';
 
-/** Merchant configuration object serialized by gyron-payments-api. */
+/** Merchant configuration object as serialized by the backend. */
 export interface MerchantWebhookConfiguration {
   /** Default percent fee applied when no card-brand override exists. */
   percentFee?: number | null;

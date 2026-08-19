@@ -20,7 +20,7 @@ Merchant resource returned by the backend `FullMerchantWithGroupRoles` formatter
 | `notificationEmail` | `string \| null \| undefined` | Optional | Merchant notification email address. |
 | `financeNotificationEmail` | `string \| null \| undefined` | Optional | Merchant finance notification email address. |
 | `verified` | `boolean \| undefined` | Optional | Whether the merchant has completed verification. |
-| `configuration` | [`MerchantWebhookConfiguration \| undefined`](../../doc/models/merchant-webhook-configuration.md) | Optional | Merchant configuration snapshot serialized by gyron-payments-api. |
+| `configuration` | [`MerchantWebhookConfiguration \| undefined`](../../doc/models/merchant-webhook-configuration.md) | Optional | Merchant configuration snapshot as serialized by the backend. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the merchant was created. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 

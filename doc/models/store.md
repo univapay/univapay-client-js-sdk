@@ -16,7 +16,7 @@ Store resource returned by the backend `FullStore` formatter. It combines core s
 | `id` | `string \| undefined` | Optional | Store identifier. |
 | `name` | `string \| undefined` | Optional | Store display name. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the store was created. |
-| `configuration` | [`MerchantWebhookConfiguration \| undefined`](../../doc/models/merchant-webhook-configuration.md) | Optional | Store-scoped configuration snapshot serialized by gyron-payments-api. It uses the same flattened serializer as merchant configuration, but omits `transfer_schedule`. |
+| `configuration` | [`MerchantWebhookConfiguration \| undefined`](../../doc/models/merchant-webhook-configuration.md) | Optional | Store-scoped configuration snapshot as serialized by the backend. It uses the same flattened serializer as merchant configuration, but omits `transfer_schedule`. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example
