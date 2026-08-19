@@ -30,8 +30,16 @@ Subscription entry returned in list responses.
 | `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
 | `mode` | [`ChargeMode \| undefined`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the resource was created. |
+| `threeDs` | [`SubscriptionThreeDs \| undefined`](../../doc/models/subscription-three-ds.md) | Optional | 3-D Secure configuration and redirect details applied to the subscription's payments. |
 | `period` | [`SubscriptionPeriod \| undefined`](../../doc/models/subscription-period.md) | Optional | Subscription Period schema. |
+| `cyclicalPeriod` | `string \| null \| undefined` | Optional | ISO-8601 Duration for a custom billing frequency (e.g., P3D, P1M), returned instead of `period` when the subscription uses a custom cycle length rather than one of the fixed period presets. Mutually exclusive with `period` — exactly one of the two is present. |
 | `nextPayment` | [`SubscriptionNextPayment \| undefined`](../../doc/models/subscription-next-payment.md) | Optional | Next scheduled payment details for a subscription. |
+| `cyclesLeft` | `number \| null \| undefined` | Optional | Number of remaining billing cycles before the subscription completes. Only present for cycle-limited plans (`subscription_plan` or `installment_plan`); `null` for indefinite subscriptions.<br><br>**Constraints**: `>= 0` |
+| `subscriptionPlan` | [`SubscriptionPlanSettings \| undefined`](../../doc/models/subscription-plan-settings.md) | Optional | Configuration for limited-cycle subscriptions (Univapay side). |
+| `installmentPlan` | [`SubscriptionInstallmentPlanResponse \| undefined`](../../doc/models/subscription-installment-plan-response.md) | Optional | Installment plan applied to the subscription, as returned by the API. Covers both card-network installment plans (`revolving`, `fixed_cycles`) and legacy fixed-amount installment plans (`fixed_cycle_amount`). |
+| `chargeId` | `string \| null \| undefined` | Optional | Identifier of the charge associated with the subscription's installment plan. Only present when `installment_plan` is set. |
+| `amountLeft` | `number \| null \| undefined` | Optional | Remaining amount to be charged over the life of the plan, in the smallest currency unit. Only present for cycle-limited plans.<br><br>**Constraints**: `>= 0` |
+| `amountLeftFormatted` | `number \| null \| undefined` | Optional | `amount_left` formatted for display. |
 | `merchantName` | `string \| undefined` | Optional | Merchant display name. |
 | `storeName` | `string \| undefined` | Optional | Store display name. |
 | `paymentType` | `string \| undefined` | Optional | Payment method type. |
@@ -43,8 +51,10 @@ Subscription entry returned in list responses.
 
 ```ts
 import {
+  PlanSettingsType,
   SubscriptionListItem,
   SubscriptionStatus,
+  SubscriptionThreeDsMode,
 } from 'univapay-client-sdk';
 
 const subscriptionListItem: SubscriptionListItem = {
@@ -55,6 +65,15 @@ const subscriptionListItem: SubscriptionListItem = {
   currency: 'USD',
   amountFormatted: 12.5,
   status: SubscriptionStatus.Current,
+  threeDs: {
+    mode: SubscriptionThreeDsMode.Normal,
+    redirectEndpoint: null,
+    redirectId: null,
+  },
+  subscriptionPlan: {
+    planType: PlanSettingsType.FixedCycles,
+    fixedCycles: 12,
+  },
   merchantName: '管理画面ガイド',
   storeName: '管理画面ガイド_TEST店舗',
   paymentType: 'card',

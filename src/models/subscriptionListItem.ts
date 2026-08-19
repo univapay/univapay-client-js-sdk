@@ -18,6 +18,10 @@ import {
 import { ChargeMode, chargeModeSchema } from './chargeMode.js';
 import { GenericMetadata, genericMetadataSchema } from './genericMetadata.js';
 import {
+  SubscriptionInstallmentPlanResponse,
+  subscriptionInstallmentPlanResponseSchema,
+} from './subscriptionInstallmentPlanResponse.js';
+import {
   SubscriptionNextPayment,
   subscriptionNextPaymentSchema,
 } from './subscriptionNextPayment.js';
@@ -26,6 +30,10 @@ import {
   subscriptionPeriodSchema,
 } from './subscriptionPeriod.js';
 import {
+  SubscriptionPlanSettings,
+  subscriptionPlanSettingsSchema,
+} from './subscriptionPlanSettings.js';
+import {
   SubscriptionScheduleSettings,
   subscriptionScheduleSettingsSchema,
 } from './subscriptionScheduleSettings.js';
@@ -33,6 +41,10 @@ import {
   SubscriptionStatus,
   subscriptionStatusSchema,
 } from './subscriptionStatus.js';
+import {
+  SubscriptionThreeDs,
+  subscriptionThreeDsSchema,
+} from './subscriptionThreeDs.js';
 import {
   SubscriptionUserData,
   subscriptionUserDataSchema,
@@ -74,10 +86,26 @@ export interface SubscriptionListItem {
   mode?: ChargeMode;
   /** Timestamp when the resource was created. */
   createdOn?: string;
+  /** 3-D Secure configuration and redirect details applied to the subscription's payments. */
+  threeDs?: SubscriptionThreeDs;
   /** Subscription Period schema. */
   period?: SubscriptionPeriod;
+  /** ISO-8601 Duration for a custom billing frequency (e.g., P3D, P1M), returned instead of `period` when the subscription uses a custom cycle length rather than one of the fixed period presets. Mutually exclusive with `period` — exactly one of the two is present. */
+  cyclicalPeriod?: string | null;
   /** Next scheduled payment details for a subscription. */
   nextPayment?: SubscriptionNextPayment;
+  /** Number of remaining billing cycles before the subscription completes. Only present for cycle-limited plans (`subscription_plan` or `installment_plan`); `null` for indefinite subscriptions. */
+  cyclesLeft?: number | null;
+  /** Configuration for limited-cycle subscriptions (Univapay side). */
+  subscriptionPlan?: SubscriptionPlanSettings;
+  /** Installment plan applied to the subscription, as returned by the API. Covers both card-network installment plans (`revolving`, `fixed_cycles`) and legacy fixed-amount installment plans (`fixed_cycle_amount`). */
+  installmentPlan?: SubscriptionInstallmentPlanResponse;
+  /** Identifier of the charge associated with the subscription's installment plan. Only present when `installment_plan` is set. */
+  chargeId?: string | null;
+  /** Remaining amount to be charged over the life of the plan, in the smallest currency unit. Only present for cycle-limited plans. */
+  amountLeft?: number | null;
+  /** `amount_left` formatted for display. */
+  amountLeftFormatted?: number | null;
   /** Merchant display name. */
   merchantName?: string;
   /** Store display name. */
@@ -127,8 +155,25 @@ export const subscriptionListItemSchema: Schema<SubscriptionListItem> = lazy(
         metadata: ['metadata', optional(genericMetadataSchema)],
         mode: ['mode', optional(chargeModeSchema)],
         createdOn: ['created_on', optional(string())],
+        threeDs: ['three_ds', optional(subscriptionThreeDsSchema)],
         period: ['period', optional(subscriptionPeriodSchema)],
+        cyclicalPeriod: ['cyclical_period', optional(nullable(string()))],
         nextPayment: ['next_payment', optional(subscriptionNextPaymentSchema)],
+        cyclesLeft: ['cycles_left', optional(nullable(number()))],
+        subscriptionPlan: [
+          'subscription_plan',
+          optional(subscriptionPlanSettingsSchema),
+        ],
+        installmentPlan: [
+          'installment_plan',
+          optional(subscriptionInstallmentPlanResponseSchema),
+        ],
+        chargeId: ['charge_id', optional(nullable(string()))],
+        amountLeft: ['amount_left', optional(nullable(number()))],
+        amountLeftFormatted: [
+          'amount_left_formatted',
+          optional(nullable(number())),
+        ],
         merchantName: ['merchant_name', optional(string())],
         storeName: ['store_name', optional(string())],
         paymentType: ['payment_type', optional(string())],

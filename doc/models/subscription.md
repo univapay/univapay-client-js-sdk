@@ -30,8 +30,16 @@ The Subscription object represents a recurring payment schedule.
 | `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
 | `mode` | [`ChargeMode \| undefined`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the resource was created. |
+| `threeDs` | [`SubscriptionThreeDs \| undefined`](../../doc/models/subscription-three-ds.md) | Optional | 3-D Secure configuration and redirect details applied to the subscription's payments. |
 | `period` | [`SubscriptionPeriod \| undefined`](../../doc/models/subscription-period.md) | Optional | Subscription Period schema. |
+| `cyclicalPeriod` | `string \| null \| undefined` | Optional | ISO-8601 Duration for a custom billing frequency (e.g., P3D, P1M), returned instead of `period` when the subscription uses a custom cycle length rather than one of the fixed period presets. Mutually exclusive with `period` — exactly one of the two is present. |
 | `nextPayment` | [`SubscriptionNextPayment \| undefined`](../../doc/models/subscription-next-payment.md) | Optional | Next scheduled payment details for a subscription. |
+| `cyclesLeft` | `number \| null \| undefined` | Optional | Number of remaining billing cycles before the subscription completes. Only present for cycle-limited plans (`subscription_plan` or `installment_plan`); `null` for indefinite subscriptions.<br><br>**Constraints**: `>= 0` |
+| `subscriptionPlan` | [`SubscriptionPlanSettings \| undefined`](../../doc/models/subscription-plan-settings.md) | Optional | Configuration for limited-cycle subscriptions (Univapay side). |
+| `installmentPlan` | [`SubscriptionInstallmentPlanResponse \| undefined`](../../doc/models/subscription-installment-plan-response.md) | Optional | Installment plan applied to the subscription, as returned by the API. Covers both card-network installment plans (`revolving`, `fixed_cycles`) and legacy fixed-amount installment plans (`fixed_cycle_amount`). |
+| `chargeId` | `string \| null \| undefined` | Optional | Identifier of the charge associated with the subscription's installment plan. Only present when `installment_plan` is set. |
+| `amountLeft` | `number \| null \| undefined` | Optional | Remaining amount to be charged over the life of the plan, in the smallest currency unit. Only present for cycle-limited plans.<br><br>**Constraints**: `>= 0` |
+| `amountLeftFormatted` | `number \| null \| undefined` | Optional | `amount_left` formatted for display. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example
@@ -39,10 +47,14 @@ The Subscription object represents a recurring payment schedule.
 ```ts
 import {
   ChargeMode,
+  CombinedInstallmentFixedCycles,
+  CombinedPlanType,
+  PlanSettingsType,
   Subscription,
   SubscriptionPeriod,
   SubscriptionStatus,
   SubscriptionTerminationMode,
+  SubscriptionThreeDsMode,
 } from 'univapay-client-sdk';
 
 const subscription: Subscription = {
@@ -75,6 +87,14 @@ const subscription: Subscription = {
   },
   mode: ChargeMode.Live,
   createdOn: '2024-06-26T01:51:28.627023Z',
+  threeDs: {
+    mode: SubscriptionThreeDsMode.Normal,
+    redirectEndpoint: 'redirect_endpoint8',
+    redirectId: '000023a4-0000-0000-0000-000000000000',
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
+  },
   period: SubscriptionPeriod.Monthly,
   nextPayment: {
     id: '00000110-0000-0000-0000-000000000000',
@@ -82,6 +102,22 @@ const subscription: Subscription = {
     zoneId: 'zone_id8',
     amount: 126,
     currency: 'currency8',
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
+  },
+  subscriptionPlan: {
+    planType: PlanSettingsType.FixedCycles,
+    fixedCycles: 46,
+    fixedCycleAmount: 112,
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
+  },
+  installmentPlan: {
+    planType: CombinedPlanType.FixedCycles,
+    fixedCycles: CombinedInstallmentFixedCycles.Cycles12,
+    fixedCyclesAmount: 198,
     additionalProperties: {
       'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
     },

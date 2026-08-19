@@ -10,7 +10,9 @@ import {
   ChargeMode,
   ChargeStatus,
   ChargeTransactionTokenType,
+  CombinedPlanType,
   CursorDirectionQuery,
+  PlanSettingsType,
   Subscription,
   SubscriptionCreateRequest,
   SubscriptionList,
@@ -26,6 +28,7 @@ import {
   SubscriptionStatus,
   SubscriptionSuspendRequest,
   SubscriptionTerminationMode,
+  SubscriptionThreeDsMode,
   SubscriptionUpdateRequest,
   TransactionTokenPaymentType,
 } from '../src';
@@ -88,6 +91,11 @@ describe('SubscriptionsApi', () => {
       },
       mode: ChargeMode.Live,
       createdOn: '2024-06-26T01:51:28.627023Z',
+      threeDs: {
+        mode: SubscriptionThreeDsMode.Normal,
+        redirectEndpoint: null,
+        redirectId: null,
+      },
       period: SubscriptionPeriod.Monthly,
       nextPayment: {
         id: '11ef3360-1f9a-c54a-8313-7f9847da313b',
@@ -155,6 +163,15 @@ describe('SubscriptionsApi', () => {
           status: SubscriptionStatus.Current,
           mode: ChargeMode.Live,
           createdOn: '2024-06-26T01:51:28.627023Z',
+          threeDs: {
+            mode: SubscriptionThreeDsMode.Normal,
+            redirectEndpoint: null,
+            redirectId: null,
+          },
+          subscriptionPlan: {
+            planType: PlanSettingsType.FixedCycles,
+            fixedCycles: 12,
+          },
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_TEST店舗',
           paymentType: 'card',
@@ -181,6 +198,16 @@ describe('SubscriptionsApi', () => {
           status: SubscriptionStatus.Current,
           mode: ChargeMode.Live,
           createdOn: '2024-07-11T09:20:00.627023Z',
+          threeDs: {
+            mode: SubscriptionThreeDsMode.Normal,
+            redirectEndpoint: null,
+            redirectId: null,
+          },
+          installmentPlan: {
+            planType: CombinedPlanType.FixedCycleAmount,
+            fixedCycles: null,
+            fixedCyclesAmount: 30000,
+          },
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_Online店舗',
           paymentType: 'card',
@@ -207,6 +234,16 @@ describe('SubscriptionsApi', () => {
           status: SubscriptionStatus.Suspended,
           mode: ChargeMode.Live,
           createdOn: '2024-08-15T13:05:22.627023Z',
+          threeDs: {
+            mode: SubscriptionThreeDsMode.Normal,
+            redirectEndpoint: null,
+            redirectId: null,
+          },
+          installmentPlan: {
+            planType: CombinedPlanType.Revolving,
+            fixedCycles: null,
+            fixedCyclesAmount: null,
+          },
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_Osaka店舗',
           paymentType: 'card',
@@ -337,6 +374,15 @@ describe('SubscriptionsApi', () => {
           status: SubscriptionStatus.Current,
           mode: ChargeMode.Live,
           createdOn: '2024-06-26T01:51:28.627023Z',
+          threeDs: {
+            mode: SubscriptionThreeDsMode.Normal,
+            redirectEndpoint: null,
+            redirectId: null,
+          },
+          subscriptionPlan: {
+            planType: PlanSettingsType.FixedCycles,
+            fixedCycles: 12,
+          },
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_TEST店舗',
           paymentType: 'card',
@@ -363,6 +409,11 @@ describe('SubscriptionsApi', () => {
           status: SubscriptionStatus.Current,
           mode: ChargeMode.Live,
           createdOn: '2024-07-01T10:00:00.627023Z',
+          threeDs: {
+            mode: SubscriptionThreeDsMode.Normal,
+            redirectEndpoint: null,
+            redirectId: null,
+          },
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_TEST店舗',
           paymentType: 'card',
@@ -389,6 +440,16 @@ describe('SubscriptionsApi', () => {
           status: SubscriptionStatus.Suspended,
           mode: ChargeMode.Live,
           createdOn: '2024-08-15T13:05:22.627023Z',
+          threeDs: {
+            mode: SubscriptionThreeDsMode.Normal,
+            redirectEndpoint: null,
+            redirectId: null,
+          },
+          installmentPlan: {
+            planType: CombinedPlanType.Revolving,
+            fixedCycles: null,
+            fixedCyclesAmount: null,
+          },
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_TEST店舗',
           paymentType: 'card',
@@ -518,6 +579,11 @@ describe('SubscriptionsApi', () => {
       },
       mode: ChargeMode.Test,
       createdOn: '2024-06-26T01:51:28.627023Z',
+      threeDs: {
+        mode: SubscriptionThreeDsMode.Normal,
+        redirectEndpoint: null,
+        redirectId: null,
+      },
       period: SubscriptionPeriod.Monthly,
       nextPayment: {
         id: '11ef335e-9ae2-8322-8e79-e7ba4b56234e',
@@ -532,6 +598,13 @@ describe('SubscriptionsApi', () => {
         updatedOn: '2024-06-26T01:51:29.025129Z',
         retryDate: null,
       },
+      cyclesLeft: 5,
+      subscriptionPlan: {
+        planType: PlanSettingsType.FixedCycles,
+        fixedCycles: 12,
+      },
+      amountLeft: 6250,
+      amountLeftFormatted: 62.5,
     };
 
     expect(response.result).not.toBeNull();
@@ -594,6 +667,11 @@ describe('SubscriptionsApi', () => {
       },
       mode: ChargeMode.Test,
       createdOn: '2024-06-26T01:51:28.627023Z',
+      threeDs: {
+        mode: SubscriptionThreeDsMode.Normal,
+        redirectEndpoint: null,
+        redirectId: null,
+      },
       period: SubscriptionPeriod.Monthly,
       nextPayment: {
         id: '11ef335e-9ae2-8322-8e79-e7ba4b56234e',
@@ -1002,6 +1080,11 @@ describe('SubscriptionsApi', () => {
       status: SubscriptionStatus.Suspended,
       mode: ChargeMode.Test,
       createdOn: '2024-06-26T01:51:28.627023Z',
+      threeDs: {
+        mode: SubscriptionThreeDsMode.Normal,
+        redirectEndpoint: null,
+        redirectId: null,
+      },
       period: SubscriptionPeriod.Monthly,
     };
 
@@ -1051,6 +1134,11 @@ describe('SubscriptionsApi', () => {
       status: SubscriptionStatus.Unpaid,
       mode: ChargeMode.Test,
       createdOn: '2024-06-26T01:51:28.627023Z',
+      threeDs: {
+        mode: SubscriptionThreeDsMode.Normal,
+        redirectEndpoint: null,
+        redirectId: null,
+      },
       period: SubscriptionPeriod.Monthly,
     };
 
@@ -1105,6 +1193,11 @@ describe('SubscriptionsApi', () => {
       status: SubscriptionStatus.Current,
       mode: ChargeMode.Test,
       createdOn: '2024-06-26T01:51:28.627023Z',
+      threeDs: {
+        mode: SubscriptionThreeDsMode.Normal,
+        redirectEndpoint: null,
+        redirectId: null,
+      },
       period: SubscriptionPeriod.Monthly,
     };
 

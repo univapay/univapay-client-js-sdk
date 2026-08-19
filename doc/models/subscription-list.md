@@ -21,7 +21,13 @@ Paginated list of subscriptions.
 ## Example
 
 ```ts
-import { SubscriptionList, SubscriptionStatus } from 'univapay-client-sdk';
+import {
+  CombinedPlanType,
+  PlanSettingsType,
+  SubscriptionList,
+  SubscriptionStatus,
+  SubscriptionThreeDsMode,
+} from 'univapay-client-sdk';
 
 const subscriptionList: SubscriptionList = {
   items: [
@@ -33,6 +39,22 @@ const subscriptionList: SubscriptionList = {
       currency: 'USD',
       amountFormatted: 12.5,
       status: SubscriptionStatus.Current,
+      threeDs: {
+        mode: SubscriptionThreeDsMode.Normal,
+        redirectEndpoint: null,
+        redirectId: null,
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
+      },
+      subscriptionPlan: {
+        planType: PlanSettingsType.FixedCycles,
+        fixedCycles: 12,
+        fixedCycleAmount: 112,
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
+      },
       merchantName: '管理画面ガイド',
       storeName: '管理画面ガイド_TEST店舗',
       paymentType: 'card',
@@ -59,6 +81,22 @@ const subscriptionList: SubscriptionList = {
       currency: 'JPY',
       amountFormatted: 3000,
       status: SubscriptionStatus.Current,
+      threeDs: {
+        mode: SubscriptionThreeDsMode.Normal,
+        redirectEndpoint: null,
+        redirectId: null,
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
+      },
+      installmentPlan: {
+        planType: CombinedPlanType.FixedCycleAmount,
+        fixedCycles: null,
+        fixedCyclesAmount: 30000,
+        additionalProperties: {
+          'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+        },
+      },
       merchantName: '管理画面ガイド',
       storeName: '管理画面ガイド_Online店舗',
       paymentType: 'card',
