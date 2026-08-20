@@ -23,7 +23,7 @@ import {
   WebhookUpdateRequest,
   webhookUpdateRequestSchema,
 } from '../models/webhookUpdateRequest.js';
-import { boolean, number, optional, string, unknown } from '../schema.js';
+import { boolean, number, optional, string } from '../schema.js';
 import { BaseApi } from './baseApi.js';
 import { ApiError } from '@apimatic/core';
 import { ExternalApiError } from '../errors/externalApiError.js';
@@ -539,91 +539,5 @@ export class WebhooksApi extends BaseApi {
     req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
     req.authenticate([{ jwtToken: true }]);
     return req.callAsJson(webhookEventListSchema, requestOptions);
-  }
-
-  /**
-   * Re-sends the webhook payload for a previously delivered (or failed) event. Returns 202 Accepted
-   * immediately; delivery is asynchronous.
-   *
-   * @param storeId         The unique identifier of the store.
-   * @param id              The unique identifier of the resource.
-   * @param eventId         The unique identifier of the webhook event.
-   * @param idempotencyKey  An optional idempotency key to prevent double charges and duplicate operations.
-   *                                  We recommend a randomly generated UUID (v4).
-   * @return Response from the API call
-   */
-  async redeliverWebhookEvent(
-    storeId: string,
-    id: string,
-    eventId: string,
-    idempotencyKey?: string,
-    requestOptions?: RequestOptions
-  ): Promise<ApiResponse<unknown | undefined>> {
-    const req = this.createRequest('POST');
-    const mapped = req.prepareArgs({
-      storeId: [storeId, string()],
-      id: [id, string()],
-      eventId: [eventId, string()],
-      idempotencyKey: [idempotencyKey, optional(string())],
-    });
-    req.header('Idempotency-Key', mapped.idempotencyKey);
-    req.appendTemplatePath`/stores/${mapped.storeId}/webhooks/${mapped.id}/events/${mapped.eventId}/redeliver`;
-    req.throwOn(
-      401,
-      ExternalApiError,
-      true,
-      'HTTP 401 Unauthorized: {$response.body#/code}'
-    );
-    req.throwOn(
-      403,
-      ExternalApiError,
-      true,
-      'HTTP 403 Forbidden: {$response.body#/code}'
-    );
-    req.throwOn(
-      404,
-      ExternalApiError,
-      true,
-      'HTTP 404 Not Found: {$response.body#/code}'
-    );
-    req.throwOn(
-      400,
-      ApiError,
-      true,
-      'HTTP 400 Bad Request: {$response.body#/code}'
-    );
-    req.throwOn(
-      409,
-      ApiError,
-      true,
-      'HTTP 409 Conflict: {$response.body#/code}'
-    );
-    req.throwOn(
-      429,
-      ApiError,
-      true,
-      'HTTP 429 Rate Limited: {$response.body#/code}'
-    );
-    req.throwOn(
-      500,
-      ApiError,
-      true,
-      'HTTP 500 Server Error: {$response.body#/code}'
-    );
-    req.throwOn(
-      503,
-      ApiError,
-      true,
-      'HTTP 503 Unavailable: {$response.body#/code}'
-    );
-    req.throwOn(
-      504,
-      ApiError,
-      true,
-      'HTTP 504 Timeout: {$response.body#/code}'
-    );
-    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
-    req.authenticate([{ jwtToken: true }]);
-    return req.callAsJson(optional(unknown()), requestOptions);
   }
 }

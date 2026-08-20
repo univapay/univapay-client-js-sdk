@@ -328,3 +328,49 @@ export function readUuidClaim(
   const value = payload[claim];
   return typeof value === 'string' && UUID_PATTERN.test(value) ? value : null;
 }
+
+// ── Store-scoped convenience calls ──────────────────────────────────────────
+//
+// Store-scoped endpoints take a store id that callers would otherwise have to
+// persist — but the app token already carries it. `Client.getCharge(chargeId)`
+// resolves the id from the configured token and guards it here before touching
+// a controller; the call itself stays on the client.
+//
+// The guard takes an already-resolved id instead of reading it off a Client:
+// `client.ts` imports this file, so importing `Client` back would close a module
+// cycle — one that fails at load time rather than at compile time, surfacing as
+// an unrelated crash.
+
+/**
+ * Asserts that a store id was resolvable from the configured app token.
+ *
+ * Named and shaped to match `AppJwt.requireStoreId` in the Java and PHP SDKs
+ * and `RequireStoreId` in the C# one, so the guard reads the same in every
+ * language. Returning the id (rather than fetching on the caller's behalf)
+ * keeps the check ahead of every side effect: the caller only touches a
+ * controller once this has returned.
+ *
+ * @param storeId  The store id resolved from the app token, or null/undefined
+ *                 when the token carries none.
+ * @return `storeId`, when it is present.
+ * @throws Error when it is not — so a missing id can never reach the request
+ *         path as `/stores/null/charges/{id}`.
+ */
+export function requireStoreId(storeId: string | null | undefined): string {
+  // Falsy rather than `=== null`: `getCurrentStoreId()` returns `string | null`
+  // today, but this guard is the last thing between a missing id and
+  // `/stores/undefined/charges/{id}`, so it must not depend on which absent
+  // value reaches it.
+  if (!storeId) {
+    // Says nothing about the token itself: the credential and its claims must
+    // never reach an error message or a log. A merchant-level token reaching
+    // here is not a broken token — it is simply not scoped to a store.
+    throw new Error(
+      'getCharge(chargeId) requires a store-level App Token: the configured ' +
+        'token carries no usable "store_id" claim. Use a store-level App ' +
+        'Token, or call getCharge(storeId, chargeId) on ChargesApi with an ' +
+        'explicit store id.'
+    );
+  }
+  return storeId;
+}

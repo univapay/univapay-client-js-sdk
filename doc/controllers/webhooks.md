@@ -18,7 +18,6 @@ const webhooksApi = new WebhooksApi(client);
 * [Update Webhook](../../doc/controllers/webhooks.md#update-webhook)
 * [Delete Webhook](../../doc/controllers/webhooks.md#delete-webhook)
 * [List Webhook Events](../../doc/controllers/webhooks.md#list-webhook-events)
-* [Redeliver Webhook Event](../../doc/controllers/webhooks.md#redeliver-webhook-event)
 
 
 # List Webhooks
@@ -658,98 +657,6 @@ try {
   ],
   "has_more": false
 }
-```
-
-## Errors
-
-| HTTP Status Code | Error Description | Exception Class |
-|  --- | --- | --- |
-| 401 | Unauthorized (401). Authentication failed.  Common codes: AUTH_HEADER_MISSING, INVALID_APP_TOKEN, INVALID_CREDENTIALS. | [`ExternalApiError`](../../doc/models/external-api-error.md) |
-| 403 | Forbidden (403). The request is understood, but access is refused.  This occurs if permissions are insufficient or if a security lock is triggered. | [`ExternalApiError`](../../doc/models/external-api-error.md) |
-| 404 | Not Found (404). The requested resource (e.g., Store ID or Token ID) does not exist. | [`ExternalApiError`](../../doc/models/external-api-error.md) |
-
-
-# Redeliver Webhook Event
-
-Re-sends the webhook payload for a previously delivered (or failed) event. Returns 202 Accepted immediately; delivery is asynchronous.
-
-```ts
-async redeliverWebhookEvent(
-  storeId: string,
-  id: string,
-  eventId: string,
-  idempotencyKey?: string,
-  requestOptions?: RequestOptions
-): Promise<ApiResponse<unknown | undefined>>
-```
-
-## Authentication
-
-This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
-
-## Parameters
-
-| Parameter | Type | Tags | Description |
-|  --- | --- | --- | --- |
-| `storeId` | `string` | Template, Required | The unique identifier of the store. |
-| `id` | `string` | Template, Required | The unique identifier of the resource. |
-| `eventId` | `string` | Template, Required | The unique identifier of the webhook event. |
-| `idempotencyKey` | `string \| undefined` | Header, Optional | An optional idempotency key to prevent double charges and duplicate operations. We recommend a randomly generated UUID (v4). |
-| `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
-
-## Response Type
-
-**202**: Redelivery accepted. Returns an empty JSON object; delivery remains asynchronous.
-
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type `unknown`.
-
-## Example Usage
-
-```ts
-const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
-
-const id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4';
-
-const eventId = 'e1f2a3b4-c5d6-7890-efab-123456789cde';
-
-const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';
-
-try {
-  const response = await webhooksApi.redeliverWebhookEvent(
-    storeId,
-    id,
-    eventId,
-    idempotencyKey
-  );
-
-  // Extracting fully parsed response body.
-  console.log(response.result);
-
-  // Extracting response status code.
-  console.log(response.statusCode);
-  // Extracting response headers.
-  console.log(response.headers);
-  // Extracting response body of type `string | Stream`
-  console.log(response.body);
-} catch (error) {
-  if (error instanceof ApiError) {
-    // Extracting response error status code.
-    console.log(error.statusCode);
-    // Extracting response error headers.
-    console.log(error.headers);
-    // Extracting response error body of type `string | Stream`.
-    console.log(error.body);
-    if (error instanceof ExternalApiError) {
-      console.log(error.result);
-    }
-  }
-}
-```
-
-## Example Response
-
-```
-{}
 ```
 
 ## Errors

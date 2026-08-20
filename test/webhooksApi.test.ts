@@ -313,38 +313,4 @@ describe('WebhooksApi', () => {
       { allowExtra: true, isOrdered: false, checkValues: false }
     );
   });
-
-  it('should Test redeliverWebhookEvent', async () => {
-    const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
-
-    const id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4';
-
-    const eventId = 'e1f2a3b4-c5d6-7890-efab-123456789cde';
-
-    const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';
-
-    const response = await makeApiCall(
-      () => controller.redeliverWebhookEvent(
-        storeId,
-        id,
-        eventId,
-        idempotencyKey
-      )
-    );
-
-    expect(response.statusCode).toBe(202);
-
-    const expectedHeaders = { 'Content-Type': ['application/json', true] };
-
-    expectHeadersToMatch(response.headers, expectedHeaders);
-
-    const expected = {  };
-
-    expect(response.result).not.toBeNull();
-    expectMatchingWithOptions(
-      expected,
-      response.result,
-      { allowExtra: true, isOrdered: false, checkValues: false }
-    );
-  });
 });

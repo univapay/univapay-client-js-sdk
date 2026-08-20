@@ -18,8 +18,26 @@ import {
   DEFAULT_RETRY_CONFIG,
   DEFAULT_LOGGING_OPTIONS,
 } from './defaultConfiguration.js';
-import { ApiLogger, LoggingOptions, mergeLoggingOptions } from './core.js';
+import {
+  ApiLogger,
+  ApiResponse,
+  LoggingOptions,
+  mergeLoggingOptions,
+  RequestOptions,
+} from './core.js';
 import { ApiError } from './core.js';
+import { CancelsApi } from './controllers/cancelsApi.js';
+import { ChargesApi } from './controllers/chargesApi.js';
+import { CheckoutApi } from './controllers/checkoutApi.js';
+import { DirectDebitApi } from './controllers/directDebitApi.js';
+import { MerchantsApi } from './controllers/merchantsApi.js';
+import { RefundsApi } from './controllers/refundsApi.js';
+import { StoresApi } from './controllers/storesApi.js';
+import { SubscriptionsApi } from './controllers/subscriptionsApi.js';
+import { TransactionHistoryApi } from './controllers/transactionHistoryApi.js';
+import { TransactionTokensApi } from './controllers/transactionTokensApi.js';
+import { WebhooksApi } from './controllers/webhooksApi.js';
+import { Charge } from './models/charge.js';
 import { pathTemplate, SkipEncode } from './core.js';
 import { setHeader } from './core.js';
 import { updateUserAgent } from './core.js';
@@ -34,7 +52,11 @@ import { HttpClient } from './clientAdapter.js';
 // Hand-authored extensions live in extensions.ts (a file APIMatic never
 // generates) to avoid regeneration conflicts. Importing it also augments the
 // generated API classes with the poll* helpers.
-import { readUuidClaim, withIdempotencyHeader } from './extensions.js';
+import {
+  readUuidClaim,
+  requireStoreId,
+  withIdempotencyHeader,
+} from './extensions.js';
 
 export class Client implements ClientInterface {
   private _config: Readonly<Configuration>;
@@ -43,6 +65,21 @@ export class Client implements ClientInterface {
   private _loggingOp: LoggingOptions;
   private _requestBuilderFactory: SdkRequestBuilderFactory;
   private _userAgent: string;
+  // Controllers reached through the accessors below. Held per client instance
+  // and never module-level, so a client from withConfiguration() — which builds
+  // a fresh Client — cannot inherit another's controller and send requests with
+  // the wrong credentials.
+  private _cancels?: CancelsApi;
+  private _charges?: ChargesApi;
+  private _checkout?: CheckoutApi;
+  private _directDebit?: DirectDebitApi;
+  private _merchants?: MerchantsApi;
+  private _refunds?: RefundsApi;
+  private _stores?: StoresApi;
+  private _subscriptions?: SubscriptionsApi;
+  private _transactionHistory?: TransactionHistoryApi;
+  private _transactionTokens?: TransactionTokensApi;
+  private _webhooks?: WebhooksApi;
 
   constructor(config?: Partial<Configuration>) {
     this._config = {
@@ -64,7 +101,7 @@ export class Client implements ClientInterface {
         ? this._config.httpClientOptions.timeout
         : this._config.timeout;
     this._userAgent = updateUserAgent(
-      'TypeScript-SDK/1.2.1 (OS: {os-info}, Engine: {engine}/{engine-version})'
+      'TypeScript-SDK/1.2.2 (OS: {os-info}, Engine: {engine}/{engine-version})'
     );
     this._requestBuilderFactory = createRequestHandlerFactory(
       (server) => getBaseUri(server, this._config),
@@ -124,6 +161,115 @@ export class Client implements ClientInterface {
       this._config.bearerAuthCredentials?.jwtToken,
       'store_id'
     );
+  }
+
+  // ── Controllers ───────────────────────────────────────────────────────────
+  //
+  // The other six SDKs expose their controllers off the client (`client.charges`
+  // in Python and Ruby, `getChargesApi()` in Java and PHP, `ChargesApi` in C#
+  // and Go); this SDK left callers to write `new ChargesApi(client)` themselves.
+  // Exposing them here matches those six, and lets the store-scoped convenience
+  // calls below delegate without each one hand-rolling its own controller.
+  //
+  // Each is built on first use and then reused, so repeated calls do not
+  // allocate a controller per request.
+
+  /** Controller for the Cancels endpoints. */
+  public get cancels(): CancelsApi {
+    this._cancels = this._cancels ?? new CancelsApi(this);
+    return this._cancels;
+  }
+
+  /** Controller for the Charges endpoints. */
+  public get charges(): ChargesApi {
+    this._charges = this._charges ?? new ChargesApi(this);
+    return this._charges;
+  }
+
+  /** Controller for the Checkout endpoints. */
+  public get checkout(): CheckoutApi {
+    this._checkout = this._checkout ?? new CheckoutApi(this);
+    return this._checkout;
+  }
+
+  /** Controller for the Direct Debit endpoints. */
+  public get directDebit(): DirectDebitApi {
+    this._directDebit = this._directDebit ?? new DirectDebitApi(this);
+    return this._directDebit;
+  }
+
+  /** Controller for the Merchants endpoints. */
+  public get merchants(): MerchantsApi {
+    this._merchants = this._merchants ?? new MerchantsApi(this);
+    return this._merchants;
+  }
+
+  /** Controller for the Refunds endpoints. */
+  public get refunds(): RefundsApi {
+    this._refunds = this._refunds ?? new RefundsApi(this);
+    return this._refunds;
+  }
+
+  /** Controller for the Stores endpoints. */
+  public get stores(): StoresApi {
+    this._stores = this._stores ?? new StoresApi(this);
+    return this._stores;
+  }
+
+  /** Controller for the Subscriptions endpoints. */
+  public get subscriptions(): SubscriptionsApi {
+    this._subscriptions = this._subscriptions ?? new SubscriptionsApi(this);
+    return this._subscriptions;
+  }
+
+  /** Controller for the Transaction History endpoints. */
+  public get transactionHistory(): TransactionHistoryApi {
+    this._transactionHistory =
+      this._transactionHistory ?? new TransactionHistoryApi(this);
+    return this._transactionHistory;
+  }
+
+  /** Controller for the Transaction Tokens endpoints. */
+  public get transactionTokens(): TransactionTokensApi {
+    this._transactionTokens =
+      this._transactionTokens ?? new TransactionTokensApi(this);
+    return this._transactionTokens;
+  }
+
+  /** Controller for the Webhooks endpoints. */
+  public get webhooks(): WebhooksApi {
+    this._webhooks = this._webhooks ?? new WebhooksApi(this);
+    return this._webhooks;
+  }
+
+  /**
+   * Retrieves a charge without being given a store id.
+   *
+   * `/stores/{storeId}/charges/{id}` needs a store, which callers would
+   * otherwise have to persist alongside every charge id — but a store-level app
+   * token already carries one, so this reads it from the configured token and
+   * then behaves exactly like {@link ChargesApi.getCharge}.
+   *
+   * Rejects when the configured token carries no `store_id` claim — a
+   * merchant-level token, or none at all. That check runs before any request is
+   * built. With a merchant-level token, resolve the store yourself via
+   * {@link Client.stores} and call {@link ChargesApi.getCharge} with it.
+   *
+   * @param chargeId        The unique identifier of the charge.
+   * @param polling         If true, instructs the API to internally poll the
+   *                        charge status until it leaves 'pending'.
+   * @param requestOptions  Per-request options, as on the controller.
+   * @return Response from the API call.
+   */
+  public async getCharge(
+    chargeId: string,
+    polling?: boolean,
+    requestOptions?: RequestOptions
+  ): Promise<ApiResponse<Charge>> {
+    // Guard first, controller second: nothing is allocated and no request is
+    // built until a store id is known to exist.
+    const storeId = requireStoreId(this.getCurrentStoreId());
+    return this.charges.getCharge(storeId, chargeId, polling, requestOptions);
   }
 
   /**
