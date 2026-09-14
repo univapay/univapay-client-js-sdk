@@ -1,7 +1,7 @@
 
 # Transaction Token Create Metadata Props
 
-Transaction Token Create Metadata Props schema.
+Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract.
 
 ## Class Name
 
@@ -11,11 +11,13 @@ Transaction Token Create Metadata Props schema.
 
 | Type |
 |  --- |
-| `string` |
-| `boolean` |
+| `string \| null` |
 | `number` |
+| `number` |
+| `boolean` |
+| [`GenericMetadataArrayItem[]`](../../../doc/models/containers/generic-metadata-array-item.md) |
 
-## string
+## string | null
 
 ### Initialization Code
 
@@ -23,6 +25,26 @@ Transaction Token Create Metadata Props schema.
 
 ```ts
 const value: TransactionTokenCreateMetadataProps = 'sale';
+```
+
+## number
+
+### Initialization Code
+
+#### Example
+
+```ts
+const value: TransactionTokenCreateMetadataProps = 10;
+```
+
+## number
+
+### Initialization Code
+
+#### Example
+
+```ts
+const value: TransactionTokenCreateMetadataProps = 10.5;
 ```
 
 ## boolean
@@ -35,13 +57,16 @@ const value: TransactionTokenCreateMetadataProps = 'sale';
 const value: TransactionTokenCreateMetadataProps = true;
 ```
 
-## number
+## GenericMetadataArrayItem[]
 
 ### Initialization Code
 
 #### Example
 
 ```ts
-const value: TransactionTokenCreateMetadataProps = 10;
+const value: TransactionTokenCreateMetadataProps = [
+  'sale',
+  'promo'
+];
 ```
 

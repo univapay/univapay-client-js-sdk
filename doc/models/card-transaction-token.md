@@ -21,7 +21,7 @@ Stored transaction token resource for a `card` payment type.
 | `type` | [`TransactionTokenType \| undefined`](../../doc/models/transaction-token-type.md) | Optional | Transaction Token Type schema. |
 | `usageLimit` | `string \| null \| undefined` | Optional | Usage limit applied to the token. |
 | `confirmed` | `boolean \| null \| undefined` | Optional | Whether the token has been confirmed. |
-| `metadata` | [`Record<string, TransactionTokenMetadataAdditionalProperties> \| undefined`](../../doc/models/containers/transaction-token-metadata-additional-properties.md) | Optional | Transaction Token Metadata Additional Properties schema. |
+| `metadata` | [`Record<string, TransactionTokenMetadataAdditionalProperties> \| undefined`](../../doc/models/containers/transaction-token-metadata-additional-properties.md) | Optional | Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the resource was created. |
 | `updatedOn` | `string \| undefined` | Optional | Timestamp when the resource was last updated. |
 | `lastUsedOn` | `string \| null \| undefined` | Optional | Timestamp when the token was last used. |

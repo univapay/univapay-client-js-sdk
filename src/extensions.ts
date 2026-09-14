@@ -350,13 +350,26 @@ export function readUuidClaim(
  * keeps the check ahead of every side effect: the caller only touches a
  * controller once this has returned.
  *
- * @param storeId  The store id resolved from the app token, or null/undefined
- *                 when the token carries none.
+ * This is the *only* place a missing-store message is built. Shortcuts pass
+ * their own signature in rather than composing an error themselves, so the
+ * wording — and the rule that the credential and its claims never appear in it
+ * — is enforced in one place for all of them.
+ *
+ * @param storeId   The store id resolved from the app token, or null/undefined
+ *                  when the token carries none.
+ * @param shortcut  The calling shortcut's signature, e.g. `getCharge(chargeId)`.
+ * @param explicit  The explicit-store call to fall back to, including the
+ *                  controller it lives on, e.g.
+ *                  `getCharge(storeId, chargeId) on ChargesApi`.
  * @return `storeId`, when it is present.
  * @throws Error when it is not — so a missing id can never reach the request
  *         path as `/stores/null/charges/{id}`.
  */
-export function requireStoreId(storeId: string | null | undefined): string {
+export function requireStoreId(
+  storeId: string | null | undefined,
+  shortcut: string,
+  explicit: string
+): string {
   // Falsy rather than `=== null`: `getCurrentStoreId()` returns `string | null`
   // today, but this guard is the last thing between a missing id and
   // `/stores/undefined/charges/{id}`, so it must not depend on which absent
@@ -366,11 +379,44 @@ export function requireStoreId(storeId: string | null | undefined): string {
     // never reach an error message or a log. A merchant-level token reaching
     // here is not a broken token — it is simply not scoped to a store.
     throw new Error(
-      'getCharge(chargeId) requires a store-level App Token: the configured ' +
-        'token carries no usable "store_id" claim. Use a store-level App ' +
-        'Token, or call getCharge(storeId, chargeId) on ChargesApi with an ' +
-        'explicit store id.'
+      `${shortcut} requires a store-level App Token: the configured token ` +
+        `carries no usable "store_id" claim. Use a store-level App Token, or ` +
+        `call ${explicit} with an explicit store id.`
     );
   }
   return storeId;
+}
+
+/**
+ * Asserts that a merchant id was resolvable from the configured app token.
+ *
+ * The store guard's sibling, for the one shortcut whose endpoint is scoped by
+ * both ids (`listSubscriptionCharges`). Every app token — merchant-level or
+ * store-level — carries a `merchant_id`, so unlike the store guard this is not
+ * a case callers are expected to hit: it fires only for a token that could not
+ * be decoded at all, and exists so that failure surfaces locally instead of as
+ * a request to `/merchants/null/…`.
+ *
+ * @param merchantId  The merchant id resolved from the app token, or
+ *                    null/undefined when the token carries none.
+ * @param shortcut    The calling shortcut's signature.
+ * @param explicit    The explicit-ids call to fall back to, including the
+ *                    controller it lives on.
+ * @return `merchantId`, when it is present.
+ * @throws Error when it is not.
+ */
+export function requireMerchantId(
+  merchantId: string | null | undefined,
+  shortcut: string,
+  explicit: string
+): string {
+  if (!merchantId) {
+    // Same rule as the store guard: nothing about the token or its claims.
+    throw new Error(
+      `${shortcut} requires an App Token carrying a merchant: the configured ` +
+        `token carries no usable "merchant_id" claim. Use a valid App Token, ` +
+        `or call ${explicit} with an explicit merchant id.`
+    );
+  }
+  return merchantId;
 }

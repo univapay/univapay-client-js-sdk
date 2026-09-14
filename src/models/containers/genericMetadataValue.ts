@@ -8,36 +8,50 @@ import {
   anyOf,
   array,
   boolean,
+  isMappedValueValidForSchema,
+  lazy,
+  nullable,
   number,
   Schema,
   string,
-  unknown,
 } from '../../schema.js';
+import {
+  GenericMetadataArrayItem,
+  genericMetadataArrayItemSchema,
+} from './genericMetadataArrayItem.js';
 
 /** This is a container type for any-of types. */
-export type GenericMetadataValue = string | number | boolean | unknown[];
+export type GenericMetadataValue =
+  | string
+  | number
+  | boolean
+  | GenericMetadataArrayItem[]
+  | null;
 
-export const genericMetadataValueSchema: Schema<GenericMetadataValue> = anyOf([
-  string(),
-  number(),
-  boolean(),
-  array(unknown()),
-]);
+export const genericMetadataValueSchema: Schema<GenericMetadataValue> = lazy(
+  () =>
+    anyOf([
+      nullable(string()),
+      number(),
+      boolean(),
+      array(genericMetadataArrayItemSchema),
+    ])
+);
 
 export namespace GenericMetadataValue {
   /**
-   * Validation method to narrow down union type to string type case.
+   * Validation method to narrow down union type to string | null type case.
    *
    * This is String case.
    */
-  export function isString(value: unknown): value is string {
-    return typeof value === 'string';
+  export function isNullableString(value: unknown): value is string | null {
+    return value === null || typeof value === 'string';
   }
 
   /**
    * Validation method to narrow down union type to number type case.
    *
-   * This is Precision case.
+   * This is Number case.
    */
   export function isNumber(value: unknown): value is number {
     return typeof value === 'number';
@@ -53,11 +67,19 @@ export namespace GenericMetadataValue {
   }
 
   /**
-   * Validation method to narrow down union type to unknown[] type case.
+   * Validation method to narrow down union type to GenericMetadataArrayItem[] type case.
    *
-   * This is Array of Object case.
+   * This is Array of GenericMetadataArrayItem case.
    */
-  export function isArrayOfUnknown(value: unknown): value is unknown[] {
-    return Array.isArray(value);
+  export function isArrayOfGenericMetadataArrayItem(
+    value: unknown
+  ): value is GenericMetadataArrayItem[] {
+    if (!Array.isArray(value)) {
+      return false;
+    }
+    return isMappedValueValidForSchema(
+      value,
+      array(genericMetadataArrayItemSchema)
+    );
   }
 }

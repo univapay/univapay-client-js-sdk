@@ -4,23 +4,57 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { boolean, number, oneOf, Schema, string } from '../../schema.js';
+import {
+  anyOf,
+  array,
+  boolean,
+  isMappedValueValidForSchema,
+  lazy,
+  nullable,
+  number,
+  Schema,
+  string,
+} from '../../schema.js';
+import {
+  GenericMetadataArrayItem,
+  genericMetadataArrayItemSchema,
+} from './genericMetadataArrayItem.js';
 
-/** This is a container type for one-of types. */
-export type TransactionTokenCreateMetadataProps = string | boolean | number;
+/** This is a container type for any-of types. */
+export type TransactionTokenCreateMetadataProps =
+  | string
+  | number
+  | boolean
+  | GenericMetadataArrayItem[]
+  | null;
 
-export const transactionTokenCreateMetadataPropsSchema: Schema<TransactionTokenCreateMetadataProps> = oneOf(
-  [string(), boolean(), number()]
+export const transactionTokenCreateMetadataPropsSchema: Schema<TransactionTokenCreateMetadataProps> = lazy(
+  () =>
+    anyOf([
+      nullable(string()),
+      number(),
+      boolean(),
+      array(genericMetadataArrayItemSchema),
+    ])
 );
 
 export namespace TransactionTokenCreateMetadataProps {
   /**
-   * Validation method to narrow down union type to string type case.
+   * Validation method to narrow down union type to string | null type case.
    *
    * This is String case.
    */
-  export function isString(value: unknown): value is string {
-    return typeof value === 'string';
+  export function isNullableString(value: unknown): value is string | null {
+    return value === null || typeof value === 'string';
+  }
+
+  /**
+   * Validation method to narrow down union type to number type case.
+   *
+   * This is Number case.
+   */
+  export function isNumber(value: unknown): value is number {
+    return typeof value === 'number';
   }
 
   /**
@@ -33,11 +67,19 @@ export namespace TransactionTokenCreateMetadataProps {
   }
 
   /**
-   * Validation method to narrow down union type to number type case.
+   * Validation method to narrow down union type to GenericMetadataArrayItem[] type case.
    *
-   * This is Precision case.
+   * This is Array of GenericMetadataArrayItem case.
    */
-  export function isNumber(value: unknown): value is number {
-    return typeof value === 'number';
+  export function isArrayOfGenericMetadataArrayItem(
+    value: unknown
+  ): value is GenericMetadataArrayItem[] {
+    if (!Array.isArray(value)) {
+      return false;
+    }
+    return isMappedValueValidForSchema(
+      value,
+      array(genericMetadataArrayItemSchema)
+    );
   }
 }

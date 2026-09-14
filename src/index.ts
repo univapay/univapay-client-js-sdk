@@ -309,6 +309,7 @@ export type { WebhookEventList } from './models/webhookEventList.js';
 export type { WebhookList } from './models/webhookList.js';
 export { WebhookTrigger } from './models/webhookTrigger.js';
 export type { WebhookUpdateRequest } from './models/webhookUpdateRequest.js';
+export * from './models/containers/genericMetadataArrayItem.js';
 export * from './models/containers/genericMetadataValue.js';
 export * from './models/containers/transactionToken.js';
 export * from './models/containers/transactionTokenCreateMetadataProps.js';

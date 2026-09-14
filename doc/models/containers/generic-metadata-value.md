@@ -11,12 +11,13 @@ Allowed values for metadata properties. Values may be a string, number, boolean,
 
 | Type |
 |  --- |
-| `string` |
+| `string \| null` |
+| `number` |
 | `number` |
 | `boolean` |
-| `unknown[]` |
+| [`GenericMetadataArrayItem[]`](../../../doc/models/containers/generic-metadata-array-item.md) |
 
-## string
+## string | null
 
 ### Initialization Code
 
@@ -36,6 +37,16 @@ const value: GenericMetadataValue = 'sale';
 const value: GenericMetadataValue = 10;
 ```
 
+## number
+
+### Initialization Code
+
+#### Example
+
+```ts
+const value: GenericMetadataValue = 10.5;
+```
+
 ## boolean
 
 ### Initialization Code
@@ -46,7 +57,7 @@ const value: GenericMetadataValue = 10;
 const value: GenericMetadataValue = true;
 ```
 
-## unknown[]
+## GenericMetadataArrayItem[]
 
 ### Initialization Code
 
