@@ -23,8 +23,8 @@ Data payload for `bank_transfer_status_updated` webhook events. Contains the ban
 | `currency` | `string \| undefined` | Optional | ISO 4217 currency code. |
 | `amount` | `number \| undefined` | Optional | Total charge amount in minor currency units. |
 | `amountDifference` | `number \| null \| undefined` | Optional | Difference between paid and expected amount (positive = over, negative = under). |
-| `tokenMetadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
-| `chargeMetadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `tokenMetadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `chargeMetadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example

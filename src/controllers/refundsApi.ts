@@ -4,7 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import {
   CursorDirectionQuery,
   cursorDirectionQuerySchema,
@@ -55,10 +55,10 @@ export class RefundsApi extends BaseApi {
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
       metadata: [metadata, optional(string())],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
-    req.query('metadata', mapped.metadata, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
+    req.query('metadata', mapped.metadata, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/charges/${mapped.chargeId}/refunds`;
     req.throwOn(
       401,
@@ -234,7 +234,7 @@ export class RefundsApi extends BaseApi {
       id: [id, string()],
       polling: [polling, optional(boolean())],
     });
-    req.query('polling', mapped.polling, unindexedPrefix);
+    req.query('polling', mapped.polling, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/charges/${mapped.chargeId}/refunds/${mapped.id}`;
     req.throwOn(
       401,
@@ -296,7 +296,8 @@ export class RefundsApi extends BaseApi {
   }
 
   /**
-   * Updates metadata, message, or reason on an existing refund.
+   * Updates metadata, message, or reason on an existing refund. A reason change that is not allowed is
+   * rejected with `INVALID_REFUND_REASON`.
    *
    * @param storeId         The unique identifier of the store.
    * @param chargeId        The unique identifier of the charge.

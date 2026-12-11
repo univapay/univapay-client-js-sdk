@@ -16,7 +16,6 @@ export enum TransactionTokenCreateRequestPaymentType {
   BankTransfer = 'bank_transfer',
   QrScan = 'qr_scan',
   QrMerchant = 'qr_merchant',
-  Paidy = 'paidy',
 }
 
 /**

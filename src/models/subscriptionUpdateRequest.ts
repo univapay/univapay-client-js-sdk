@@ -55,7 +55,7 @@ export interface SubscriptionUpdateRequest {
   subscriptionPlan?: SubscriptionPlanSettings;
   /** Configuration for credit card company side installments. */
   installmentPlan?: SubscriptionInstallmentPlan;
-  /** A free-form dictionary for custom metadata. */
+  /** A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. */
   metadata?: GenericMetadata;
   /** Update the subscription status.  `suspended`: Pause the subscription.  `unpaid`: Resume a suspended subscription. */
   status?: SubscriptionUpdateStatus;

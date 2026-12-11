@@ -4,7 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import { Cancel, cancelSchema } from '../models/cancel.js';
 import {
   CancelCreateRequest,
@@ -52,9 +52,9 @@ export class CancelsApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/charges/${mapped.chargeId}/cancels`;
     req.throwOn(
       401,
@@ -229,7 +229,7 @@ export class CancelsApi extends BaseApi {
       id: [id, string()],
       polling: [polling, optional(boolean())],
     });
-    req.query('polling', mapped.polling, unindexedPrefix);
+    req.query('polling', mapped.polling, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/charges/${mapped.chargeId}/cancels/${mapped.id}`;
     req.throwOn(
       401,

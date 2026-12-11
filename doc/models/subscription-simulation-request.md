@@ -17,7 +17,7 @@ Request payload for simulating a subscription payment schedule without creating 
 | `currency` | `string` | Required | ISO-4217 currency code. |
 | `paymentType` | [`TransactionTokenPaymentType`](../../doc/models/transaction-token-payment-type.md) | Required | Transaction Token Payment Type schema. |
 | `initialAmount` | `number \| undefined` | Optional | Optional different amount for the first charge. Must be zero or greater.<br><br>**Constraints**: `>= 0` |
-| `period` | [`SubscriptionSimulationPeriod \| undefined`](../../doc/models/subscription-simulation-period.md) | Optional | Billing frequency for the simulated schedule. Includes `bimonthly`, which is not offered on `SubscriptionPeriod` for live subscription creation. |
+| `period` | [`SubscriptionSimulationPeriod \| undefined`](../../doc/models/subscription-simulation-period.md) | Optional | Billing frequency for the simulated schedule. Same values as `SubscriptionPeriod`. |
 | `cyclicalPeriod` | `string \| undefined` | Optional | ISO-8601 Duration for custom frequency (e.g., P3D, P2M). Cannot be used together with 'period' — specify exactly one of the two. |
 | `scheduleSettings` | [`SubscriptionScheduleSettings`](../../doc/models/subscription-schedule-settings.md) | Required | Schedule settings applied to a subscription. |
 | `installmentPlan` | [`SubscriptionSimulationPlanSettings \| undefined`](../../doc/models/subscription-simulation-plan-settings.md) | Optional | Cycle-limiting plan configuration used to simulate an installment plan or a Univapay-side subscription plan. |

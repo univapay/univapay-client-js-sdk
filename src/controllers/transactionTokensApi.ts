@@ -4,7 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import {
   TransactionToken,
   transactionTokenSchema,
@@ -168,14 +168,14 @@ export class TransactionTokensApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('search', mapped.search, unindexedPrefix);
-    req.query('customer_id', mapped.customerId, unindexedPrefix);
-    req.query('type', mapped.type, unindexedPrefix);
-    req.query('mode', mapped.mode, unindexedPrefix);
-    req.query('active', mapped.active, unindexedPrefix);
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('search', mapped.search, plainPrefix);
+    req.query('customer_id', mapped.customerId, plainPrefix);
+    req.query('type', mapped.type, plainPrefix);
+    req.query('mode', mapped.mode, plainPrefix);
+    req.query('active', mapped.active, plainPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.throwOn(
       400,
       ExternalApiError,
@@ -276,14 +276,14 @@ export class TransactionTokensApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('search', mapped.search, unindexedPrefix);
-    req.query('customer_id', mapped.customerId, unindexedPrefix);
-    req.query('type', mapped.type, unindexedPrefix);
-    req.query('mode', mapped.mode, unindexedPrefix);
-    req.query('active', mapped.active, unindexedPrefix);
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('search', mapped.search, plainPrefix);
+    req.query('customer_id', mapped.customerId, plainPrefix);
+    req.query('type', mapped.type, plainPrefix);
+    req.query('mode', mapped.mode, plainPrefix);
+    req.query('active', mapped.active, plainPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/tokens`;
     req.throwOn(
       400,
@@ -366,7 +366,7 @@ export class TransactionTokensApi extends BaseApi {
       id: [id, string()],
       polling: [polling, optional(boolean())],
     });
-    req.query('polling', mapped.polling, unindexedPrefix);
+    req.query('polling', mapped.polling, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/tokens/${mapped.id}`;
     req.throwOn(
       400,

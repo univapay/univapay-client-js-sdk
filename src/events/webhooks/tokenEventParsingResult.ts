@@ -21,7 +21,7 @@ export type TokenEventParsingResult = TokenWebhookEvent;
 const discriminatorMap = {
   'token_created': tokenWebhookEventSchema,
   'token_updated': tokenWebhookEventSchema,
-  'token_three_d_s_updated': tokenWebhookEventSchema,
+  'token_three_ds_updated': tokenWebhookEventSchema,
   'token_cvv_auth_updated': tokenWebhookEventSchema,
   'token_cvv_auth_check_updated': tokenWebhookEventSchema,
   'token_replaced': tokenWebhookEventSchema,

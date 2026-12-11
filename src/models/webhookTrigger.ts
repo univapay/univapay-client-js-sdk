@@ -12,7 +12,7 @@ import { Schema, stringEnum } from '../schema.js';
 export enum WebhookTrigger {
   TokenCreated = 'token_created',
   TokenUpdated = 'token_updated',
-  TokenThreeDSUpdated = 'token_three_d_s_updated',
+  TokenThreeDSUpdated = 'token_three_ds_updated',
   TokenCvvAuthUpdated = 'token_cvv_auth_updated',
   TokenCvvAuthCheckUpdated = 'token_cvv_auth_check_updated',
   TokenReplaced = 'token_replaced',

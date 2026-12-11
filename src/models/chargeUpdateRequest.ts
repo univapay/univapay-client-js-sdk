@@ -15,7 +15,7 @@ import { GenericMetadata, genericMetadataSchema } from './genericMetadata.js';
 
 /** Request payload for updating charge metadata. */
 export interface ChargeUpdateRequest {
-  /** A free-form dictionary for custom metadata. */
+  /** A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. */
   metadata?: GenericMetadata;
   additionalProperties?: Record<string, unknown>;
 }

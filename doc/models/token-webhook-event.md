@@ -1,7 +1,7 @@
 
 # Token Webhook Event
 
-Webhook envelope for transaction token lifecycle events. Fired as `token_created` when a token is created, `token_updated` on metadata changes, `token_three_d_s_updated` on 3-D Secure data changes, `token_cvv_auth_updated` on CVV authorization changes, `token_cvv_auth_check_updated` on CVV auth check changes, `token_replaced` when a token is replaced by a new one (e.g., after a card update), and `recurring_token_deleted` when a recurring token is deleted. The `data` field contains the full TransactionToken object at the time of the event.
+Webhook envelope for transaction token lifecycle events. Fired as `token_created` when a token is created, `token_updated` on metadata changes, `token_three_ds_updated` on 3-D Secure data changes, `token_cvv_auth_updated` on CVV authorization changes, `token_cvv_auth_check_updated` on CVV auth check changes, `token_replaced` when a token is replaced by a new one (e.g., after a card update), and `recurring_token_deleted` when a recurring token is deleted. The `data` field contains the full TransactionToken object at the time of the event.
 
 *This model accepts additional fields of type unknown.*
 
@@ -13,10 +13,10 @@ Webhook envelope for transaction token lifecycle events. Fired as `token_created
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `id` | `string` | Required | Unique ID of this webhook delivery. |
-| `event` | [`TokenEvent`](../../doc/models/token-event.md) | Required | Event type discriminator — `token_created`, `token_updated`, `token_three_d_s_updated`, `token_cvv_auth_updated`, `token_cvv_auth_check_updated`, `token_replaced`, or `recurring_token_deleted`. |
+| `id` | `string \| undefined` | Optional | Unique ID of this webhook delivery. |
+| `event` | [`TokenEvent`](../../doc/models/token-event.md) | Required | Event type discriminator — `token_created`, `token_updated`, `token_three_ds_updated`, `token_cvv_auth_updated`, `token_cvv_auth_check_updated`, `token_replaced`, or `recurring_token_deleted`. |
 | `data` | [`TransactionToken \| undefined`](../../doc/models/containers/transaction-token.md) | Optional | Stored transaction token resource. `payment_type` discriminates which variant applies — and therefore the concrete shape of `data` — per the mapping above. |
-| `createdOn` | `string` | Required | Timestamp when the event was fired. |
+| `createdOn` | `string \| undefined` | Optional | Timestamp when the event was fired. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example
@@ -30,9 +30,8 @@ import {
 } from 'univapay-client-sdk';
 
 const tokenWebhookEvent: TokenWebhookEvent = {
-  id: '11ef0000-0000-4000-8000-000000000001',
   event: TokenEvent.TokenCreated,
-  createdOn: '2026-04-09T07:35:50.000000Z',
+  id: '11ef0000-0000-4000-8000-000000000001',
   data: {
     paymentType: 'card',
     data: {
@@ -57,6 +56,7 @@ const tokenWebhookEvent: TokenWebhookEvent = {
     createdOn: '2026-04-09T07:35:50.000000Z',
     updatedOn: '2026-04-09T07:35:50.000000Z',
   },
+  createdOn: '2026-04-09T07:35:50.000000Z',
 };
 ```
 

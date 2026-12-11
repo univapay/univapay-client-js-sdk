@@ -4,7 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import {
   BankTransferPaymentStatus,
   bankTransferPaymentStatusSchema,
@@ -218,48 +218,48 @@ export class TransactionHistoryApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('mode', mapped.mode, unindexedPrefix);
-    req.query('short_id', mapped.shortId, unindexedPrefix);
-    req.query('from', mapped.from, unindexedPrefix);
-    req.query('to', mapped.to, unindexedPrefix);
-    req.query('status', mapped.status, unindexedPrefix);
-    req.query('type', mapped.type, unindexedPrefix);
-    req.query('search', mapped.search, unindexedPrefix);
-    req.query('email', mapped.email, unindexedPrefix);
-    req.query('id', mapped.id, unindexedPrefix);
-    req.query('metadata', mapped.metadata, unindexedPrefix);
-    req.query('card_exp', mapped.cardExp, unindexedPrefix);
-    req.query('card_last_four', mapped.cardLastFour, unindexedPrefix);
-    req.query('cardholder', mapped.cardholder, unindexedPrefix);
-    req.query('card_brand[]', mapped.cardBrand, unindexedPrefix);
-    req.query('brand[]', mapped.brand, unindexedPrefix);
-    req.query('brands[]', mapped.brands, unindexedPrefix);
-    req.query('currency', mapped.currency, unindexedPrefix);
-    req.query('service_provider', mapped.serviceProvider, unindexedPrefix);
-    req.query('service_providers[]', mapped.serviceProviders, unindexedPrefix);
+    req.query('mode', mapped.mode, plainPrefix);
+    req.query('short_id', mapped.shortId, plainPrefix);
+    req.query('from', mapped.from, plainPrefix);
+    req.query('to', mapped.to, plainPrefix);
+    req.query('status', mapped.status, plainPrefix);
+    req.query('type', mapped.type, plainPrefix);
+    req.query('search', mapped.search, plainPrefix);
+    req.query('email', mapped.email, plainPrefix);
+    req.query('id', mapped.id, plainPrefix);
+    req.query('metadata', mapped.metadata, plainPrefix);
+    req.query('card_exp', mapped.cardExp, plainPrefix);
+    req.query('card_last_four', mapped.cardLastFour, plainPrefix);
+    req.query('cardholder', mapped.cardholder, plainPrefix);
+    req.query('card_brand[]', mapped.cardBrand, plainPrefix);
+    req.query('brand[]', mapped.brand, plainPrefix);
+    req.query('brands[]', mapped.brands, plainPrefix);
+    req.query('currency', mapped.currency, plainPrefix);
+    req.query('service_provider', mapped.serviceProvider, plainPrefix);
+    req.query('service_providers[]', mapped.serviceProviders, plainPrefix);
     req.query(
       'gateway_transaction_id',
       mapped.gatewayTransactionId,
-      unindexedPrefix
+      plainPrefix
     );
     req.query(
       'bank_transfer_payment_statuses[]',
       mapped.bankTransferPaymentStatuses,
-      unindexedPrefix
+      plainPrefix
     );
     req.query(
       'bank_transfer_latest_deposit_date.from',
       mapped.bankTransferLatestDepositDateFrom,
-      unindexedPrefix
+      plainPrefix
     );
     req.query(
       'bank_transfer_latest_deposit_date.to',
       mapped.bankTransferLatestDepositDateTo,
-      unindexedPrefix
+      plainPrefix
     );
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.throwOn(
       400,
       ExternalApiError,
@@ -502,48 +502,48 @@ export class TransactionHistoryApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('mode', mapped.mode, unindexedPrefix);
-    req.query('short_id', mapped.shortId, unindexedPrefix);
-    req.query('from', mapped.from, unindexedPrefix);
-    req.query('to', mapped.to, unindexedPrefix);
-    req.query('status', mapped.status, unindexedPrefix);
-    req.query('type', mapped.type, unindexedPrefix);
-    req.query('search', mapped.search, unindexedPrefix);
-    req.query('email', mapped.email, unindexedPrefix);
-    req.query('id', mapped.id, unindexedPrefix);
-    req.query('metadata', mapped.metadata, unindexedPrefix);
-    req.query('card_exp', mapped.cardExp, unindexedPrefix);
-    req.query('card_last_four', mapped.cardLastFour, unindexedPrefix);
-    req.query('cardholder', mapped.cardholder, unindexedPrefix);
-    req.query('card_brand[]', mapped.cardBrand, unindexedPrefix);
-    req.query('brand[]', mapped.brand, unindexedPrefix);
-    req.query('brands[]', mapped.brands, unindexedPrefix);
-    req.query('currency', mapped.currency, unindexedPrefix);
-    req.query('service_provider', mapped.serviceProvider, unindexedPrefix);
-    req.query('service_providers[]', mapped.serviceProviders, unindexedPrefix);
+    req.query('mode', mapped.mode, plainPrefix);
+    req.query('short_id', mapped.shortId, plainPrefix);
+    req.query('from', mapped.from, plainPrefix);
+    req.query('to', mapped.to, plainPrefix);
+    req.query('status', mapped.status, plainPrefix);
+    req.query('type', mapped.type, plainPrefix);
+    req.query('search', mapped.search, plainPrefix);
+    req.query('email', mapped.email, plainPrefix);
+    req.query('id', mapped.id, plainPrefix);
+    req.query('metadata', mapped.metadata, plainPrefix);
+    req.query('card_exp', mapped.cardExp, plainPrefix);
+    req.query('card_last_four', mapped.cardLastFour, plainPrefix);
+    req.query('cardholder', mapped.cardholder, plainPrefix);
+    req.query('card_brand[]', mapped.cardBrand, plainPrefix);
+    req.query('brand[]', mapped.brand, plainPrefix);
+    req.query('brands[]', mapped.brands, plainPrefix);
+    req.query('currency', mapped.currency, plainPrefix);
+    req.query('service_provider', mapped.serviceProvider, plainPrefix);
+    req.query('service_providers[]', mapped.serviceProviders, plainPrefix);
     req.query(
       'gateway_transaction_id',
       mapped.gatewayTransactionId,
-      unindexedPrefix
+      plainPrefix
     );
     req.query(
       'bank_transfer_payment_statuses[]',
       mapped.bankTransferPaymentStatuses,
-      unindexedPrefix
+      plainPrefix
     );
     req.query(
       'bank_transfer_latest_deposit_date.from',
       mapped.bankTransferLatestDepositDateFrom,
-      unindexedPrefix
+      plainPrefix
     );
     req.query(
       'bank_transfer_latest_deposit_date.to',
       mapped.bankTransferLatestDepositDateTo,
-      unindexedPrefix
+      plainPrefix
     );
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/transaction_history`;
     req.throwOn(
       400,

@@ -80,6 +80,7 @@ import { TransactionHistoryStatus } from './models/transactionHistoryStatus.js';
 import { TransactionHistoryType } from './models/transactionHistoryType.js';
 import { TransactionToken } from './models/containers/transactionToken.js';
 import { TransactionTokenActiveFilter } from './models/transactionTokenActiveFilter.js';
+import { WebhookActiveFilter } from './models/webhookActiveFilter.js';
 import { TransactionTokenList } from './models/transactionTokenList.js';
 import { TransactionTokenListType } from './models/transactionTokenListType.js';
 import { TransactionTokenUpdateRequest } from './models/transactionTokenUpdateRequest.js';
@@ -152,7 +153,7 @@ export class Client implements ClientInterface {
         ? this._config.httpClientOptions.timeout
         : this._config.timeout;
     this._userAgent = updateUserAgent(
-      'TypeScript-SDK/1.2.3 (OS: {os-info}, Engine: {engine}/{engine-version})'
+      'TypeScript-SDK/1.2.4 (OS: {os-info}, Engine: {engine}/{engine-version})'
     );
     this._requestBuilderFactory = createRequestHandlerFactory(
       (server) => getBaseUri(server, this._config),
@@ -1901,7 +1902,7 @@ export class Client implements ClientInterface {
     limit?: number,
     cursor?: string,
     cursorDirection?: CursorDirectionQuery,
-    active?: boolean,
+    active?: WebhookActiveFilter,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<WebhookList>> {
     // Guard first, controller second: nothing is allocated and no request is

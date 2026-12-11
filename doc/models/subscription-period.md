@@ -15,6 +15,7 @@ Subscription Period schema.
 | `Weekly` |
 | `Biweekly` |
 | `Monthly` |
+| `Bimonthly` |
 | `Quarterly` |
 | `Semiannually` |
 | `Annually` |
@@ -24,6 +25,6 @@ Subscription Period schema.
 ```ts
 import { SubscriptionPeriod } from 'univapay-client-sdk';
 
-const subscriptionPeriod = SubscriptionPeriod.Annually;
+const subscriptionPeriod = SubscriptionPeriod.Daily;
 ```
 

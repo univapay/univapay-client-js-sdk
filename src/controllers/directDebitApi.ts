@@ -4,7 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import {
   CursorDirectionQuery,
   cursorDirectionQuerySchema,
@@ -238,7 +238,7 @@ export class DirectDebitApi extends BaseApi {
 
   /**
    * Retrieves the key dates for the debit cycle currently in progress, based on the merchant's
-   * configured cycle. Compare `merchant_bank_transfer_upload_deadline` against today to decide whether
+   * configured cycle. Compare `merchant_bank_account_upload_deadline` against today to decide whether
    * transfers can still be registered or edited this month.
    *
    * @param merchantId The unique identifier of the merchant.
@@ -386,25 +386,21 @@ export class DirectDebitApi extends BaseApi {
       from: [from, optional(string())],
       to: [to, optional(string())],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
-    req.query('user_number', mapped.userNumber, unindexedPrefix);
-    req.query('bank_account_id', mapped.bankAccountId, unindexedPrefix);
-    req.query('bank_code', mapped.bankCode, unindexedPrefix);
-    req.query('bank_name', mapped.bankName, unindexedPrefix);
-    req.query('branch_code', mapped.branchCode, unindexedPrefix);
-    req.query('bank_account_type', mapped.bankAccountType, unindexedPrefix);
-    req.query('bank_account_number', mapped.bankAccountNumber, unindexedPrefix);
-    req.query('bank_account_name', mapped.bankAccountName, unindexedPrefix);
-    req.query(
-      'registration_origin',
-      mapped.registrationOrigin,
-      unindexedPrefix
-    );
-    req.query('bank_account_status', mapped.bankAccountStatus, unindexedPrefix);
-    req.query('from', mapped.from, unindexedPrefix);
-    req.query('to', mapped.to, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
+    req.query('user_number', mapped.userNumber, plainPrefix);
+    req.query('bank_account_id', mapped.bankAccountId, plainPrefix);
+    req.query('bank_code', mapped.bankCode, plainPrefix);
+    req.query('bank_name', mapped.bankName, plainPrefix);
+    req.query('branch_code', mapped.branchCode, plainPrefix);
+    req.query('bank_account_type', mapped.bankAccountType, plainPrefix);
+    req.query('bank_account_number', mapped.bankAccountNumber, plainPrefix);
+    req.query('bank_account_name', mapped.bankAccountName, plainPrefix);
+    req.query('registration_origin', mapped.registrationOrigin, plainPrefix);
+    req.query('bank_account_status', mapped.bankAccountStatus, plainPrefix);
+    req.query('from', mapped.from, plainPrefix);
+    req.query('to', mapped.to, plainPrefix);
     req.appendTemplatePath`/merchants/${mapped.merchantId}/bank-accounts`;
     req.throwOn(
       400,
@@ -828,6 +824,9 @@ export class DirectDebitApi extends BaseApi {
     });
     req.header('Idempotency-Key', mapped.idempotencyKey);
     req.appendTemplatePath`/merchants/${mapped.merchantId}/bank-accounts/${mapped.bankAccountId}/re-enable`;
+    // No request body, but axios would label the POST form-urlencoded, which the
+    // direct-debit server rejects with 415; it accepts application/json.
+    req.header('Content-Type', 'application/json');
     req.throwOn(
       400,
       ExternalApiError,
@@ -1040,22 +1039,18 @@ export class DirectDebitApi extends BaseApi {
         optional(directDebitBankTransferStatusSchema),
       ],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
-    req.query('bank_transfer_id', mapped.bankTransferId, unindexedPrefix);
-    req.query('bank_transfer_start', mapped.bankTransferStart, unindexedPrefix);
-    req.query('bank_transfer_end', mapped.bankTransferEnd, unindexedPrefix);
-    req.query('debit_date', mapped.debitDate, unindexedPrefix);
-    req.query('user_number', mapped.userNumber, unindexedPrefix);
-    req.query('bank_account_number', mapped.bankAccountNumber, unindexedPrefix);
-    req.query('bank_account_name', mapped.bankAccountName, unindexedPrefix);
-    req.query('lock_status', mapped.lockStatus, unindexedPrefix);
-    req.query(
-      'bank_transfer_status',
-      mapped.bankTransferStatus,
-      unindexedPrefix
-    );
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
+    req.query('bank_transfer_id', mapped.bankTransferId, plainPrefix);
+    req.query('bank_transfer_start', mapped.bankTransferStart, plainPrefix);
+    req.query('bank_transfer_end', mapped.bankTransferEnd, plainPrefix);
+    req.query('debit_date', mapped.debitDate, plainPrefix);
+    req.query('user_number', mapped.userNumber, plainPrefix);
+    req.query('bank_account_number', mapped.bankAccountNumber, plainPrefix);
+    req.query('bank_account_name', mapped.bankAccountName, plainPrefix);
+    req.query('lock_status', mapped.lockStatus, plainPrefix);
+    req.query('bank_transfer_status', mapped.bankTransferStatus, plainPrefix);
     req.appendTemplatePath`/merchants/${mapped.merchantId}/bank-transfers`;
     req.throwOn(
       400,

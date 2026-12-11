@@ -20,9 +20,9 @@ export interface CancelWebhookCallback {
   /** Event type discriminator — always `cancel_finished` for this callback. */
   event?: CancelEvent;
   /** Unique ID of this webhook delivery. */
-  id: string;
+  id?: string;
   /** Timestamp when the event was fired. */
-  createdOn: string;
+  createdOn?: string;
   /** Represents a cancellation request for a charge. */
   data?: Cancel;
   additionalProperties?: Record<string, unknown>;
@@ -33,8 +33,8 @@ export const cancelWebhookCallbackSchema: Schema<CancelWebhookCallback> = lazy(
     typedExpandoObject(
       {
         event: ['event', optional(cancelEventSchema)],
-        id: ['id', string()],
-        createdOn: ['created_on', string()],
+        id: ['id', optional(string())],
+        createdOn: ['created_on', optional(string())],
         data: ['data', optional(cancelSchema)],
       },
       'additionalProperties',

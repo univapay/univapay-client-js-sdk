@@ -14,8 +14,8 @@ Webhook envelope whose `data` payload is a BankTransferStatusData resource.
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `event` | [`BankTransferEvent \| undefined`](../../doc/models/bank-transfer-event.md) | Optional | Event type discriminator — always `bank_transfer_status_updated` for this callback. |
-| `id` | `string` | Required | Unique ID of this webhook delivery. |
-| `createdOn` | `string` | Required | Timestamp when the event was fired. |
+| `id` | `string \| undefined` | Optional | Unique ID of this webhook delivery. |
+| `createdOn` | `string \| undefined` | Optional | Timestamp when the event was fired. |
 | `data` | [`BankTransferStatusData \| undefined`](../../doc/models/bank-transfer-status-data.md) | Optional | Data payload for `bank_transfer_status_updated` webhook events. Contains the bank transfer extension fields inlined alongside amount and metadata. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
@@ -29,9 +29,9 @@ import {
 } from 'univapay-client-sdk';
 
 const bankTransferStatusWebhookCallback: BankTransferStatusWebhookCallback = {
+  event: BankTransferEvent.BankTransferStatusUpdated,
   id: '11ef0000-0000-4000-8000-000000000001',
   createdOn: '2026-04-09T07:35:50.000000Z',
-  event: BankTransferEvent.BankTransferStatusUpdated,
   data: {
     id: '11ef0000-0000-4000-8000-000000000002',
     chargeId: '11ef0000-0000-4000-8000-000000000001',

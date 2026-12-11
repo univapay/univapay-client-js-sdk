@@ -4,7 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import { Charge, chargeSchema } from '../models/charge.js';
 import { ChargeList, chargeListSchema } from '../models/chargeList.js';
 import { ChargeMode, chargeModeSchema } from '../models/chargeMode.js';
@@ -64,7 +64,11 @@ import { ExternalApiError } from '../errors/externalApiError.js';
 
 export class SubscriptionsApi extends BaseApi {
   /**
-   * Creates a new subscription.
+   * Creates a new subscription. The token's payment method must be allowed for the subscription: with a
+   * `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise
+   * `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`);
+   * without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens
+   * are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
    *
    * @param idempotencyKey  An optional idempotency key to prevent double charges
    *                                                            and duplicate operations. We recommend a randomly
@@ -85,6 +89,61 @@ export class SubscriptionsApi extends BaseApi {
     req.header('Content-Type', 'application/json');
     req.header('Idempotency-Key', mapped.idempotencyKey);
     req.json(mapped.body);
+    req.throwOn(
+      400,
+      ExternalApiError,
+      true,
+      'HTTP 400 Bad Request: {$response.body#/code}'
+    );
+    req.throwOn(
+      401,
+      ExternalApiError,
+      true,
+      'HTTP 401 Unauthorized: {$response.body#/code}'
+    );
+    req.throwOn(
+      403,
+      ExternalApiError,
+      true,
+      'HTTP 403 Forbidden: {$response.body#/code}'
+    );
+    req.throwOn(
+      429,
+      ApiError,
+      true,
+      'HTTP 429 Rate Limited: {$response.body#/code}'
+    );
+    req.throwOn(
+      404,
+      ApiError,
+      true,
+      'HTTP 404 Not Found: {$response.body#/code}'
+    );
+    req.throwOn(
+      409,
+      ApiError,
+      true,
+      'HTTP 409 Conflict: {$response.body#/code}'
+    );
+    req.throwOn(
+      500,
+      ApiError,
+      true,
+      'HTTP 500 Server Error: {$response.body#/code}'
+    );
+    req.throwOn(
+      503,
+      ApiError,
+      true,
+      'HTTP 503 Unavailable: {$response.body#/code}'
+    );
+    req.throwOn(
+      504,
+      ApiError,
+      true,
+      'HTTP 504 Timeout: {$response.body#/code}'
+    );
+    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
     req.authenticate([{ jwtToken: true }]);
     return req.callAsJson(subscriptionSchema, requestOptions);
   }
@@ -119,12 +178,67 @@ export class SubscriptionsApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('search', mapped.search, unindexedPrefix);
-    req.query('status', mapped.status, unindexedPrefix);
-    req.query('mode', mapped.mode, unindexedPrefix);
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('search', mapped.search, plainPrefix);
+    req.query('status', mapped.status, plainPrefix);
+    req.query('mode', mapped.mode, plainPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
+    req.throwOn(
+      400,
+      ExternalApiError,
+      true,
+      'HTTP 400 Bad Request: {$response.body#/code}'
+    );
+    req.throwOn(
+      401,
+      ExternalApiError,
+      true,
+      'HTTP 401 Unauthorized: {$response.body#/code}'
+    );
+    req.throwOn(
+      403,
+      ExternalApiError,
+      true,
+      'HTTP 403 Forbidden: {$response.body#/code}'
+    );
+    req.throwOn(
+      429,
+      ApiError,
+      true,
+      'HTTP 429 Rate Limited: {$response.body#/code}'
+    );
+    req.throwOn(
+      404,
+      ApiError,
+      true,
+      'HTTP 404 Not Found: {$response.body#/code}'
+    );
+    req.throwOn(
+      409,
+      ApiError,
+      true,
+      'HTTP 409 Conflict: {$response.body#/code}'
+    );
+    req.throwOn(
+      500,
+      ApiError,
+      true,
+      'HTTP 500 Server Error: {$response.body#/code}'
+    );
+    req.throwOn(
+      503,
+      ApiError,
+      true,
+      'HTTP 503 Unavailable: {$response.body#/code}'
+    );
+    req.throwOn(
+      504,
+      ApiError,
+      true,
+      'HTTP 504 Timeout: {$response.body#/code}'
+    );
+    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
     req.authenticate([{ jwtToken: true }]);
     return req.callAsJson(subscriptionListSchema, requestOptions);
   }
@@ -248,13 +362,68 @@ export class SubscriptionsApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('search', mapped.search, unindexedPrefix);
-    req.query('status', mapped.status, unindexedPrefix);
-    req.query('mode', mapped.mode, unindexedPrefix);
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('search', mapped.search, plainPrefix);
+    req.query('status', mapped.status, plainPrefix);
+    req.query('mode', mapped.mode, plainPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/subscriptions`;
+    req.throwOn(
+      400,
+      ExternalApiError,
+      true,
+      'HTTP 400 Bad Request: {$response.body#/code}'
+    );
+    req.throwOn(
+      401,
+      ExternalApiError,
+      true,
+      'HTTP 401 Unauthorized: {$response.body#/code}'
+    );
+    req.throwOn(
+      403,
+      ExternalApiError,
+      true,
+      'HTTP 403 Forbidden: {$response.body#/code}'
+    );
+    req.throwOn(
+      429,
+      ApiError,
+      true,
+      'HTTP 429 Rate Limited: {$response.body#/code}'
+    );
+    req.throwOn(
+      404,
+      ApiError,
+      true,
+      'HTTP 404 Not Found: {$response.body#/code}'
+    );
+    req.throwOn(
+      409,
+      ApiError,
+      true,
+      'HTTP 409 Conflict: {$response.body#/code}'
+    );
+    req.throwOn(
+      500,
+      ApiError,
+      true,
+      'HTTP 500 Server Error: {$response.body#/code}'
+    );
+    req.throwOn(
+      503,
+      ApiError,
+      true,
+      'HTTP 503 Unavailable: {$response.body#/code}'
+    );
+    req.throwOn(
+      504,
+      ApiError,
+      true,
+      'HTTP 504 Timeout: {$response.body#/code}'
+    );
+    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
     req.authenticate([{ jwtToken: true }]);
     return req.callAsJson(subscriptionListSchema, requestOptions);
   }
@@ -371,7 +540,7 @@ export class SubscriptionsApi extends BaseApi {
       id: [id, string()],
       polling: [polling, optional(boolean())],
     });
-    req.query('polling', mapped.polling, unindexedPrefix);
+    req.query('polling', mapped.polling, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/subscriptions/${mapped.id}`;
     req.throwOn(
       401,
@@ -625,9 +794,9 @@ export class SubscriptionsApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/subscriptions/${mapped.subscriptionId}/payments`;
     req.throwOn(
       400,
@@ -973,9 +1142,9 @@ export class SubscriptionsApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.appendTemplatePath`/merchants/${mapped.merchantId}/stores/${mapped.storeId}/subscriptions/${mapped.subscriptionId}/charges`;
     req.throwOn(
       400,
@@ -1067,9 +1236,9 @@ export class SubscriptionsApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/subscriptions/${mapped.subscriptionId}/payments/${mapped.paymentId}/charges`;
     req.throwOn(
       401,
@@ -1307,7 +1476,11 @@ export class SubscriptionsApi extends BaseApi {
    * Replaces the payment method (transaction token) used for a subscription. Useful when a card expires
    * or a customer wants to switch payment methods. The new token must belong to the same store, be
    * active, and match the subscription's processing mode (live/test). One-time tokens are not accepted;
-   * use a recurring or subscription token.
+   * use a recurring or subscription token. The token's payment method must be allowed for the
+   * subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows
+   * (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or
+   * `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and
+   * Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
    *
    * @param storeId         The unique identifier of the store.
    * @param subscriptionId  The unique identifier of the subscription.

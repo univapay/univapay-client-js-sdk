@@ -42,9 +42,9 @@ export interface BankTransferStatusData {
   amount?: number;
   /** Difference between paid and expected amount (positive = over, negative = under). */
   amountDifference?: number | null;
-  /** A free-form dictionary for custom metadata. */
+  /** A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. */
   tokenMetadata?: GenericMetadata;
-  /** A free-form dictionary for custom metadata. */
+  /** A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. */
   chargeMetadata?: GenericMetadata;
   additionalProperties?: Record<string, unknown>;
 }

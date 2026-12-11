@@ -46,9 +46,9 @@ const transactionHistoryList: TransactionHistoryList = {
       type: TransactionHistoryType.Charge,
       status: TransactionHistoryStatus.Successful,
       metadata: {
-        orderId: 'order_id0',
-        univapayName: 'univapay-name8',
-        univapayPhoneNumber: 'univapay-phone-number2',
+        orderId: 'String1',
+        univapayName: 'String9',
+        univapayPhoneNumber: 'String3',
         additionalProperties: {
           'exampleAdditionalProperty': 'String4'
         },
@@ -101,9 +101,9 @@ const transactionHistoryList: TransactionHistoryList = {
       type: TransactionHistoryType.Refund,
       status: TransactionHistoryStatus.Successful,
       metadata: {
-        orderId: 'order_id0',
-        univapayName: 'univapay-name8',
-        univapayPhoneNumber: 'univapay-phone-number2',
+        orderId: 'String1',
+        univapayName: 'String9',
+        univapayPhoneNumber: 'String3',
         additionalProperties: {
           'exampleAdditionalProperty': 'String4'
         },

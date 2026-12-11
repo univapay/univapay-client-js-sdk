@@ -7,6 +7,7 @@
 import {
   CursorDirectionQuery,
   Webhook,
+  WebhookActiveFilter,
   WebhookCreateRequest,
   WebhookEventList,
   WebhookList,
@@ -37,7 +38,7 @@ describe('WebhooksApi', () => {
 
     const cursorDirection = CursorDirectionQuery.Desc;
 
-    const active = true;
+    const active = WebhookActiveFilter.Active;
 
     const response = await makeApiCall(
       () => controller.listWebhooks(

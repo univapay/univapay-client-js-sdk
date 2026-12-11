@@ -19,7 +19,7 @@ export interface DirectDebitSchedule {
   /** The date by which the bank must receive the signed direct debit mandate (振替依頼書到着期限). */
   merchantBankAccountRegistrationDeadline?: string;
   /** The last date transfers can be registered or edited for this cycle (振替データアップロード期限). After this, transfers lock. */
-  merchantBankTransferUploadDeadline?: string;
+  merchantBankAccountUploadDeadline?: string;
   /** The date transfer results are reflected on the platform (振替結果反映日). */
   platformResultRegistrationDate?: string;
   /** The date collected funds are paid out to the merchant (支払日). */
@@ -37,8 +37,8 @@ export const directDebitScheduleSchema: Schema<DirectDebitSchedule> = typedExpan
       'merchant_bank_account_registration_deadline',
       optional(string()),
     ],
-    merchantBankTransferUploadDeadline: [
-      'merchant_bank_transfer_upload_deadline',
+    merchantBankAccountUploadDeadline: [
+      'merchant_bank_account_upload_deadline',
       optional(string()),
     ],
     platformResultRegistrationDate: [

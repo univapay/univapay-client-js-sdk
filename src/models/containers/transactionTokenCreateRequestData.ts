@@ -27,10 +27,6 @@ import {
   tokenCreateOnlineDataSchema,
 } from '../tokenCreateOnlineData.js';
 import {
-  TokenCreatePaidyData,
-  tokenCreatePaidyDataSchema,
-} from '../tokenCreatePaidyData.js';
-import {
   TokenCreateQrMerchantData,
   tokenCreateQrMerchantDataSchema,
 } from '../tokenCreateQrMerchantData.js';
@@ -45,7 +41,6 @@ export type TransactionTokenCreateRequestData =
   | TokenCreateKonbiniData
   | TokenCreateOnlineData
   | TokenCreateBankTransferData
-  | TokenCreatePaidyData
   | TokenCreateQrScanData
   | TokenCreateQrMerchantData;
 
@@ -56,7 +51,6 @@ export const transactionTokenCreateRequestDataSchema: Schema<TransactionTokenCre
       tokenCreateKonbiniDataSchema,
       tokenCreateOnlineDataSchema,
       tokenCreateBankTransferDataSchema,
-      tokenCreatePaidyDataSchema,
       tokenCreateQrScanDataSchema,
       tokenCreateQrMerchantDataSchema,
     ])
@@ -108,17 +102,6 @@ export namespace TransactionTokenCreateRequestData {
       value,
       tokenCreateBankTransferDataSchema
     );
-  }
-
-  /**
-   * Validation method to narrow down union type to TokenCreatePaidyData type case.
-   *
-   * This is TokenCreatePaidyData case.
-   */
-  export function isTokenCreatePaidyData(
-    value: unknown
-  ): value is TokenCreatePaidyData {
-    return isMappedValueValidForSchema(value, tokenCreatePaidyDataSchema);
   }
 
   /**

@@ -49,9 +49,9 @@ const refundList: RefundList = {
         },
       },
       metadata: {
-        orderId: 'order_id0',
-        univapayName: 'univapay-name8',
-        univapayPhoneNumber: 'univapay-phone-number2',
+        orderId: 'String1',
+        univapayName: 'String9',
+        univapayPhoneNumber: 'String3',
         additionalProperties: {
           'exampleAdditionalProperty': 'String4'
         },
@@ -83,8 +83,8 @@ const refundList: RefundList = {
       },
       metadata: {
         orderId: 'ORD-1002',
-        univapayName: 'univapay-name8',
-        univapayPhoneNumber: 'univapay-phone-number2',
+        univapayName: 'String9',
+        univapayPhoneNumber: 'String3',
         additionalProperties: {
           'exampleAdditionalProperty': 'String4'
         },

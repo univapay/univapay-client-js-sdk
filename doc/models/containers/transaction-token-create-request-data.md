@@ -15,7 +15,6 @@ Transaction Token Create Request Data schema.
 | [`TokenCreateKonbiniData`](../../../doc/models/token-create-konbini-data.md) |
 | [`TokenCreateOnlineData`](../../../doc/models/token-create-online-data.md) |
 | [`TokenCreateBankTransferData`](../../../doc/models/token-create-bank-transfer-data.md) |
-| [`TokenCreatePaidyData`](../../../doc/models/token-create-paidy-data.md) |
 | [`TokenCreateQrScanData`](../../../doc/models/token-create-qr-scan-data.md) |
 | [`TokenCreateQrMerchantData`](../../../doc/models/token-create-qr-merchant-data.md) |
 
@@ -78,25 +77,6 @@ const value: TransactionTokenCreateRequestData = {
   expirationPeriod: 'PT168H',
   expirationTimeShift: '23:59:59+09:00',
   name: 'Taro Yamada',
-};
-```
-
-## TokenCreatePaidyData
-
-### Initialization Code
-
-#### Example
-
-```ts
-const value: TransactionTokenCreateRequestData = {
-  paidyToken: 'paidy-token-abc123',
-  shippingAddress: {
-    zip: '105-0011',
-    line1: '1-1-1',
-    city: 'Minato',
-    state: 'Tokyo',
-  },
-  phoneNumber: '08012341234',
 };
 ```
 

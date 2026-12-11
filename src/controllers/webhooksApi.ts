@@ -4,12 +4,16 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import {
   CursorDirectionQuery,
   cursorDirectionQuerySchema,
 } from '../models/cursorDirectionQuery.js';
 import { Webhook, webhookSchema } from '../models/webhook.js';
+import {
+  WebhookActiveFilter,
+  webhookActiveFilterSchema,
+} from '../models/webhookActiveFilter.js';
 import {
   WebhookCreateRequest,
   webhookCreateRequestSchema,
@@ -23,7 +27,7 @@ import {
   WebhookUpdateRequest,
   webhookUpdateRequestSchema,
 } from '../models/webhookUpdateRequest.js';
-import { boolean, number, optional, string } from '../schema.js';
+import { number, optional, string } from '../schema.js';
 import { BaseApi } from './baseApi.js';
 import { ApiError } from '@apimatic/core';
 import { ExternalApiError } from '../errors/externalApiError.js';
@@ -45,7 +49,7 @@ export class WebhooksApi extends BaseApi {
     limit?: number,
     cursor?: string,
     cursorDirection?: CursorDirectionQuery,
-    active?: boolean,
+    active?: WebhookActiveFilter,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<WebhookList>> {
     const req = this.createRequest('GET');
@@ -54,12 +58,12 @@ export class WebhooksApi extends BaseApi {
       limit: [limit, optional(number())],
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
-      active: [active, optional(boolean())],
+      active: [active, optional(webhookActiveFilterSchema)],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
-    req.query('active', mapped.active, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
+    req.query('active', mapped.active, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/webhooks`;
     req.throwOn(
       401,
@@ -478,9 +482,9 @@ export class WebhooksApi extends BaseApi {
       cursor: [cursor, optional(string())],
       cursorDirection: [cursorDirection, optional(cursorDirectionQuerySchema)],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/webhooks/${mapped.id}/events`;
     req.throwOn(
       401,

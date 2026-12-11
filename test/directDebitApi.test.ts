@@ -113,7 +113,7 @@ describe('DirectDebitApi', () => {
     const expected: DirectDebitSchedule = {
       merchantBankAccountTransferDate: '2026-03-14',
       merchantBankAccountRegistrationDeadline: '2026-02-20',
-      merchantBankTransferUploadDeadline: '2026-03-04',
+      merchantBankAccountUploadDeadline: '2026-03-04',
       platformResultRegistrationDate: '2026-03-24',
       platformScheduledPayout: '2026-03-31',
     };
@@ -255,7 +255,7 @@ describe('DirectDebitApi', () => {
       )
     );
 
-    expect(response.statusCode).toBe(200);
+    expect(response.statusCode).toBe(201);
 
     const expectedHeaders = { 'Content-Type': ['application/json', true] };
 
@@ -486,7 +486,7 @@ describe('DirectDebitApi', () => {
       )
     );
 
-    expect(response.statusCode).toBe(200);
+    expect(response.statusCode).toBe(201);
 
     const expectedHeaders = { 'Content-Type': ['application/json', true] };
 

@@ -23,7 +23,7 @@ Represents a refund issued against a charge.
 | `reason` | [`RefundReasonResponse \| null \| undefined`](../../doc/models/refund-reason-response.md) | Optional | Refund reason returned by the API, or `null` when unset. |
 | `message` | `string \| null \| undefined` | Optional | Optional free-text note about the refund. |
 | `error` | [`PaymentError \| null \| undefined`](../../doc/models/payment-error.md) | Optional | Payment error details, or null if successful. |
-| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `mode` | [`ChargeMode \| undefined`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the resource was created. |
 | `updatedOn` | `string \| undefined` | Optional | Timestamp when the resource was last updated. |
@@ -59,8 +59,8 @@ const refund: Refund = {
   },
   metadata: {
     orderId: '12345',
-    univapayName: 'univapay-name8',
-    univapayPhoneNumber: 'univapay-phone-number2',
+    univapayName: 'String9',
+    univapayPhoneNumber: 'String3',
     additionalProperties: {
       'exampleAdditionalProperty': 'String4'
     },

@@ -14,7 +14,7 @@ Request payload for creating a transaction token, which represents a payment met
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `paymentType` | [`TransactionTokenCreateRequestPaymentType`](../../doc/models/transaction-token-create-request-payment-type.md) | Required | Transaction Token Create Request Payment Type schema. |
-| `type` | [`TransactionTokenCreateRequestType`](../../doc/models/transaction-token-create-request-type.md) | Required | Transaction Token Create Request Type schema. |
+| `type` | [`TransactionTokenCreateRequestType`](../../doc/models/transaction-token-create-request-type.md) | Required | Token type to create. The allowed values depend on `payment_type`: `card` and `konbini` accept all three types; `bank_transfer` accepts `one_time` and `recurring` only; `online`, `qr_scan` and `qr_merchant` accept `one_time` only. Any other combination is rejected with `INVALID_TOKEN_TYPE` on the `type` field. |
 | `email` | `string \| undefined` | Optional | Customer email address. |
 | `usageLimit` | `string \| undefined` | Optional | Usage limit applied to the token. |
 | `ipAddress` | `string \| undefined` | Optional | Consumer's IPv4 address. **Required** when `data.brand` is `we_chat_online` and `data.call_method` is `web` or `http_get`. |

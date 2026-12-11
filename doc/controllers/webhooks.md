@@ -30,7 +30,7 @@ async listWebhooks(
   limit?: number,
   cursor?: string,
   cursorDirection?: CursorDirectionQuery,
-  active?: boolean,
+  active?: WebhookActiveFilter,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<WebhookList>>
 ```
@@ -47,7 +47,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 | `limit` | `number \| undefined` | Query, Optional | Maximum number of resources to return in one page.<br><br>**Default**: `10`<br><br>**Constraints**: `<= 100` |
 | `cursor` | `string \| undefined` | Query, Optional | Cursor pointing to the resource after which pagination should continue. |
 | `cursorDirection` | [`CursorDirectionQuery \| undefined`](../../doc/models/cursor-direction-query.md) | Query, Optional | Pagination direction relative to the supplied cursor.<br><br>**Default**: `CursorDirectionQuery.Desc` |
-| `active` | `boolean \| undefined` | Query, Optional | Filter by active status. |
+| `active` | [`WebhookActiveFilter \| undefined`](../../doc/models/webhook-active-filter.md) | Query, Optional | Filter by active status.<br><br>**Default**: `WebhookActiveFilter.Active` |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -67,7 +67,7 @@ const cursor = '3541d4fa-596d-428e-8a36-f274e1b3d505';
 
 const cursorDirection = CursorDirectionQuery.Asc;
 
-const active = true;
+const active = WebhookActiveFilter.Active;
 
 try {
   const response = await webhooksApi.listWebhooks(

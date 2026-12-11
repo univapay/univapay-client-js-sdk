@@ -32,7 +32,7 @@ import {
   transactionTokenTypeSchema,
 } from './transactionTokenType.js';
 
-/** Stored transaction token resource for a `paidy` payment type. */
+/** Stored transaction token resource for a `paidy` payment type. Created through the hosted widget only; it cannot be created via `POST /tokens`. */
 export interface PaidyTransactionToken {
   /** Unique identifier. */
   id?: string;

@@ -14,6 +14,7 @@ export enum RefundReasonResponse {
   Fraud = 'fraud',
   CustomerRequest = 'customer_request',
   SystemFailure = 'system_failure',
+  AdminInitiatedSilent = 'admin_initiated_silent',
   Chargeback = 'chargeback',
   ChargebackFeeExempt = 'chargeback_fee_exempt',
   ChargebackReverse = 'chargeback_reverse',

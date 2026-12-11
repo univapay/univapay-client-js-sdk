@@ -4,7 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import {
   BankTransferLedgerList,
   bankTransferLedgerListSchema,
@@ -201,27 +201,23 @@ export class ChargesApi extends BaseApi {
       metadata: [metadata, optional(string())],
       transactionTokenId: [transactionTokenId, optional(string())],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
-    req.query('last_four', mapped.lastFour, unindexedPrefix);
-    req.query('name', mapped.name, unindexedPrefix);
-    req.query('exp_month', mapped.expMonth, unindexedPrefix);
-    req.query('exp_year', mapped.expYear, unindexedPrefix);
-    req.query('from', mapped.from, unindexedPrefix);
-    req.query('to', mapped.to, unindexedPrefix);
-    req.query('email', mapped.email, unindexedPrefix);
-    req.query('phone', mapped.phone, unindexedPrefix);
-    req.query('amount_from', mapped.amountFrom, unindexedPrefix);
-    req.query('amount_to', mapped.amountTo, unindexedPrefix);
-    req.query('currency', mapped.currency, unindexedPrefix);
-    req.query('mode', mapped.mode, unindexedPrefix);
-    req.query('metadata', mapped.metadata, unindexedPrefix);
-    req.query(
-      'transaction_token_id',
-      mapped.transactionTokenId,
-      unindexedPrefix
-    );
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
+    req.query('last_four', mapped.lastFour, plainPrefix);
+    req.query('name', mapped.name, plainPrefix);
+    req.query('exp_month', mapped.expMonth, plainPrefix);
+    req.query('exp_year', mapped.expYear, plainPrefix);
+    req.query('from', mapped.from, plainPrefix);
+    req.query('to', mapped.to, plainPrefix);
+    req.query('email', mapped.email, plainPrefix);
+    req.query('phone', mapped.phone, plainPrefix);
+    req.query('amount_from', mapped.amountFrom, plainPrefix);
+    req.query('amount_to', mapped.amountTo, plainPrefix);
+    req.query('currency', mapped.currency, plainPrefix);
+    req.query('mode', mapped.mode, plainPrefix);
+    req.query('metadata', mapped.metadata, plainPrefix);
+    req.query('transaction_token_id', mapped.transactionTokenId, plainPrefix);
     req.throwOn(
       400,
       ExternalApiError,
@@ -353,27 +349,23 @@ export class ChargesApi extends BaseApi {
       metadata: [metadata, optional(string())],
       transactionTokenId: [transactionTokenId, optional(string())],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
-    req.query('last_four', mapped.lastFour, unindexedPrefix);
-    req.query('name', mapped.name, unindexedPrefix);
-    req.query('exp_month', mapped.expMonth, unindexedPrefix);
-    req.query('exp_year', mapped.expYear, unindexedPrefix);
-    req.query('from', mapped.from, unindexedPrefix);
-    req.query('to', mapped.to, unindexedPrefix);
-    req.query('email', mapped.email, unindexedPrefix);
-    req.query('phone', mapped.phone, unindexedPrefix);
-    req.query('amount_from', mapped.amountFrom, unindexedPrefix);
-    req.query('amount_to', mapped.amountTo, unindexedPrefix);
-    req.query('currency', mapped.currency, unindexedPrefix);
-    req.query('mode', mapped.mode, unindexedPrefix);
-    req.query('metadata', mapped.metadata, unindexedPrefix);
-    req.query(
-      'transaction_token_id',
-      mapped.transactionTokenId,
-      unindexedPrefix
-    );
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
+    req.query('last_four', mapped.lastFour, plainPrefix);
+    req.query('name', mapped.name, plainPrefix);
+    req.query('exp_month', mapped.expMonth, plainPrefix);
+    req.query('exp_year', mapped.expYear, plainPrefix);
+    req.query('from', mapped.from, plainPrefix);
+    req.query('to', mapped.to, plainPrefix);
+    req.query('email', mapped.email, plainPrefix);
+    req.query('phone', mapped.phone, plainPrefix);
+    req.query('amount_from', mapped.amountFrom, plainPrefix);
+    req.query('amount_to', mapped.amountTo, plainPrefix);
+    req.query('currency', mapped.currency, plainPrefix);
+    req.query('mode', mapped.mode, plainPrefix);
+    req.query('metadata', mapped.metadata, plainPrefix);
+    req.query('transaction_token_id', mapped.transactionTokenId, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/charges`;
     req.throwOn(
       400,
@@ -455,7 +447,7 @@ export class ChargesApi extends BaseApi {
       id: [id, string()],
       polling: [polling, optional(boolean())],
     });
-    req.query('polling', mapped.polling, unindexedPrefix);
+    req.query('polling', mapped.polling, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/charges/${mapped.id}`;
     req.throwOn(
       400,
@@ -608,7 +600,10 @@ export class ChargesApi extends BaseApi {
    * Captures a previously authorized charge (where `capture` was set to false during creation).  The
    * capture amount must be less than or equal to the authorized amount, and the currency must match. The
    * request body — and both of its fields — is optional: if omitted entirely, the full outstanding
-   * authorized amount (in the originally requested currency) is captured.
+   * authorized amount (in the originally requested currency) is captured. Partial capture (an amount
+   * lower than the authorized amount) is available only where it is enabled; otherwise the request is
+   * rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` on the `amount` field. Bank transfer charges always
+   * allow it.
    *
    * @param storeId         The unique identifier of the store.
    * @param id              The unique identifier of the resource.
@@ -1057,7 +1052,7 @@ export class ChargesApi extends BaseApi {
       id: [id, string()],
       polling: [polling, optional(boolean())],
     });
-    req.query('polling', mapped.polling, unindexedPrefix);
+    req.query('polling', mapped.polling, plainPrefix);
     req.appendTemplatePath`/stores/${mapped.storeId}/charges/${mapped.chargeId}/customs/${mapped.id}`;
     req.throwOn(
       401,

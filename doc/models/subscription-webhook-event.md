@@ -13,10 +13,10 @@ Webhook envelope for subscription lifecycle events. Fired as `subscription_creat
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `id` | `string` | Required | Unique ID of this webhook delivery. |
+| `id` | `string \| undefined` | Optional | Unique ID of this webhook delivery. |
 | `event` | [`SubscriptionEvent`](../../doc/models/subscription-event.md) | Required | Event type discriminator — `subscription_created`, `subscription_payment`, `subscription_completed`, `subscription_failure`, `subscription_canceled`, or `subscription_suspended`. |
 | `data` | [`Subscription \| undefined`](../../doc/models/subscription.md) | Optional | The Subscription object represents a recurring payment schedule. |
-| `createdOn` | `string` | Required | Timestamp when the event was fired. |
+| `createdOn` | `string \| undefined` | Optional | Timestamp when the event was fired. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example
@@ -32,9 +32,8 @@ import {
 } from 'univapay-client-sdk';
 
 const subscriptionWebhookEvent: SubscriptionWebhookEvent = {
-  id: '11ef0000-0000-4000-8000-000000000001',
   event: SubscriptionEvent.SubscriptionCreated,
-  createdOn: '2026-04-09T07:35:50.000000Z',
+  id: '11ef0000-0000-4000-8000-000000000001',
   data: {
     id: '11ef335e-9aa5-c54a-8313-7f9847da313a',
     storeId: '11edf541-c42d-653c-8c3d-dfe0a55f95c0',
@@ -59,6 +58,7 @@ const subscriptionWebhookEvent: SubscriptionWebhookEvent = {
     createdOn: '2024-06-26T01:51:28.627023Z',
     period: SubscriptionPeriod.Monthly,
   },
+  createdOn: '2026-04-09T07:35:50.000000Z',
 };
 ```
 

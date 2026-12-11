@@ -41,7 +41,7 @@ export interface SubscriptionSimulationRequest {
   paymentType: TransactionTokenPaymentType;
   /** Optional different amount for the first charge. Must be zero or greater. */
   initialAmount?: number;
-  /** Billing frequency for the simulated schedule. Includes `bimonthly`, which is not offered on `SubscriptionPeriod` for live subscription creation. */
+  /** Billing frequency for the simulated schedule. Same values as `SubscriptionPeriod`. */
   period?: SubscriptionSimulationPeriod;
   /** ISO-8601 Duration for custom frequency (e.g., P3D, P2M). Cannot be used together with 'period' — specify exactly one of the two. */
   cyclicalPeriod?: string;

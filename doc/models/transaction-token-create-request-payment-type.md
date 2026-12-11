@@ -17,7 +17,6 @@ Transaction Token Create Request Payment Type schema.
 | `BankTransfer` |
 | `QrScan` |
 | `QrMerchant` |
-| `Paidy` |
 
 ## Example
 
@@ -26,6 +25,6 @@ import {
   TransactionTokenCreateRequestPaymentType,
 } from 'univapay-client-sdk';
 
-const transactionTokenCreateRequestPaymentType = TransactionTokenCreateRequestPaymentType.QrScan;
+const transactionTokenCreateRequestPaymentType = TransactionTokenCreateRequestPaymentType.Konbini;
 ```
 

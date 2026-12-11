@@ -27,7 +27,7 @@ Subscription entry returned in list responses.
 | `firstChargeCaptureAfter` | `string \| null \| undefined` | Optional | ISO-8601 Duration (e.g., P3D). |
 | `firstChargeAuthorizationOnly` | `boolean \| undefined` | Optional | Whether the first charge is authorization-only. |
 | `status` | [`SubscriptionStatus \| undefined`](../../doc/models/subscription-status.md) | Optional | Subscription Status schema. |
-| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `mode` | [`ChargeMode \| undefined`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the resource was created. |
 | `threeDs` | [`SubscriptionThreeDs \| undefined`](../../doc/models/subscription-three-ds.md) | Optional | 3-D Secure configuration and redirect details applied to the subscription's payments. |

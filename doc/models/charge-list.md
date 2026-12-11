@@ -54,8 +54,8 @@ const chargeList: ChargeList = {
       },
       metadata: {
         orderId: 'ORD-2001',
-        univapayName: 'univapay-name8',
-        univapayPhoneNumber: 'univapay-phone-number2',
+        univapayName: 'String9',
+        univapayPhoneNumber: 'String3',
         additionalProperties: {
           'exampleAdditionalProperty': 'String4'
         },
@@ -90,8 +90,8 @@ const chargeList: ChargeList = {
       },
       metadata: {
         orderId: 'ORD-2002',
-        univapayName: 'univapay-name8',
-        univapayPhoneNumber: 'univapay-phone-number2',
+        univapayName: 'String9',
+        univapayPhoneNumber: 'String3',
         additionalProperties: {
           'exampleAdditionalProperty': 'String4'
         },

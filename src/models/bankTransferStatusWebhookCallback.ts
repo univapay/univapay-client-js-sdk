@@ -26,9 +26,9 @@ export interface BankTransferStatusWebhookCallback {
   /** Event type discriminator — always `bank_transfer_status_updated` for this callback. */
   event?: BankTransferEvent;
   /** Unique ID of this webhook delivery. */
-  id: string;
+  id?: string;
   /** Timestamp when the event was fired. */
-  createdOn: string;
+  createdOn?: string;
   /** Data payload for `bank_transfer_status_updated` webhook events. Contains the bank transfer extension fields inlined alongside amount and metadata. */
   data?: BankTransferStatusData;
   additionalProperties?: Record<string, unknown>;
@@ -39,8 +39,8 @@ export const bankTransferStatusWebhookCallbackSchema: Schema<BankTransferStatusW
     typedExpandoObject(
       {
         event: ['event', optional(bankTransferEventSchema)],
-        id: ['id', string()],
-        createdOn: ['created_on', string()],
+        id: ['id', optional(string())],
+        createdOn: ['created_on', optional(string())],
         data: ['data', optional(bankTransferStatusDataSchema)],
       },
       'additionalProperties',

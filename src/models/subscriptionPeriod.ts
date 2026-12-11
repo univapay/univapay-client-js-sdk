@@ -14,6 +14,7 @@ export enum SubscriptionPeriod {
   Weekly = 'weekly',
   Biweekly = 'biweekly',
   Monthly = 'monthly',
+  Bimonthly = 'bimonthly',
   Quarterly = 'quarterly',
   Semiannually = 'semiannually',
   Annually = 'annually',

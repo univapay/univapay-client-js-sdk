@@ -4,7 +4,7 @@
  * This file was automatically generated for Univapay by APIMATIC v3.0 ( https://www.apimatic.io ).
  */
 
-import { ApiResponse, RequestOptions, unindexedPrefix } from '../core.js';
+import { ApiResponse, plainPrefix, RequestOptions } from '../core.js';
 import {
   CreateCustomerIdRequest,
   createCustomerIdRequestSchema,
@@ -53,11 +53,11 @@ export class StoresApi extends BaseApi {
       shortId: [shortId, optional(string())],
       search: [search, optional(string())],
     });
-    req.query('limit', mapped.limit, unindexedPrefix);
-    req.query('cursor', mapped.cursor, unindexedPrefix);
-    req.query('cursor_direction', mapped.cursorDirection, unindexedPrefix);
-    req.query('short_id', mapped.shortId, unindexedPrefix);
-    req.query('search', mapped.search, unindexedPrefix);
+    req.query('limit', mapped.limit, plainPrefix);
+    req.query('cursor', mapped.cursor, plainPrefix);
+    req.query('cursor_direction', mapped.cursorDirection, plainPrefix);
+    req.query('short_id', mapped.shortId, plainPrefix);
+    req.query('search', mapped.search, plainPrefix);
     req.throwOn(
       400,
       ExternalApiError,

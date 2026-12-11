@@ -13,10 +13,10 @@ Webhook envelope for charge lifecycle events. Fired as `charge_updated` whenever
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `id` | `string` | Required | Unique ID of this webhook delivery. |
+| `id` | `string \| undefined` | Optional | Unique ID of this webhook delivery. |
 | `event` | [`ChargeEvent`](../../doc/models/charge-event.md) | Required | Event type discriminator — `charge_updated` or `charge_finished`. |
 | `data` | [`Charge \| undefined`](../../doc/models/charge.md) | Optional | Charge resource returned by the payments API. |
-| `createdOn` | `string` | Required | Timestamp when the event was fired. |
+| `createdOn` | `string \| undefined` | Optional | Timestamp when the event was fired. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
 ## Example
@@ -31,9 +31,8 @@ import {
 } from 'univapay-client-sdk';
 
 const chargeWebhookEvent: ChargeWebhookEvent = {
-  id: '11ef0000-0000-4000-8000-000000000001',
   event: ChargeEvent.ChargeUpdated,
-  createdOn: '2026-04-09T07:35:50.000000Z',
+  id: '11ef0000-0000-4000-8000-000000000001',
   data: {
     id: '6efb4e5c-690a-40f3-a4f1-0e19c5f84e98',
     storeId: '11edf541-c42d-653c-8c3d-dfe0a55f95c0',
@@ -52,6 +51,7 @@ const chargeWebhookEvent: ChargeWebhookEvent = {
     mode: ChargeMode.Test,
     createdOn: '2024-06-26T01:51:30.000000Z',
   },
+  createdOn: '2026-04-09T07:35:50.000000Z',
 };
 ```
 

@@ -14,8 +14,8 @@ Webhook envelope whose `data` payload is a CustomsDeclaration resource.
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `event` | [`CustomsDeclarationEvent \| undefined`](../../doc/models/customs-declaration-event.md) | Optional | Event type discriminator — always `customs_declaration_finished` for this callback. |
-| `id` | `string` | Required | Unique ID of this webhook delivery. |
-| `createdOn` | `string` | Required | Timestamp when the event was fired. |
+| `id` | `string \| undefined` | Optional | Unique ID of this webhook delivery. |
+| `createdOn` | `string \| undefined` | Optional | Timestamp when the event was fired. |
 | `data` | [`CustomsDeclarationWebhookData \| undefined`](../../doc/models/customs-declaration-webhook-data.md) | Optional | Customs declaration payload delivered in `customs_declaration_finished` webhooks. Platform-level deliveries may include `platform_id` and `updated_on`. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
@@ -29,9 +29,9 @@ import {
 } from 'univapay-client-sdk';
 
 const customsDeclarationWebhookCallback: CustomsDeclarationWebhookCallback = {
+  event: CustomsDeclarationEvent.CustomsDeclarationFinished,
   id: '11ef0000-0000-4000-8000-000000000001',
   createdOn: '2026-04-09T07:35:50.000000Z',
-  event: CustomsDeclarationEvent.CustomsDeclarationFinished,
   data: {
     id: '11ef0000-0000-4000-8000-000000000040',
     chargeId: '11ef0000-0000-4000-8000-000000000001',

@@ -14,8 +14,8 @@ Webhook envelope whose `data` payload is a Refund resource.
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `event` | [`RefundEvent \| undefined`](../../doc/models/refund-event.md) | Optional | Event type discriminator — always `refund_finished` for this callback. |
-| `id` | `string` | Required | Unique ID of this webhook delivery. |
-| `createdOn` | `string` | Required | Timestamp when the event was fired. |
+| `id` | `string \| undefined` | Optional | Unique ID of this webhook delivery. |
+| `createdOn` | `string \| undefined` | Optional | Timestamp when the event was fired. |
 | `data` | [`Refund \| undefined`](../../doc/models/refund.md) | Optional | Represents a refund issued against a charge. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
@@ -31,9 +31,9 @@ import {
 } from 'univapay-client-sdk';
 
 const refundWebhookCallback: RefundWebhookCallback = {
+  event: RefundEvent.RefundFinished,
   id: '11ef0000-0000-4000-8000-000000000001',
   createdOn: '2026-04-09T07:35:50.000000Z',
-  event: RefundEvent.RefundFinished,
   data: {
     id: 'b4d9fea9-c9b3-4e76-a25d-b61f7e4821b6',
     storeId: '76cf4a64-02bc-4cb3-9a28-74622e5928a1',

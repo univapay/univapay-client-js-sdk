@@ -811,9 +811,7 @@ describe('TransactionTokensApi', () => {
       issuerToken: 'http://test.com/action',
       callMethod: 'http_post',
       contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
-      payload: {
-        requestData: 'example_value',
-      },
+      payload: { 'request_data': 'example_value' },
     };
 
     expect(response.result).not.toBeNull();

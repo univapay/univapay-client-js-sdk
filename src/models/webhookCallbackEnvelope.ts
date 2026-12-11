@@ -16,19 +16,19 @@ import { WebhookTrigger, webhookTriggerSchema } from './webhookTrigger.js';
 /** Common wrapper POSTed to your webhook URL for every event. The `data` field contains the domain object relevant to the event type. */
 export interface WebhookCallbackEnvelope {
   /** Unique ID of this webhook delivery. */
-  id: string;
+  id?: string;
   /** Event type that triggers a webhook notification. */
   event: WebhookTrigger;
   /** Timestamp when the event was fired. */
-  createdOn: string;
+  createdOn?: string;
   additionalProperties?: Record<string, unknown>;
 }
 
 export const webhookCallbackEnvelopeSchema: Schema<WebhookCallbackEnvelope> = typedExpandoObject(
   {
-    id: ['id', string()],
+    id: ['id', optional(string())],
     event: ['event', webhookTriggerSchema],
-    createdOn: ['created_on', string()],
+    createdOn: ['created_on', optional(string())],
   },
   'additionalProperties',
   optional(unknown())

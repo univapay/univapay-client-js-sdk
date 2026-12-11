@@ -20,9 +20,9 @@ export interface RefundWebhookCallback {
   /** Event type discriminator — always `refund_finished` for this callback. */
   event?: RefundEvent;
   /** Unique ID of this webhook delivery. */
-  id: string;
+  id?: string;
   /** Timestamp when the event was fired. */
-  createdOn: string;
+  createdOn?: string;
   /** Represents a refund issued against a charge. */
   data?: Refund;
   additionalProperties?: Record<string, unknown>;
@@ -33,8 +33,8 @@ export const refundWebhookCallbackSchema: Schema<RefundWebhookCallback> = lazy(
     typedExpandoObject(
       {
         event: ['event', optional(refundEventSchema)],
-        id: ['id', string()],
-        createdOn: ['created_on', string()],
+        id: ['id', optional(string())],
+        createdOn: ['created_on', optional(string())],
         data: ['data', optional(refundSchema)],
       },
       'additionalProperties',
