@@ -22,7 +22,7 @@ import {
 export interface MerchantWebhookRecurringTokenConfiguration {
   /** Merchant recurring-token privilege. */
   recurringType?: string | null;
-  /** ISO-8601 duration to wait before first recurring charge. */
+  /** ISO-8601 interval after which a recurring token can be used again. */
   chargeWaitPeriod?: string | null;
   /** CVV confirmation rules for recurring token charges. */
   cardChargeCvvConfirmation?: MerchantWebhookRecurringCvvConfirmationConfig;

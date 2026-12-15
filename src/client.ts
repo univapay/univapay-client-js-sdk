@@ -48,9 +48,6 @@ import { ChargeCaptureRequest } from './models/chargeCaptureRequest.js';
 import { ChargeMode } from './models/chargeMode.js';
 import { ChargeUpdateRequest } from './models/chargeUpdateRequest.js';
 import { CursorDirectionQuery } from './models/cursorDirectionQuery.js';
-import { CustomsDeclarationCreateRequest } from './models/customsDeclarationCreateRequest.js';
-import { CustomsDeclarationPatchRequest } from './models/customsDeclarationPatchRequest.js';
-import { CustomsDeclarationWebhookData } from './models/customsDeclarationWebhookData.js';
 import { IssuerToken } from './models/issuerToken.js';
 import { ModeQuery } from './models/modeQuery.js';
 import { Refund } from './models/refund.js';
@@ -72,7 +69,6 @@ import { ThreeDsIssuerToken } from './models/threeDsIssuerToken.js';
 import { BankTransferPaymentStatus } from './models/bankTransferPaymentStatus.js';
 import { CreateCustomerIdRequest } from './models/createCustomerIdRequest.js';
 import { CreateCustomerIdResponse } from './models/createCustomerIdResponse.js';
-import { EnableTokenThreeDsRequest } from './models/enableTokenThreeDsRequest.js';
 import { TransactionHistoryList } from './models/transactionHistoryList.js';
 import { TransactionHistoryMode } from './models/transactionHistoryMode.js';
 import { TransactionHistoryServiceProvider } from './models/transactionHistoryServiceProvider.js';
@@ -153,7 +149,7 @@ export class Client implements ClientInterface {
         ? this._config.httpClientOptions.timeout
         : this._config.timeout;
     this._userAgent = updateUserAgent(
-      'TypeScript-SDK/1.2.4 (OS: {os-info}, Engine: {engine}/{engine-version})'
+      'TypeScript-SDK/1.2.5 (OS: {os-info}, Engine: {engine}/{engine-version})'
     );
     this._requestBuilderFactory = createRequestHandlerFactory(
       (server) => getBaseUri(server, this._config),
@@ -1524,116 +1520,6 @@ export class Client implements ClientInterface {
     return this.charges.listBankTransferLedgers(storeId, id, requestOptions);
   }
 
-  /**
-   * Files a customs declaration for a charge without being given a store id.
-   *
-   * The endpoint is scoped to a store, which callers would otherwise have to
-   * persist — but a store-level app token already carries one, so this reads it
-   * from the configured token and then behaves exactly like
-   * {@link ChargesApi.createCustomsDeclaration}.
-   *
-   * Rejects when the configured token carries no `store_id` claim — a
-   * merchant-level token, or none at all. That check runs before any request is
-   * built.
-   *
-   * @param requestOptions  Per-request options, as on the controller.
-   * @return Response from the API call.
-   */
-  public async createCustomsDeclaration(
-    chargeId: string,
-    body: CustomsDeclarationCreateRequest,
-    idempotencyKey?: string,
-    requestOptions?: RequestOptions
-  ): Promise<ApiResponse<CustomsDeclarationWebhookData>> {
-    // Guard first, controller second: nothing is allocated and no request is
-    // built until a store id is known to exist.
-    const storeId = this.requireStore(
-      'createCustomsDeclaration(chargeId, body)',
-      'createCustomsDeclaration(storeId, chargeId, body) on ChargesApi'
-    );
-    return this.charges.createCustomsDeclaration(
-      storeId,
-      chargeId,
-      body,
-      idempotencyKey,
-      requestOptions
-    );
-  }
-
-  /**
-   * Retrieves a customs declaration without being given a store id.
-   *
-   * The endpoint is scoped to a store, which callers would otherwise have to
-   * persist — but a store-level app token already carries one, so this reads it
-   * from the configured token and then behaves exactly like
-   * {@link ChargesApi.getCustomsDeclaration}.
-   *
-   * Rejects when the configured token carries no `store_id` claim — a
-   * merchant-level token, or none at all. That check runs before any request is
-   * built.
-   *
-   * @param requestOptions  Per-request options, as on the controller.
-   * @return Response from the API call.
-   */
-  public async getCustomsDeclaration(
-    chargeId: string,
-    id: string,
-    polling?: boolean,
-    requestOptions?: RequestOptions
-  ): Promise<ApiResponse<CustomsDeclarationWebhookData>> {
-    // Guard first, controller second: nothing is allocated and no request is
-    // built until a store id is known to exist.
-    const storeId = this.requireStore(
-      'getCustomsDeclaration(chargeId, id)',
-      'getCustomsDeclaration(storeId, chargeId, id) on ChargesApi'
-    );
-    return this.charges.getCustomsDeclaration(
-      storeId,
-      chargeId,
-      id,
-      polling,
-      requestOptions
-    );
-  }
-
-  /**
-   * Updates a customs declaration without being given a store id.
-   *
-   * The endpoint is scoped to a store, which callers would otherwise have to
-   * persist — but a store-level app token already carries one, so this reads it
-   * from the configured token and then behaves exactly like
-   * {@link ChargesApi.patchCustomsDeclaration}.
-   *
-   * Rejects when the configured token carries no `store_id` claim — a
-   * merchant-level token, or none at all. That check runs before any request is
-   * built.
-   *
-   * @param requestOptions  Per-request options, as on the controller.
-   * @return Response from the API call.
-   */
-  public async patchCustomsDeclaration(
-    chargeId: string,
-    id: string,
-    body: CustomsDeclarationPatchRequest,
-    idempotencyKey?: string,
-    requestOptions?: RequestOptions
-  ): Promise<ApiResponse<CustomsDeclarationWebhookData>> {
-    // Guard first, controller second: nothing is allocated and no request is
-    // built until a store id is known to exist.
-    const storeId = this.requireStore(
-      'patchCustomsDeclaration(chargeId, id, body)',
-      'patchCustomsDeclaration(storeId, chargeId, id, body) on ChargesApi'
-    );
-    return this.charges.patchCustomsDeclaration(
-      storeId,
-      chargeId,
-      id,
-      body,
-      idempotencyKey,
-      requestOptions
-    );
-  }
-
 
   /**
    * Lists the store's transaction tokens without being given a store id.
@@ -1777,74 +1663,6 @@ export class Client implements ClientInterface {
       'deleteTransactionToken(storeId, …) on TransactionTokensApi'
     );
     return this.transactionTokens.deleteTransactionToken(
-      storeId,
-      id,
-      requestOptions
-    );
-  }
-
-  /**
-   * Enables 3-D Secure on a transaction token without being given a store id.
-   *
-   * The endpoint is scoped to a store, which callers would otherwise have to
-   * persist — but a store-level app token already carries one, so this reads it
-   * from the configured token and then behaves exactly like
-   * {@link TransactionTokensApi.enableTokenThreeDs}.
-   *
-   * Rejects when the configured token carries no `store_id` claim — a
-   * merchant-level token, or none at all. That check runs before any request is
-   * built.
-   *
-   * @param requestOptions  Per-request options, as on the controller.
-   * @return Response from the API call.
-   */
-  public async enableTokenThreeDs(
-    id: string,
-    idempotencyKey?: string,
-    body?: EnableTokenThreeDsRequest,
-    requestOptions?: RequestOptions
-  ): Promise<ApiResponse<TransactionToken>> {
-    // Guard first, controller second: nothing is allocated and no request is
-    // built until a store id is known to exist.
-    const storeId = this.requireStore(
-      'enableTokenThreeDs(id)',
-      'enableTokenThreeDs(storeId, …) on TransactionTokensApi'
-    );
-    return this.transactionTokens.enableTokenThreeDs(
-      storeId,
-      id,
-      idempotencyKey,
-      body,
-      requestOptions
-    );
-  }
-
-  /**
-   * Disables 3-D Secure on a transaction token without being given a store id.
-   *
-   * The endpoint is scoped to a store, which callers would otherwise have to
-   * persist — but a store-level app token already carries one, so this reads it
-   * from the configured token and then behaves exactly like
-   * {@link TransactionTokensApi.disableTokenThreeDs}.
-   *
-   * Rejects when the configured token carries no `store_id` claim — a
-   * merchant-level token, or none at all. That check runs before any request is
-   * built.
-   *
-   * @param requestOptions  Per-request options, as on the controller.
-   * @return Response from the API call.
-   */
-  public async disableTokenThreeDs(
-    id: string,
-    requestOptions?: RequestOptions
-  ): Promise<ApiResponse<TransactionToken>> {
-    // Guard first, controller second: nothing is allocated and no request is
-    // built until a store id is known to exist.
-    const storeId = this.requireStore(
-      'disableTokenThreeDs(id)',
-      'disableTokenThreeDs(storeId, …) on TransactionTokensApi'
-    );
-    return this.transactionTokens.disableTokenThreeDs(
       storeId,
       id,
       requestOptions

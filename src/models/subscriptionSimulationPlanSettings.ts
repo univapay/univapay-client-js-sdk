@@ -22,7 +22,7 @@ export interface SubscriptionSimulationPlanSettings {
   planType?: SimulationPlanSettingsType;
   /** Number of cycles for the fixed_cycles plan. Must be greater than 1. */
   fixedCycles?: number;
-  /** Total target amount for the fixed_cycle_amount plan. Must not exceed the requested amount. */
+  /** Amount charged in each cycle for the fixed_cycle_amount plan. Must not exceed `amount`, the plan total. */
   fixedCycleAmount?: number;
   additionalProperties?: Record<string, unknown>;
 }

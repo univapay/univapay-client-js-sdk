@@ -16,9 +16,9 @@ export interface TransactionTokenCreateRequestMetadata {
   univapayReferenceId?: string;
   /** Customer ID. */
   univapayCustomerId?: string;
-  /** Consumer name passed to payment processors that require it (e.g., konbini, bank transfer). */
+  /** Consumer name. */
   univapayName?: string;
-  /** Consumer phone number passed to payment processors that require it. */
+  /** Consumer phone number. */
   univapayPhoneNumber?: string;
   additionalProperties?: Record<string, TransactionTokenCreateMetadataProps>;
 }

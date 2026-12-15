@@ -37,7 +37,7 @@ export interface CheckoutCardConfiguration {
   allowedCountriesByIp?: string[] | null;
   /** Whether cards issued outside the primary operating country are allowed. */
   foreignCardsAllowed?: boolean;
-  /** Whether to reject card charges from previously unseen customer email addresses. `null` when not configured. */
+  /** Whether to reject a card charge when the same card was previously used with a different email address. `null` when not configured. */
   failOnNewEmail?: boolean | null;
   /** Per-card spending limit. `null` when no limit is configured. */
   cardLimit?: CardLimit | null;

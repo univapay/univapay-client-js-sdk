@@ -93,21 +93,6 @@ export namespace TokenParsingResult {
   }
 
   /**
-   * Validation method to narrow down union type to TokenCvvAuthCheckUpdated type case.
-   *
-   * Fired when the CVV auth check status for a token changes. The `data` field contains the full
-   * TransactionToken object.
-   */
-  export function isTokenCvvAuthCheckUpdatedEvent(
-    result: TokenParsingResult
-  ): result is TokenWebhookEvent {
-    return (
-      !isUnknownEvent(result) &&
-      result.event === TokenEvent.TokenCvvAuthCheckUpdated
-    );
-  }
-
-  /**
    * Validation method to narrow down union type to TokenReplaced type case.
    *
    * Fired when a transaction token is replaced by a new token (e.g., after card update). The `data`

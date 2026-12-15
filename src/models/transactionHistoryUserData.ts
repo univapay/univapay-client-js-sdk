@@ -23,10 +23,6 @@ import {
   transactionHistoryRefundReasonSchema,
 } from './transactionHistoryRefundReason.js';
 import {
-  TransactionHistoryServiceProvider,
-  transactionHistoryServiceProviderSchema,
-} from './transactionHistoryServiceProvider.js';
-import {
   TransactionHistoryType,
   transactionHistoryTypeSchema,
 } from './transactionHistoryType.js';
@@ -49,8 +45,8 @@ export interface TransactionHistoryUserData {
   brand?: string | null;
   /** Raw gateway identifier that processed the payment. Present for every payment type. */
   gateway?: string | null;
-  /** Service provider, or `null` when not reported. */
-  serviceProvider?: TransactionHistoryServiceProvider | null;
+  /** The processor or service provider that handled the payment (for example `credit`), or `null` when not reported. */
+  serviceProvider?: string | null;
   /** Refunds issued against this charge. Present for charge rows only (`type: charge`); absent for refund rows. */
   refunds?: TransactionHistoryRefund[];
   /** Refund reason, or `null` when unset. */
@@ -76,10 +72,7 @@ export const transactionHistoryUserDataSchema: Schema<TransactionHistoryUserData
         convenienceStore: ['convenience_store', optional(string())],
         brand: ['brand', optional(nullable(string()))],
         gateway: ['gateway', optional(nullable(string()))],
-        serviceProvider: [
-          'service_provider',
-          optional(nullable(transactionHistoryServiceProviderSchema)),
-        ],
+        serviceProvider: ['service_provider', optional(nullable(string()))],
         refunds: ['refunds', optional(array(transactionHistoryRefundSchema))],
         reason: [
           'reason',

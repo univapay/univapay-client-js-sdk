@@ -14,7 +14,7 @@ Recurring token configuration inherited by the merchant.
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `recurringType` | `string \| null \| undefined` | Optional | Merchant recurring-token privilege. |
-| `chargeWaitPeriod` | `string \| null \| undefined` | Optional | ISO-8601 duration to wait before first recurring charge. |
+| `chargeWaitPeriod` | `string \| null \| undefined` | Optional | ISO-8601 interval after which a recurring token can be used again. |
 | `cardChargeCvvConfirmation` | [`MerchantWebhookRecurringCvvConfirmationConfig \| undefined`](../../doc/models/merchant-webhook-recurring-cvv-confirmation-config.md) | Optional | CVV confirmation rules for recurring token charges. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 

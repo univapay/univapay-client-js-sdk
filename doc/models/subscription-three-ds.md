@@ -13,7 +13,7 @@
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `mode` | [`SubscriptionThreeDsMode \| null \| undefined`](../../doc/models/subscription-three-ds-mode.md) | Optional | 3-D Secure authentication mode applied to the subscription's payments. `if_available` enforces 3DS only if credentials are available for the recurring token and it has not already completed 3DS. `provided` indicates externally supplied MPI authentication data was used. |
+| `mode` | [`SubscriptionThreeDsMode \| null \| undefined`](../../doc/models/subscription-three-ds-mode.md) | Optional | 3-D Secure authentication mode applied to the subscription's payments. `provided` indicates externally supplied MPI authentication data was used. |
 | `redirectEndpoint` | `string \| null \| undefined` | Optional | URL the customer is redirected to for 3-D Secure authentication. |
 | `redirectId` | `string \| null \| undefined` | Optional | Identifier of the 3-D Secure redirect. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |

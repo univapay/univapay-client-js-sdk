@@ -29,15 +29,15 @@ import {
 /** Token Create Card Data schema. */
 export interface TokenCreateCardData {
   /** Cardholder name. */
-  cardholder?: string;
+  cardholder: string;
   /** Card number. */
   cardNumber: string;
   /** Card expiration month. */
   expMonth: string;
   /** Card expiration year. */
   expYear: string;
-  /** Card security code. */
-  cvv?: string | null;
+  /** Card security code. Required unless the store's `allow_empty_cvv` setting is enabled. */
+  cvv: string | null;
   /** Primary street address line. */
   line1?: string;
   /** Secondary street address line. */
@@ -62,11 +62,11 @@ export interface TokenCreateCardData {
 export const tokenCreateCardDataSchema: Schema<TokenCreateCardData> = lazy(() =>
   typedExpandoObject(
     {
-      cardholder: ['cardholder', optional(string())],
+      cardholder: ['cardholder', string()],
       cardNumber: ['card_number', string()],
       expMonth: ['exp_month', string()],
       expYear: ['exp_year', string()],
-      cvv: ['cvv', optional(nullable(string()))],
+      cvv: ['cvv', nullable(string())],
       line1: ['line1', optional(string())],
       line2: ['line2', optional(string())],
       state: ['state', optional(string())],

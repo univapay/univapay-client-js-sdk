@@ -13,11 +13,11 @@ Token Create Card Data schema.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `cardholder` | `string \| undefined` | Optional | Cardholder name. |
+| `cardholder` | `string` | Required | Cardholder name. |
 | `cardNumber` | `string` | Required | Card number. |
 | `expMonth` | `string` | Required | Card expiration month. |
 | `expYear` | `string` | Required | Card expiration year. |
-| `cvv` | `string \| null \| undefined` | Optional | Card security code. |
+| `cvv` | `string \| null` | Required | Card security code. Required unless the store's `allow_empty_cvv` setting is enabled. |
 | `line1` | `string \| undefined` | Optional | Primary street address line. |
 | `line2` | `string \| undefined` | Optional | Secondary street address line. |
 | `state` | `string \| undefined` | Optional | State or prefecture. |
@@ -35,9 +35,11 @@ Token Create Card Data schema.
 import { TokenCreateCardData } from 'univapay-client-sdk';
 
 const tokenCreateCardData: TokenCreateCardData = {
+  cardholder: 'TARO YAMADA',
   cardNumber: '4242424242424242',
   expMonth: '12',
   expYear: '2026',
+  cvv: '123',
 };
 ```
 

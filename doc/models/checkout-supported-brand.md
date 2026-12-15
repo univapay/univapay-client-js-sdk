@@ -18,7 +18,7 @@ Feature support and capability flags for a single payment-type / brand combinati
 | `cardBrand` | `string \| undefined` | Optional | Legacy alias of `brand`. Present only when `payment_type` is `card` or `apple_pay`. |
 | `qrBrand` | `string \| undefined` | Optional | Legacy alias of `brand`. Present only when `payment_type` is `qr_merchant`. |
 | `onlineBrand` | `string \| undefined` | Optional | Legacy alias of `brand`. Present only when `payment_type` is `online`. |
-| `dynamicInfo` | `boolean \| undefined` | Optional | Whether the brand's supported feature set is resolved dynamically. |
+| `dynamicInfo` | `boolean \| undefined` | Optional | Whether the brand's payment-screen display information must be fetched separately. |
 | `supportAuthCapture` | `boolean \| undefined` | Optional | Whether the brand supports separate authorization and capture. |
 | `requiresFullName` | `boolean \| undefined` | Optional | Whether the brand requires the cardholder's full name. |
 | `requiresCvv` | `boolean \| undefined` | Optional | Whether the brand requires a CVV. |

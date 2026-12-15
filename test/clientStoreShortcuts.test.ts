@@ -41,15 +41,12 @@
 import {
   ApiError,
   CreateCustomerIdRequest,
-  EnableTokenThreeDsRequest,
   TransactionTokenUpdateRequest,
   WebhookCreateRequest,
   WebhookUpdateRequest,
   CancelCreateRequest,
   ChargeCaptureRequest,
   ChargeUpdateRequest,
-  CustomsDeclarationCreateRequest,
-  CustomsDeclarationPatchRequest,
   ModeQuery,
   CancelsApi,
   CancelUpdateRequest,
@@ -122,9 +119,6 @@ const OPTIONS: RequestOptions = { abortSignal: new AbortController().signal };
 
 const CHARGE_PATCH = {} as ChargeUpdateRequest;
 const CAPTURE_BODY = {} as ChargeCaptureRequest;
-const CUSTOMS_BODY = {} as CustomsDeclarationCreateRequest;
-const CUSTOMS_PATCH = {} as CustomsDeclarationPatchRequest;
-const CUSTOMS_ID = '11ec8e24-15e4-bf73-c065-628131af4e66';
 const TOKEN_ID = '11ec8e24-26f5-c084-d176-739242b05f77';
 const WEBHOOK_ID = '11ec8e24-3706-d195-e287-84a353c16088';
 const CUSTOMER_ID = 'customer-1';
@@ -600,42 +594,6 @@ const SHORTCUTS: Shortcut[] = [
     expected: [STORE_ID, CHARGE_ID, OPTIONS],
   },
   {
-    label: 'createCustomsDeclaration',
-    controller: 'charges',
-    method: 'createCustomsDeclaration',
-    call: (c) =>
-      c.createCustomsDeclaration(CHARGE_ID, CUSTOMS_BODY, IDEMPOTENCY_KEY, OPTIONS),
-    expected: [STORE_ID, CHARGE_ID, CUSTOMS_BODY, IDEMPOTENCY_KEY, OPTIONS],
-  },
-  {
-    label: 'getCustomsDeclaration',
-    controller: 'charges',
-    method: 'getCustomsDeclaration',
-    call: (c) => c.getCustomsDeclaration(CHARGE_ID, CUSTOMS_ID, true, OPTIONS),
-    expected: [STORE_ID, CHARGE_ID, CUSTOMS_ID, true, OPTIONS],
-  },
-  {
-    label: 'patchCustomsDeclaration',
-    controller: 'charges',
-    method: 'patchCustomsDeclaration',
-    call: (c) =>
-      c.patchCustomsDeclaration(
-        CHARGE_ID,
-        CUSTOMS_ID,
-        CUSTOMS_PATCH,
-        IDEMPOTENCY_KEY,
-        OPTIONS
-      ),
-    expected: [
-      STORE_ID,
-      CHARGE_ID,
-      CUSTOMS_ID,
-      CUSTOMS_PATCH,
-      IDEMPOTENCY_KEY,
-      OPTIONS,
-    ],
-  },
-  {
     label: 'listStoreTransactionTokens',
     controller: 'transactionTokens',
     method: 'listStoreTransactionTokens',
@@ -661,20 +619,6 @@ const SHORTCUTS: Shortcut[] = [
     controller: 'transactionTokens',
     method: 'deleteTransactionToken',
     call: (c) => c.deleteTransactionToken(TOKEN_ID, OPTIONS),
-    expected: [STORE_ID, TOKEN_ID, OPTIONS],
-  },
-  {
-    label: 'enableTokenThreeDs',
-    controller: 'transactionTokens',
-    method: 'enableTokenThreeDs',
-    call: (c) => c.enableTokenThreeDs(TOKEN_ID, IDEMPOTENCY_KEY, BODY_OBJ, OPTIONS),
-    expected: [STORE_ID, TOKEN_ID, IDEMPOTENCY_KEY, BODY_OBJ, OPTIONS],
-  },
-  {
-    label: 'disableTokenThreeDs',
-    controller: 'transactionTokens',
-    method: 'disableTokenThreeDs',
-    call: (c) => c.disableTokenThreeDs(TOKEN_ID, OPTIONS),
     expected: [STORE_ID, TOKEN_ID, OPTIONS],
   },
   {
@@ -767,7 +711,7 @@ describe('store-scoped shortcuts on the client', () => {
     // A duplicated row would silently halve another shortcut's coverage.
     const labels = SHORTCUTS.map((s) => s.label);
     expect(new Set(labels).size).toBe(labels.length);
-    expect(labels.length).toBe(50);
+    expect(labels.length).toBe(45);
   });
 
   describe('with a store-level app token', () => {

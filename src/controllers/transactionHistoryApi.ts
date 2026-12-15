@@ -62,12 +62,22 @@ export class TransactionHistoryApi extends BaseApi {
    *                                                                                      any charge or refund status
    *                                                                                      value.
    * @param type                                   Filter by row type.
-   * @param search                                 Free-text search across
-   *                                                                                      cardholder/customer name and
-   *                                                                                      email. Wrap a value in quotes
-   *                                                                                      (`"first last"`) for an exact-
-   *                                                                                      phrase match; an unquoted
-   *                                                                                      value matches partially.
+   * @param search                                 Free-text search. An email
+   *                                                                                      address matches the customer
+   *                                                                                      email exactly, a 4-digit
+   *                                                                                      value matches the card's last
+   *                                                                                      four digits, and a `yyyy-MM`
+   *                                                                                      value matches the card
+   *                                                                                      expiration. Any other value
+   *                                                                                      matches the charge or refund
+   *                                                                                      ID (full UUID or last 6
+   *                                                                                      characters), the charge ID of
+   *                                                                                      a refund, metadata, and the
+   *                                                                                      cardholder or customer name.
+   *                                                                                      Wrap a name in quotes
+   *                                                                                      (`"first last"`) for an exact
+   *                                                                                      match; an unquoted name
+   *                                                                                      matches partially.
    * @param email                                  Filter by email address.
    * @param id                                     Filter by exact charge or
    *                                                                                      refund ID.
@@ -344,12 +354,22 @@ export class TransactionHistoryApi extends BaseApi {
    *                                                                                      any charge or refund status
    *                                                                                      value.
    * @param type                                   Filter by row type.
-   * @param search                                 Free-text search across
-   *                                                                                      cardholder/customer name and
-   *                                                                                      email. Wrap a value in quotes
-   *                                                                                      (`"first last"`) for an exact-
-   *                                                                                      phrase match; an unquoted
-   *                                                                                      value matches partially.
+   * @param search                                 Free-text search. An email
+   *                                                                                      address matches the customer
+   *                                                                                      email exactly, a 4-digit
+   *                                                                                      value matches the card's last
+   *                                                                                      four digits, and a `yyyy-MM`
+   *                                                                                      value matches the card
+   *                                                                                      expiration. Any other value
+   *                                                                                      matches the charge or refund
+   *                                                                                      ID (full UUID or last 6
+   *                                                                                      characters), the charge ID of
+   *                                                                                      a refund, metadata, and the
+   *                                                                                      cardholder or customer name.
+   *                                                                                      Wrap a name in quotes
+   *                                                                                      (`"first last"`) for an exact
+   *                                                                                      match; an unquoted name
+   *                                                                                      matches partially.
    * @param email                                  Filter by email address.
    * @param id                                     Filter by exact charge or
    *                                                                                      refund ID.

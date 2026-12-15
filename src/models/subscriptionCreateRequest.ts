@@ -40,7 +40,7 @@ import {
 export interface SubscriptionCreateRequest {
   /** Transaction token ID authorized for recurring payments. */
   transactionTokenId: string;
-  /** Amount to be charged in each cycle. */
+  /** Amount to be charged in each cycle. With a `subscription_plan` or `installment_plan`, the plan's total amount. */
   amount: number;
   /** ISO-4217 currency code. */
   currency: string;
@@ -60,9 +60,9 @@ export interface SubscriptionCreateRequest {
   firstChargeAuthorizationOnly?: boolean;
   /** ISO-8601 Duration for auto-capture if authorization only is true.  Allowed days: P1D to P6D. */
   firstChargeCaptureAfter?: string;
-  /** A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. */
+  /** A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. */
   metadata?: GenericMetadata;
-  /** Charge Create Request Three Ds schema. Either supply `mode` (and optionally `redirect_endpoint`) to have Univapay run 3DS, or supply all six external-MPI fields (`authentication_value` through `transaction_status`) when 3DS authentication was already completed outside of Univapay — in that case `mode` is set to `provided` automatically and must not be sent. */
+  /** Charge Create Request Three Ds schema. Either supply `mode` (and optionally `redirect_endpoint`) to have Univapay run 3DS, or supply all six external-MPI fields (`authentication_value` through `transaction_status`) when 3DS authentication was already completed outside of Univapay — in that case `mode` is set to `provided` automatically, overriding any `mode` sent with them. */
   threeDs?: ChargeCreateRequestThreeDs;
   additionalProperties?: Record<string, unknown>;
 }

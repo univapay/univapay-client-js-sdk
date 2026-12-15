@@ -29,7 +29,6 @@ import {
   TransactionHistoryPaymentType,
   TransactionHistoryRefundReason,
   TransactionHistoryRefundStatus,
-  TransactionHistoryServiceProvider,
   TransactionHistoryStatus,
   TransactionHistoryType,
 } from 'univapay-client-sdk';
@@ -66,7 +65,7 @@ const transactionHistoryList: TransactionHistoryList = {
         customerName: 'customer_name8',
         brand: 'visa',
         gateway: 'test',
-        serviceProvider: TransactionHistoryServiceProvider.Credit,
+        serviceProvider: 'credit',
         refunds: [
           {
             refundId: '11ef0000-0000-4000-8000-000000000010',

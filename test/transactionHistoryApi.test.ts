@@ -146,7 +146,7 @@ describe('TransactionHistoryApi', () => {
             cardholderEmailAddress: 'test4@univapay.com',
             brand: 'visa',
             gateway: 'test',
-            serviceProvider: TransactionHistoryServiceProvider.Credit,
+            serviceProvider: 'credit',
             refunds: [
               {
                 refundId: '11ef0000-0000-4000-8000-000000000010',
@@ -316,7 +316,7 @@ describe('TransactionHistoryApi', () => {
             cardholderEmailAddress: 'test_bank_transfer@test.com',
             brand: 'aozora_bank',
             gateway: 'aozora_bank',
-            serviceProvider: TransactionHistoryServiceProvider.BankTransfer,
+            serviceProvider: 'bank_transfer',
             refunds: [],
           },
           bankTransferPaymentStatus: BankTransferPaymentStatus.Unpaid,

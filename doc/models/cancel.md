@@ -18,7 +18,7 @@ Represents a cancellation request for a charge.
 | `storeId` | `string \| undefined` | Optional | ID of the store. |
 | `status` | [`CancelStatus \| undefined`](../../doc/models/cancel-status.md) | Optional | Current status of the cancel operation. |
 | `error` | [`PaymentError \| null \| undefined`](../../doc/models/payment-error.md) | Optional | Payment error details, or null if successful. |
-| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `mode` | [`ChargeMode \| undefined`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `reason` | [`CancelReason \| null \| undefined`](../../doc/models/cancel-reason.md) | Optional | Reason for the cancel, or `null` when none is recorded. Cancels created through the API have no reason. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the cancel was created. |

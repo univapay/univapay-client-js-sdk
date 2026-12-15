@@ -33,7 +33,7 @@ import {
 
 /** Request payload for simulating a subscription payment schedule without creating a live subscription. Specify exactly one of 'period' or 'cyclical_period' to define the billing frequency. 'installment_plan' and 'subscription_plan' are mutually exclusive — specify at most one to model a limited-cycle schedule. */
 export interface SubscriptionSimulationRequest {
-  /** Amount to be charged in each cycle. Must be a positive integer. */
+  /** Amount to be charged in each cycle. With a `subscription_plan` or `installment_plan`, the plan's total amount. Must be a positive integer. */
   amount: number;
   /** ISO-4217 currency code. */
   currency: string;

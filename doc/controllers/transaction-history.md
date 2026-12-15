@@ -64,7 +64,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 | `to` | `string \| undefined` | Query, Optional | Show rows created on or before this date. Accepts epoch-millis or an ISO-8601 date-time. Must not be earlier than `from`. |
 | `status` | [`TransactionHistoryStatus \| undefined`](../../doc/models/transaction-history-status.md) | Query, Optional | Filter by status. Accepts any charge or refund status value. |
 | `type` | [`TransactionHistoryType \| undefined`](../../doc/models/transaction-history-type.md) | Query, Optional | Filter by row type. |
-| `search` | `string \| undefined` | Query, Optional | Free-text search across cardholder/customer name and email. Wrap a value in quotes (`"first last"`) for an exact-phrase match; an unquoted value matches partially. |
+| `search` | `string \| undefined` | Query, Optional | Free-text search. An email address matches the customer email exactly, a 4-digit value matches the card's last four digits, and a `yyyy-MM` value matches the card expiration. Any other value matches the charge or refund ID (full UUID or last 6 characters), the charge ID of a refund, metadata, and the cardholder or customer name. Wrap a name in quotes (`"first last"`) for an exact match; an unquoted name matches partially. |
 | `email` | `string \| undefined` | Query, Optional | Filter by email address. |
 | `id` | `string \| undefined` | Query, Optional | Filter by exact charge or refund ID. |
 | `metadata` | `string \| undefined` | Query, Optional | Filter by metadata. |
@@ -335,7 +335,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 | `to` | `string \| undefined` | Query, Optional | Show rows created on or before this date. Accepts epoch-millis or an ISO-8601 date-time. Must not be earlier than `from`. |
 | `status` | [`TransactionHistoryStatus \| undefined`](../../doc/models/transaction-history-status.md) | Query, Optional | Filter by status. Accepts any charge or refund status value. |
 | `type` | [`TransactionHistoryType \| undefined`](../../doc/models/transaction-history-type.md) | Query, Optional | Filter by row type. |
-| `search` | `string \| undefined` | Query, Optional | Free-text search across cardholder/customer name and email. Wrap a value in quotes (`"first last"`) for an exact-phrase match; an unquoted value matches partially. |
+| `search` | `string \| undefined` | Query, Optional | Free-text search. An email address matches the customer email exactly, a 4-digit value matches the card's last four digits, and a `yyyy-MM` value matches the card expiration. Any other value matches the charge or refund ID (full UUID or last 6 characters), the charge ID of a refund, metadata, and the cardholder or customer name. Wrap a name in quotes (`"first last"`) for an exact match; an unquoted name matches partially. |
 | `email` | `string \| undefined` | Query, Optional | Filter by email address. |
 | `id` | `string \| undefined` | Query, Optional | Filter by exact charge or refund ID. |
 | `metadata` | `string \| undefined` | Query, Optional | Filter by metadata. |

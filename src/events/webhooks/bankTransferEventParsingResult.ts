@@ -31,9 +31,9 @@ export namespace BankTransferEventParsingResult {
   /**
    * Validation method to narrow down union type to BankTransferStatusWebhookCallback type case.
    *
-   * Fired when the payment status of a bank transfer charge changes (e.g., when a deposit is received
-   * and matched against the expected amount). The `data` field contains a `BankTransferStatusData`
-   * object with the extension record, deposit amounts, and originating charge/token metadata.
+   * Fired when the deposit status of a bank transfer charge changes to `insufficient` (short deposit).
+   * The `data` field contains a `BankTransferStatusData` object with the extension record, deposit
+   * amounts, and originating charge/token metadata.
    */
   export function isBankTransferStatusWebhookCallback(
     value: unknown

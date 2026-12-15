@@ -18,14 +18,6 @@ export enum TransactionHistoryServiceProvider {
   Alipay = 'alipay',
   WeChat = 'we_chat',
   Docomo = 'docomo',
-  Mercari = 'mercari',
-  Au = 'au',
-  Rakuten = 'rakuten',
-  Bartong = 'bartong',
-  Jkopay = 'jkopay',
-  GinkoPay = 'ginko_pay',
-  AeonPay = 'aeon_pay',
-  Eromnet = 'eromnet',
   Test = 'test',
 }
 

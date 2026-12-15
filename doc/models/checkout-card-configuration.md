@@ -22,7 +22,7 @@ Card payment settings applied to checkout.
 | `forbiddenCardBrands` | `string[] \| null \| undefined` | Optional | Card brands rejected by merchant policy. Common values include `visa`, `mastercard`, `american_express`, `maestro`, `discover`, `jcb`, `diners_club`, `private_label`, and `unionpay`; gateway-specific brands the platform cannot map appear as `unmapped_<raw value>`. `null` when no brand is forbidden. |
 | `allowedCountriesByIp` | `string[] \| null \| undefined` | Optional | ISO 3166-1 alpha-2 country codes allowed to originate card payments by IP geolocation. `null` when unrestricted. |
 | `foreignCardsAllowed` | `boolean \| undefined` | Optional | Whether cards issued outside the primary operating country are allowed. |
-| `failOnNewEmail` | `boolean \| null \| undefined` | Optional | Whether to reject card charges from previously unseen customer email addresses. `null` when not configured. |
+| `failOnNewEmail` | `boolean \| null \| undefined` | Optional | Whether to reject a card charge when the same card was previously used with a different email address. `null` when not configured. |
 | `cardLimit` | [`CardLimit \| null \| undefined`](../../doc/models/card-limit.md) | Optional | Per-card spending limit. `null` when no limit is configured. |
 | `allowEmptyCvv` | `boolean \| null \| undefined` | Optional | Whether card flows may proceed without a CVV. `null` when not configured. |
 | `allowDirectTokenCreation` | `boolean \| undefined` | Optional | Whether direct card token creation is allowed without a hosted capture flow. |

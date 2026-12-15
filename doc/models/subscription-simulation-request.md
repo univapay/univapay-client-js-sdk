@@ -13,7 +13,7 @@ Request payload for simulating a subscription payment schedule without creating 
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `amount` | `number` | Required | Amount to be charged in each cycle. Must be a positive integer.<br><br>**Constraints**: `>= 1` |
+| `amount` | `number` | Required | Amount to be charged in each cycle. With a `subscription_plan` or `installment_plan`, the plan's total amount. Must be a positive integer.<br><br>**Constraints**: `>= 1` |
 | `currency` | `string` | Required | ISO-4217 currency code. |
 | `paymentType` | [`TransactionTokenPaymentType`](../../doc/models/transaction-token-payment-type.md) | Required | Transaction Token Payment Type schema. |
 | `initialAmount` | `number \| undefined` | Optional | Optional different amount for the first charge. Must be zero or greater.<br><br>**Constraints**: `>= 0` |

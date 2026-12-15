@@ -26,23 +26,13 @@ import {
   TokenCreateOnlineData,
   tokenCreateOnlineDataSchema,
 } from '../tokenCreateOnlineData.js';
-import {
-  TokenCreateQrMerchantData,
-  tokenCreateQrMerchantDataSchema,
-} from '../tokenCreateQrMerchantData.js';
-import {
-  TokenCreateQrScanData,
-  tokenCreateQrScanDataSchema,
-} from '../tokenCreateQrScanData.js';
 
 /** This is a container type for any-of types. */
 export type TransactionTokenCreateRequestData =
   | TokenCreateCardData
   | TokenCreateKonbiniData
   | TokenCreateOnlineData
-  | TokenCreateBankTransferData
-  | TokenCreateQrScanData
-  | TokenCreateQrMerchantData;
+  | TokenCreateBankTransferData;
 
 export const transactionTokenCreateRequestDataSchema: Schema<TransactionTokenCreateRequestData> = lazy(
   () =>
@@ -51,8 +41,6 @@ export const transactionTokenCreateRequestDataSchema: Schema<TransactionTokenCre
       tokenCreateKonbiniDataSchema,
       tokenCreateOnlineDataSchema,
       tokenCreateBankTransferDataSchema,
-      tokenCreateQrScanDataSchema,
-      tokenCreateQrMerchantDataSchema,
     ])
 );
 
@@ -102,27 +90,5 @@ export namespace TransactionTokenCreateRequestData {
       value,
       tokenCreateBankTransferDataSchema
     );
-  }
-
-  /**
-   * Validation method to narrow down union type to TokenCreateQrScanData type case.
-   *
-   * This is TokenCreateQrScanData case.
-   */
-  export function isTokenCreateQrScanData(
-    value: unknown
-  ): value is TokenCreateQrScanData {
-    return isMappedValueValidForSchema(value, tokenCreateQrScanDataSchema);
-  }
-
-  /**
-   * Validation method to narrow down union type to TokenCreateQrMerchantData type case.
-   *
-   * This is TokenCreateQrMerchantData case.
-   */
-  export function isTokenCreateQrMerchantData(
-    value: unknown
-  ): value is TokenCreateQrMerchantData {
-    return isMappedValueValidForSchema(value, tokenCreateQrMerchantDataSchema);
   }
 }

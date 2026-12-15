@@ -20,8 +20,6 @@ import {
 
 /** Request body for updating a scheduled payment. All fields are optional. Omitted fields are left unchanged. */
 export interface SubscriptionPatchPaymentRequest {
-  /** New due date for this payment (YYYY-MM-DD).  Only available to merchants with permission to edit payment dates. */
-  dueDate?: string;
   /** Mark this payment as paid. Setting to `true` will trigger scheduling  of the next payment in the cycle. */
   isPaid?: boolean;
   /** Schedule a status transition on a payment's due date. Set to `suspended` or `canceled` to schedule termination. Send `null` to cancel a previously scheduled transition. */
@@ -33,7 +31,6 @@ export interface SubscriptionPatchPaymentRequest {
 
 export const subscriptionPatchPaymentRequestSchema: Schema<SubscriptionPatchPaymentRequest> = typedExpandoObject(
   {
-    dueDate: ['due_date', optional(string())],
     isPaid: ['is_paid', optional(boolean())],
     terminateWithStatus: [
       'terminate_with_status',

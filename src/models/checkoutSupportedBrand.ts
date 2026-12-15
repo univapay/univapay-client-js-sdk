@@ -31,7 +31,7 @@ export interface CheckoutSupportedBrand {
   qrBrand?: string;
   /** Legacy alias of `brand`. Present only when `payment_type` is `online`. */
   onlineBrand?: string;
-  /** Whether the brand's supported feature set is resolved dynamically. */
+  /** Whether the brand's payment-screen display information must be fetched separately. */
   dynamicInfo?: boolean;
   /** Whether the brand supports separate authorization and capture. */
   supportAuthCapture?: boolean;

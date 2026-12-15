@@ -187,9 +187,9 @@ describe('SubscriptionsApi', () => {
           id: '11ef3411-bbbb-4cde-9f20-2b3c4d5e6f71',
           storeId: '22af6520-d53e-764d-9d4e-ef01b66fa6d1',
           transactionTokenId: '11ef3414-eeee-4f01-c253-5e6f80919204',
-          amount: 3000,
+          amount: 30000,
           currency: 'JPY',
-          amountFormatted: 3000,
+          amountFormatted: 30000,
           scheduleSettings: {
             zoneId: 'Asia/Tokyo',
             retryInterval: 'P7D',
@@ -206,7 +206,7 @@ describe('SubscriptionsApi', () => {
           installmentPlan: {
             planType: CombinedPlanType.FixedCycleAmount,
             fixedCycles: null,
-            fixedCyclesAmount: 30000,
+            fixedCyclesAmount: 3000,
           },
           merchantName: '管理画面ガイド',
           storeName: '管理画面ガイド_Online店舗',
@@ -822,8 +822,8 @@ describe('SubscriptionsApi', () => {
     const paymentId = '11e89a0a-8cee-d660-b984-3fcaaed46e7c';
 
     const body: SubscriptionPatchPaymentRequest = {
-      dueDate: '2026-09-01',
       isPaid: false,
+      retryInterval: 'P3D',
     };
 
     const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';

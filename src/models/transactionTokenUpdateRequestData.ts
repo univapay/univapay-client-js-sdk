@@ -6,7 +6,6 @@
 
 import {
   lazy,
-  number,
   optional,
   Schema,
   string,
@@ -24,12 +23,6 @@ export interface TransactionTokenUpdateRequestData {
   cvv?: string;
   /** Cardholder name. */
   cardholder?: string;
-  /** Card number. */
-  cardNumber?: string;
-  /** Card expiration month. */
-  expMonth?: number;
-  /** Card expiration year. */
-  expYear?: number;
   /** Primary street address line. */
   line1?: string;
   /** Secondary street address line. */
@@ -53,9 +46,6 @@ export const transactionTokenUpdateRequestDataSchema: Schema<TransactionTokenUpd
       {
         cvv: ['cvv', optional(string())],
         cardholder: ['cardholder', optional(string())],
-        cardNumber: ['card_number', optional(string())],
-        expMonth: ['exp_month', optional(number())],
-        expYear: ['exp_year', optional(number())],
         line1: ['line1', optional(string())],
         line2: ['line2', optional(string())],
         state: ['state', optional(string())],

@@ -14,8 +14,6 @@ export enum TransactionTokenCreateRequestPaymentType {
   Online = 'online',
   Konbini = 'konbini',
   BankTransfer = 'bank_transfer',
-  QrScan = 'qr_scan',
-  QrMerchant = 'qr_merchant',
 }
 
 /**

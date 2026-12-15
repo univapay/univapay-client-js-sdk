@@ -6,7 +6,6 @@
 
 import {
   CursorDirectionQuery,
-  EnableTokenThreeDsRequest,
   ModeQuery,
   ThreeDsIssuerToken,
   TokenResponseCardDataThreeDsStatus,
@@ -41,10 +40,10 @@ describe('TransactionTokensApi', () => {
       paymentType: TransactionTokenCreateRequestPaymentType.Card,
       type: TransactionTokenCreateRequestType.Recurring,
       data: {
+        cardholder: 'TEST TEST',
         cardNumber: '4242424242424242',
         expMonth: '09',
         expYear: '26',
-        cardholder: 'TEST TEST',
         cvv: '123',
         phoneNumber: {
           countryCode: '81',
@@ -472,9 +471,6 @@ describe('TransactionTokensApi', () => {
       data: {
         cvv: '123',
         cardholder: 'TARO YAMADA',
-        cardNumber: '4000020000000000',
-        expMonth: 12,
-        expYear: 2099,
         line1: '11111',
         line2: '222',
         state: 'Tokyo',
@@ -593,202 +589,6 @@ describe('TransactionTokensApi', () => {
     );
 
     expect(response.statusCode).toBe(204);
-  });
-
-  it('should Test enableTokenThreeDs', async () => {
-    const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
-
-    const id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4';
-
-    const idempotencyKey = 'f64be872-353d-4c3c-84cb-3dc617fe89f7';
-
-    const body: EnableTokenThreeDsRequest = {
-      redirectEndpoint: 'https://univapay.com/3ds-redirect',
-    };
-
-    const response = await makeApiCall(
-      () => controller.enableTokenThreeDs(storeId, id, idempotencyKey, body)
-    );
-
-    expect(response.statusCode).toBe(200);
-
-    const expectedHeaders = { 'Content-Type': ['application/json', true] };
-
-    expectHeadersToMatch(response.headers, expectedHeaders);
-
-    const expected: TransactionToken = {
-      paymentType: 'card',
-      data: {
-        card: {
-          cardholder: 'TEST TEST',
-          expMonth: 9,
-          expYear: 2026,
-          cardBin: '424242',
-          lastFour: '424242',
-          brand: 'visa',
-          cardType: 'credit',
-          country: 'JP',
-          category: 'standard',
-          issuer: 'issuer',
-          subBrand: 'none',
-        },
-        billing: {
-          line1: null,
-          line2: null,
-          state: null,
-          city: null,
-          country: null,
-          zip: null,
-          phoneNumber: {
-            countryCode: 81,
-            localNumber: '08012341234',
-          },
-        },
-        cvvAuthorize: {
-          enabled: false,
-          status: null,
-          chargeId: null,
-          credentialsId: null,
-          currency: null,
-        },
-        cvvAuthorizeCheck: {
-          status: null,
-          chargeId: null,
-          date: null,
-        },
-        threeDs: {
-          enabled: true,
-          status: TokenResponseCardDataThreeDsStatus.Pending,
-          redirectEndpoint: 'https://univapay.com/redirect/index.html',
-          exempted: false,
-          error: null,
-        },
-      },
-      id: '11f11e85-e9e9-b198-b990-c3a715943241',
-      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
-      email: 'test@test.com',
-      active: true,
-      mode: TransactionTokenMode.Live,
-      type: TransactionTokenType.Recurring,
-      usageLimit: null,
-      confirmed: null,
-      metadata: {
-        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
-        'univapay-name': 'test',
-        'univapay-phone-number': '+81 08012341234',
-        'items': [
-          'productName: Cherry Ice Sandwich, price: 3080, quantity: 1',
-          'productName: Shipping, price: 200, quantity: 1'
-        ],
-        'order_no': 1,
-        'note': null
-      },
-      createdOn: '2026-03-13T02:39:52.908468Z',
-      updatedOn: '2026-03-13T02:39:52.908468Z',
-      lastUsedOn: null,
-    };
-
-    expect(response.result).not.toBeNull();
-    expectMatchingWithOptions(
-      expected,
-      response.result,
-      { allowExtra: true, isOrdered: false, checkValues: false }
-    );
-  });
-
-  it('should Test disableTokenThreeDs', async () => {
-    const storeId = '0cab399b-5621-425b-993b-f8507eba1e78';
-
-    const id = 'c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4';
-
-    const response = await makeApiCall(
-      () => controller.disableTokenThreeDs(storeId, id)
-    );
-
-    expect(response.statusCode).toBe(200);
-
-    const expectedHeaders = { 'Content-Type': ['application/json', true] };
-
-    expectHeadersToMatch(response.headers, expectedHeaders);
-
-    const expected: TransactionToken = {
-      paymentType: 'card',
-      data: {
-        card: {
-          cardholder: 'TEST TEST',
-          expMonth: 9,
-          expYear: 2026,
-          cardBin: '424242',
-          lastFour: '424242',
-          brand: 'visa',
-          cardType: 'credit',
-          country: 'JP',
-          category: 'standard',
-          issuer: 'issuer',
-          subBrand: 'none',
-        },
-        billing: {
-          line1: null,
-          line2: null,
-          state: null,
-          city: null,
-          country: null,
-          zip: null,
-          phoneNumber: {
-            countryCode: 81,
-            localNumber: '08012341234',
-          },
-        },
-        cvvAuthorize: {
-          enabled: false,
-          status: null,
-          chargeId: null,
-          credentialsId: null,
-          currency: null,
-        },
-        cvvAuthorizeCheck: {
-          status: null,
-          chargeId: null,
-          date: null,
-        },
-        threeDs: {
-          enabled: true,
-          status: TokenResponseCardDataThreeDsStatus.Pending,
-          redirectEndpoint: 'https://univapay.com/redirect/index.html',
-          exempted: false,
-          error: null,
-        },
-      },
-      id: '11f11e85-e9e9-b198-b990-c3a715943241',
-      storeId: '11f0e274-1e3b-4752-9513-33d3e07ede13',
-      email: 'test@test.com',
-      active: true,
-      mode: TransactionTokenMode.Live,
-      type: TransactionTokenType.Recurring,
-      usageLimit: null,
-      confirmed: null,
-      metadata: {
-        'univapay-link-id': '11f11e85-1b45-dace-bf3d-cbcae52f65fc',
-        'univapay-name': 'test',
-        'univapay-phone-number': '+81 08012341234',
-        'items': [
-          'productName: Cherry Ice Sandwich, price: 3080, quantity: 1',
-          'productName: Shipping, price: 200, quantity: 1'
-        ],
-        'order_no': 1,
-        'note': null
-      },
-      createdOn: '2026-03-13T02:39:52.908468Z',
-      updatedOn: '2026-03-13T02:39:52.908468Z',
-      lastUsedOn: null,
-    };
-
-    expect(response.result).not.toBeNull();
-    expectMatchingWithOptions(
-      expected,
-      response.result,
-      { allowExtra: true, isOrdered: false, checkValues: false }
-    );
   });
 
   it('should Test getTokenThreeDsIssuerToken', async () => {

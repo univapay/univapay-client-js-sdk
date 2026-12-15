@@ -14,7 +14,6 @@ export enum TokenEvent {
   TokenUpdated = 'token_updated',
   TokenThreeDSUpdated = 'token_three_ds_updated',
   TokenCvvAuthUpdated = 'token_cvv_auth_updated',
-  TokenCvvAuthCheckUpdated = 'token_cvv_auth_check_updated',
   TokenReplaced = 'token_replaced',
   RecurringTokenDeleted = 'recurring_token_deleted',
 }

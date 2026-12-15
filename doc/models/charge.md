@@ -34,7 +34,7 @@ Charge resource returned by the payments API.
 | `descriptorPhoneNumber` | `string \| null \| undefined` | Optional | Billing descriptor phone number. |
 | `status` | [`ChargeStatus \| undefined`](../../doc/models/charge-status.md) | Optional | Charge Status schema. |
 | `error` | [`PaymentError \| null \| undefined`](../../doc/models/payment-error.md) | Optional | Payment error details, or null if successful. |
-| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `metadata` | [`GenericMetadata \| undefined`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `mode` | [`ChargeMode \| undefined`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `createdOn` | `string \| undefined` | Optional | Timestamp when the resource was created. |
 | `merchantName` | `string \| undefined` | Optional | Merchant display name. |

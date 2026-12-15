@@ -15,13 +15,11 @@ Event type that triggers a webhook notification.
 | `TokenUpdated` | `token_updated` event. |
 | `TokenThreeDSUpdated` | `token_three_ds_updated` event. |
 | `TokenCvvAuthUpdated` | `token_cvv_auth_updated` event. |
-| `TokenCvvAuthCheckUpdated` | `token_cvv_auth_check_updated` event. |
 | `TokenReplaced` | `token_replaced` event. |
 | `ChargeUpdated` | `charge_updated` event. |
 | `ChargeFinished` | `charge_finished` event. |
 | `RefundFinished` | `refund_finished` event. |
 | `CancelFinished` | `cancel_finished` event. |
-| `CustomsDeclarationFinished` | `customs_declaration_finished` event. |
 | `RecurringTokenDeleted` | `recurring_token_deleted` event. |
 | `BankTransferStatusUpdated` | `bank_transfer_status_updated` event. |
 | `SubscriptionCreated` | `subscription_created` event. |
@@ -36,6 +34,6 @@ Event type that triggers a webhook notification.
 ```ts
 import { WebhookTrigger } from 'univapay-client-sdk';
 
-const webhookTrigger = WebhookTrigger.BankTransferStatusUpdated;
+const webhookTrigger = WebhookTrigger.TokenReplaced;
 ```
 

@@ -21,7 +21,7 @@ Card payment settings.
 | `forbiddenCardBrands` | `string[] \| null \| undefined` | Optional | Card brands rejected by merchant policy. |
 | `allowedCountriesByIp` | `string[] \| null \| undefined` | Optional | Source IP country codes allowed for card payments. |
 | `foreignCardsAllowed` | `boolean \| null \| undefined` | Optional | Allows cards issued outside the primary operating country. |
-| `failOnNewEmail` | `boolean \| null \| undefined` | Optional | Rejects card charges from previously unseen customer email addresses. |
+| `failOnNewEmail` | `boolean \| null \| undefined` | Optional | Rejects a card charge when the same card was previously used with a different email address. |
 | `cardLimit` | `number \| null \| undefined` | Optional | Maximum number of cards allowed per customer context. |
 | `allowEmptyCvv` | `boolean \| null \| undefined` | Optional | Allows card flows without providing a CVV. |
 | `onlyDirectCurrency` | `boolean \| null \| undefined` | Optional | Limits card processing to direct-settlement currencies only. |

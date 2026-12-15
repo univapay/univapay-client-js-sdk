@@ -22,7 +22,7 @@ export interface SubscriptionPlanSettings {
   planType?: PlanSettingsType;
   /** Number of cycles for fixed_cycles plan. */
   fixedCycles?: number;
-  /** Total target amount for fixed_cycle_amount plan. */
+  /** Amount charged in each cycle for the fixed_cycle_amount plan. The subscription `amount` is the plan total. */
   fixedCycleAmount?: number;
   additionalProperties?: Record<string, unknown>;
 }

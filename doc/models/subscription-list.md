@@ -77,9 +77,9 @@ const subscriptionList: SubscriptionList = {
       id: '11ef3411-bbbb-4cde-9f20-2b3c4d5e6f71',
       storeId: '22af6520-d53e-764d-9d4e-ef01b66fa6d1',
       transactionTokenId: '11ef3414-eeee-4f01-c253-5e6f80919204',
-      amount: 3000,
+      amount: 30000,
       currency: 'JPY',
-      amountFormatted: 3000,
+      amountFormatted: 30000,
       status: SubscriptionStatus.Current,
       threeDs: {
         mode: SubscriptionThreeDsMode.Normal,
@@ -92,7 +92,7 @@ const subscriptionList: SubscriptionList = {
       installmentPlan: {
         planType: CombinedPlanType.FixedCycleAmount,
         fixedCycles: null,
-        fixedCyclesAmount: 30000,
+        fixedCyclesAmount: 3000,
         additionalProperties: {
           'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
         },

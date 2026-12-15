@@ -34,7 +34,7 @@ export interface MerchantWebhookCardConfiguration {
   allowedCountriesByIp?: string[] | null;
   /** Allows cards issued outside the primary operating country. */
   foreignCardsAllowed?: boolean | null;
-  /** Rejects card charges from previously unseen customer email addresses. */
+  /** Rejects a card charge when the same card was previously used with a different email address. */
   failOnNewEmail?: boolean | null;
   /** Maximum number of cards allowed per customer context. */
   cardLimit?: number | null;

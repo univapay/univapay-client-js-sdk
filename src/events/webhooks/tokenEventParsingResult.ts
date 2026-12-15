@@ -23,7 +23,6 @@ const discriminatorMap = {
   'token_updated': tokenWebhookEventSchema,
   'token_three_ds_updated': tokenWebhookEventSchema,
   'token_cvv_auth_updated': tokenWebhookEventSchema,
-  'token_cvv_auth_check_updated': tokenWebhookEventSchema,
   'token_replaced': tokenWebhookEventSchema,
   'recurring_token_deleted': tokenWebhookEventSchema,
 };

@@ -13,10 +13,6 @@ import {
   CursorDirectionQuery,
   cursorDirectionQuerySchema,
 } from '../models/cursorDirectionQuery.js';
-import {
-  EnableTokenThreeDsRequest,
-  enableTokenThreeDsRequestSchema,
-} from '../models/enableTokenThreeDsRequest.js';
 import { ModeQuery, modeQuerySchema } from '../models/modeQuery.js';
 import {
   ThreeDsIssuerToken,
@@ -136,8 +132,7 @@ export class TransactionTokensApi extends BaseApi {
    * @param search           Case-insensitive free-text search.
    * @param customerId       Filter by customer ID.
    * @param type             Filter by token type. `one_time` tokens are excluded from
-   *                                                         listings and cannot be filtered on; filtering to
-   *                                                         `recurring` requires the App Token Secret.
+   *                                                         listings and cannot be filtered on.
    * @param mode             Filter by environment mode.
    * @param active           Filter recurring tokens by whether they are still active.
    * @param limit            Maximum number of resources to return in one page.
@@ -242,8 +237,7 @@ export class TransactionTokensApi extends BaseApi {
    * @param search           Case-insensitive free-text search.
    * @param customerId       Filter by customer ID.
    * @param type             Filter by token type. `one_time` tokens are excluded from
-   *                                                         listings and cannot be filtered on; filtering to
-   *                                                         `recurring` requires the App Token Secret.
+   *                                                         listings and cannot be filtered on.
    * @param mode             Filter by environment mode.
    * @param active           Filter recurring tokens by whether they are still active.
    * @param limit            Maximum number of resources to return in one page.
@@ -436,8 +430,9 @@ export class TransactionTokensApi extends BaseApi {
    * entirely new transaction token using Univapay's frontend integrations (**Link Form**, **Widget**, or
    * **Inline Form**). This allows Univapay to securely handle the customer's payment data without it
    * ever touching your servers.
-   * --- **Legacy Usage:** Updates CVV, Address, Email, or Card Details.  *Note: If updating only the CVV
-   * to resolve a `RECURRING_USAGE_REQUIRES_CVV` error, the application token secret is not required.*
+   * --- **Legacy Usage:** Updates the CVV, cardholder name, billing address, phone number, email, or
+   * metadata.  *Note: If updating only the CVV to resolve a `RECURRING_USAGE_REQUIRES_CVV` error, the
+   * application token secret is not required.*
    *
    * @param storeId         The unique identifier of the store.
    * @param id              The unique identifier of the resource.
@@ -602,175 +597,6 @@ export class TransactionTokensApi extends BaseApi {
     req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
     req.authenticate([{ jwtToken: true }]);
     return req.call(requestOptions);
-  }
-
-  /**
-   * Enables 3-D Secure on an existing `recurring` transaction token that was created without it. Only
-   * applies to `recurring` tokens; returns an error if 3DS is already enabled. After calling this
-   * endpoint, poll the token until `data.three_ds.status` becomes `awaiting`, then use the token 3DS
-   * issuer token endpoint to complete authentication.
-   *
-   * @param storeId         The unique identifier of the store.
-   * @param id              The unique identifier of the resource.
-   * @param idempotencyKey  An optional idempotency key to prevent double charges
-   *                                                            and duplicate operations. We recommend a randomly
-   *                                                            generated UUID (v4).
-   * @param body            Optional request payload. Omit entirely, or omit
-   *                                                            `redirect_endpoint`, if no redirect is needed.
-   * @return Response from the API call
-   */
-  async enableTokenThreeDs(
-    storeId: string,
-    id: string,
-    idempotencyKey?: string,
-    body?: EnableTokenThreeDsRequest,
-    requestOptions?: RequestOptions
-  ): Promise<ApiResponse<TransactionToken>> {
-    const req = this.createRequest('POST');
-    const mapped = req.prepareArgs({
-      storeId: [storeId, string()],
-      id: [id, string()],
-      idempotencyKey: [idempotencyKey, optional(string())],
-      body: [body, optional(enableTokenThreeDsRequestSchema)],
-    });
-    req.header('Content-Type', 'application/json');
-    req.header('Idempotency-Key', mapped.idempotencyKey);
-    req.json(mapped.body);
-    req.appendTemplatePath`/stores/${mapped.storeId}/tokens/${mapped.id}/three_ds`;
-    req.throwOn(
-      400,
-      ExternalApiError,
-      true,
-      'HTTP 400 Bad Request: {$response.body#/code}'
-    );
-    req.throwOn(
-      401,
-      ExternalApiError,
-      true,
-      'HTTP 401 Unauthorized: {$response.body#/code}'
-    );
-    req.throwOn(
-      403,
-      ExternalApiError,
-      true,
-      'HTTP 403 Forbidden: {$response.body#/code}'
-    );
-    req.throwOn(
-      404,
-      ExternalApiError,
-      true,
-      'HTTP 404 Not Found: {$response.body#/code}'
-    );
-    req.throwOn(
-      429,
-      ApiError,
-      true,
-      'HTTP 429 Rate Limited: {$response.body#/code}'
-    );
-    req.throwOn(
-      409,
-      ApiError,
-      true,
-      'HTTP 409 Conflict: {$response.body#/code}'
-    );
-    req.throwOn(
-      500,
-      ApiError,
-      true,
-      'HTTP 500 Server Error: {$response.body#/code}'
-    );
-    req.throwOn(
-      503,
-      ApiError,
-      true,
-      'HTTP 503 Unavailable: {$response.body#/code}'
-    );
-    req.throwOn(
-      504,
-      ApiError,
-      true,
-      'HTTP 504 Timeout: {$response.body#/code}'
-    );
-    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
-    req.authenticate([{ jwtToken: true }]);
-    return req.callAsJson(transactionTokenSchema, requestOptions);
-  }
-
-  /**
-   * Disables 3-D Secure on an existing `recurring` transaction token. Only applies to `recurring` tokens.
-   *
-   * @param storeId The unique identifier of the store.
-   * @param id      The unique identifier of the resource.
-   * @return Response from the API call
-   */
-  async disableTokenThreeDs(
-    storeId: string,
-    id: string,
-    requestOptions?: RequestOptions
-  ): Promise<ApiResponse<TransactionToken>> {
-    const req = this.createRequest('DELETE');
-    const mapped = req.prepareArgs({
-      storeId: [storeId, string()],
-      id: [id, string()],
-    });
-    req.appendTemplatePath`/stores/${mapped.storeId}/tokens/${mapped.id}/three_ds`;
-    req.throwOn(
-      400,
-      ExternalApiError,
-      true,
-      'HTTP 400 Bad Request: {$response.body#/code}'
-    );
-    req.throwOn(
-      401,
-      ExternalApiError,
-      true,
-      'HTTP 401 Unauthorized: {$response.body#/code}'
-    );
-    req.throwOn(
-      403,
-      ExternalApiError,
-      true,
-      'HTTP 403 Forbidden: {$response.body#/code}'
-    );
-    req.throwOn(
-      404,
-      ExternalApiError,
-      true,
-      'HTTP 404 Not Found: {$response.body#/code}'
-    );
-    req.throwOn(
-      429,
-      ApiError,
-      true,
-      'HTTP 429 Rate Limited: {$response.body#/code}'
-    );
-    req.throwOn(
-      409,
-      ApiError,
-      true,
-      'HTTP 409 Conflict: {$response.body#/code}'
-    );
-    req.throwOn(
-      500,
-      ApiError,
-      true,
-      'HTTP 500 Server Error: {$response.body#/code}'
-    );
-    req.throwOn(
-      503,
-      ApiError,
-      true,
-      'HTTP 503 Unavailable: {$response.body#/code}'
-    );
-    req.throwOn(
-      504,
-      ApiError,
-      true,
-      'HTTP 504 Timeout: {$response.body#/code}'
-    );
-    req.defaultToError(ApiError, 'HTTP {$statusCode}: {$response.body#/code}');
-    req.authenticate([{ jwtToken: true }]);
-    return req.callAsJson(transactionTokenSchema, requestOptions);
   }
 
   /**

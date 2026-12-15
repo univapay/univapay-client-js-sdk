@@ -20,8 +20,6 @@ export interface TokenCreateBankTransferData {
   expirationPeriod?: string;
   /** Time shift applied to the expiration, typically pushing it to the end of the day  in a specific timezone (e.g., '23:59:59+09:00'). */
   expirationTimeShift?: string;
-  /** The name of the customer initiating the transfer. */
-  name?: string;
   additionalProperties?: Record<string, unknown>;
 }
 
@@ -30,7 +28,6 @@ export const tokenCreateBankTransferDataSchema: Schema<TokenCreateBankTransferDa
     brand: ['brand', string()],
     expirationPeriod: ['expiration_period', optional(string())],
     expirationTimeShift: ['expiration_time_shift', optional(string())],
-    name: ['name', optional(string())],
   },
   'additionalProperties',
   optional(unknown())
