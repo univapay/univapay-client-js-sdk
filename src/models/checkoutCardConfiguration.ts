@@ -49,8 +49,6 @@ export interface CheckoutCardConfiguration {
   threeDsRequired?: boolean;
   /** Whether billing address data is required when running 3-D Secure. */
   threeDsAddressRequired?: boolean;
-  /** Whether privileged callers may request a 3-D Secure skip. */
-  threeDsSkipEnabled?: boolean;
   /** Whether a phone number is required when running 3-D Secure. */
   threeDsPhoneNumberRequired?: boolean;
   additionalProperties?: Record<string, unknown>;
@@ -93,7 +91,6 @@ export const checkoutCardConfigurationSchema: Schema<CheckoutCardConfiguration> 
           'three_ds_address_required',
           optional(boolean()),
         ],
-        threeDsSkipEnabled: ['three_ds_skip_enabled', optional(boolean())],
         threeDsPhoneNumberRequired: [
           'three_ds_phone_number_required',
           optional(boolean()),

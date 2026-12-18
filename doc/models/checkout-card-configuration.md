@@ -28,7 +28,6 @@ Card payment settings applied to checkout.
 | `allowDirectTokenCreation` | `boolean \| undefined` | Optional | Whether direct card token creation is allowed without a hosted capture flow. |
 | `threeDsRequired` | `boolean \| undefined` | Optional | Whether 3-D Secure is required for eligible card flows. |
 | `threeDsAddressRequired` | `boolean \| undefined` | Optional | Whether billing address data is required when running 3-D Secure. |
-| `threeDsSkipEnabled` | `boolean \| undefined` | Optional | Whether privileged callers may request a 3-D Secure skip. |
 | `threeDsPhoneNumberRequired` | `boolean \| undefined` | Optional | Whether a phone number is required when running 3-D Secure. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
@@ -48,7 +47,6 @@ const checkoutCardConfiguration: CheckoutCardConfiguration = {
   allowDirectTokenCreation: true,
   threeDsRequired: false,
   threeDsAddressRequired: false,
-  threeDsSkipEnabled: false,
   threeDsPhoneNumberRequired: true,
   additionalProperties: {
     'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }

@@ -108,12 +108,6 @@ describe('MerchantsApi', () => {
           prepaidEnabled: false,
           threeDsRequired: true,
         },
-        qrScanConfiguration: {
-          enabled: true,
-          forbiddenQrScanGateways: [
-            'wechat'
-          ],
-        },
         convenienceConfiguration: {
           enabled: true,
           expiration: 'P3D',

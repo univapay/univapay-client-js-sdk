@@ -36,10 +36,10 @@ We will assume that all requests are going to originate from a backend server th
 Run the following command from your project directory to install the package from npm:
 
 ```bash
-npm install univapay-client-sdk@1.2.5
+npm install univapay-client-sdk@1.2.6
 ```
 
-For additional package details, see the [Npm page for the univapay-client-sdk@1.2.5 npm](https://www.npmjs.com/package/univapay-client-sdk/v/1.2.5).
+For additional package details, see the [Npm page for the univapay-client-sdk@1.2.6 npm](https://www.npmjs.com/package/univapay-client-sdk/v/1.2.6).
 
 ## Test the SDK
 

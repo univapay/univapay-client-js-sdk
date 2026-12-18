@@ -27,7 +27,6 @@ Card payment settings.
 | `onlyDirectCurrency` | `boolean \| null \| undefined` | Optional | Limits card processing to direct-settlement currencies only. |
 | `threeDsRequired` | `boolean \| null \| undefined` | Optional | Requires 3-D Secure for eligible card flows. |
 | `threeDsAddressRequired` | `boolean \| null \| undefined` | Optional | Requires billing address data when running 3-D Secure. |
-| `threeDsSkipEnabled` | `boolean \| null \| undefined` | Optional | Allows privileged callers to request 3-D Secure skip mode. |
 | `allowDirectTokenCreation` | `boolean \| null \| undefined` | Optional | Allows direct card token creation without hosted capture flows. |
 | `threeDsPhoneNumberRequired` | `boolean \| null \| undefined` | Optional | Requires a phone number when running 3-D Secure. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |

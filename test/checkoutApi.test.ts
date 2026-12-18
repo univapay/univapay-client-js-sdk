@@ -55,7 +55,6 @@ describe('CheckoutApi', () => {
         allowDirectTokenCreation: true,
         threeDsRequired: false,
         threeDsAddressRequired: false,
-        threeDsSkipEnabled: false,
         threeDsPhoneNumberRequired: true,
       },
       subscriptionConfiguration: {
@@ -95,10 +94,6 @@ describe('CheckoutApi', () => {
         ecProducts: {
           enabled: false,
         },
-      },
-      qrScanConfiguration: {
-        enabled: true,
-        forbiddenQrScanGateways: null,
       },
       convenienceConfiguration: {
         enabled: true,
@@ -166,21 +161,6 @@ describe('CheckoutApi', () => {
           supportedCurrencies: null,
           cvvAuth: false,
           installmentCapable: true,
-          mcpCapable: false,
-          mcpOnly: false,
-        },
-        {
-          paymentType: CheckoutPaymentType.QrMerchant,
-          brand: 'alipay_merchant_qr',
-          qrBrand: 'alipay_merchant_qr',
-          dynamicInfo: false,
-          supportAuthCapture: false,
-          requiresFullName: false,
-          requiresCvv: false,
-          countriesAllowed: null,
-          supportedCurrencies: null,
-          cvvAuth: false,
-          installmentCapable: false,
           mcpCapable: false,
           mcpOnly: false,
         }

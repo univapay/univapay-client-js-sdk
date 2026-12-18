@@ -88,7 +88,7 @@ const subscription: Subscription = {
   mode: ChargeMode.Live,
   createdOn: '2024-06-26T01:51:28.627023Z',
   threeDs: {
-    mode: SubscriptionThreeDsMode.Normal,
+    mode: SubscriptionThreeDsMode.Force,
     redirectEndpoint: 'redirect_endpoint8',
     redirectId: '000023a4-0000-0000-0000-000000000000',
     additionalProperties: {

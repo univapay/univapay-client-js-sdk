@@ -30,14 +30,6 @@ import {
   PaidyTransactionToken,
   paidyTransactionTokenSchema,
 } from '../paidyTransactionToken.js';
-import {
-  QrMerchantTransactionToken,
-  qrMerchantTransactionTokenSchema,
-} from '../qrMerchantTransactionToken.js';
-import {
-  QrScanTransactionToken,
-  qrScanTransactionTokenSchema,
-} from '../qrScanTransactionToken.js';
 
 /** This is a container type for one-of types. */
 export type TransactionToken =
@@ -45,9 +37,7 @@ export type TransactionToken =
   | KonbiniTransactionToken
   | OnlineTransactionToken
   | BankTransferTransactionToken
-  | PaidyTransactionToken
-  | QrScanTransactionToken
-  | QrMerchantTransactionToken;
+  | PaidyTransactionToken;
 
 const discriminatorMap = {
   'card': cardTransactionTokenSchema,
@@ -55,8 +45,6 @@ const discriminatorMap = {
   'online': onlineTransactionTokenSchema,
   'bank_transfer': bankTransferTransactionTokenSchema,
   'paidy': paidyTransactionTokenSchema,
-  'qr_scan': qrScanTransactionTokenSchema,
-  'qr_merchant': qrMerchantTransactionTokenSchema,
 };
 
 export const transactionTokenSchema: Schema<TransactionToken> = lazy(() =>
@@ -67,8 +55,6 @@ export const transactionTokenSchema: Schema<TransactionToken> = lazy(() =>
       onlineTransactionTokenSchema,
       bankTransferTransactionTokenSchema,
       paidyTransactionTokenSchema,
-      qrScanTransactionTokenSchema,
-      qrMerchantTransactionTokenSchema,
     ],
     discriminatorMap,
     'payment_type'
@@ -132,27 +118,5 @@ export namespace TransactionToken {
     value: unknown
   ): value is PaidyTransactionToken {
     return isMappedValueValidForSchema(value, paidyTransactionTokenSchema);
-  }
-
-  /**
-   * Validation method to narrow down union type to QrScanTransactionToken type case.
-   *
-   * This is QrScanTransactionToken case.
-   */
-  export function isQrScanTransactionToken(
-    value: unknown
-  ): value is QrScanTransactionToken {
-    return isMappedValueValidForSchema(value, qrScanTransactionTokenSchema);
-  }
-
-  /**
-   * Validation method to narrow down union type to QrMerchantTransactionToken type case.
-   *
-   * This is QrMerchantTransactionToken case.
-   */
-  export function isQrMerchantTransactionToken(
-    value: unknown
-  ): value is QrMerchantTransactionToken {
-    return isMappedValueValidForSchema(value, qrMerchantTransactionTokenSchema);
   }
 }

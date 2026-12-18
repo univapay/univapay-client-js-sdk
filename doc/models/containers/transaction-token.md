@@ -16,8 +16,6 @@ Stored transaction token resource. `payment_type` discriminates which variant ap
 | [`OnlineTransactionToken`](../../../doc/models/online-transaction-token.md) |
 | [`BankTransferTransactionToken`](../../../doc/models/bank-transfer-transaction-token.md) |
 | [`PaidyTransactionToken`](../../../doc/models/paidy-transaction-token.md) |
-| [`QrScanTransactionToken`](../../../doc/models/qr-scan-transaction-token.md) |
-| [`QrMerchantTransactionToken`](../../../doc/models/qr-merchant-transaction-token.md) |
 
 ## CardTransactionToken
 
@@ -214,65 +212,6 @@ const value: TransactionToken = {
       city: 'Minato',
       state: 'Tokyo',
     },
-  },
-  id: '6426bbd2-17bd-41bf-883b-1fe970db48ee',
-  storeId: 'fc264608-9a9e-495e-844e-a08129a81af4',
-  email: 'test@univapay.com',
-  active: true,
-  mode: TransactionTokenMode.Live,
-  type: TransactionTokenType.OneTime,
-  usageLimit: 'example',
-  confirmed: true,
-  metadata: {
-    'customer_id': 'cust_12345'
-  },
-  createdOn: '2026-04-09T07:35:50Z',
-  updatedOn: '2026-04-09T07:35:50Z',
-  lastUsedOn: '2026-04-09T07:35:50.000000Z',
-};
-```
-
-## QrScanTransactionToken
-
-### Initialization Code
-
-#### Example
-
-```ts
-const value: TransactionToken = {
-  paymentType: 'qr_scan',
-  data: {
-    brand: 'pay_pay',
-  },
-  id: '6426bbd2-17bd-41bf-883b-1fe970db48ee',
-  storeId: 'fc264608-9a9e-495e-844e-a08129a81af4',
-  email: 'test@univapay.com',
-  active: true,
-  mode: TransactionTokenMode.Live,
-  type: TransactionTokenType.OneTime,
-  usageLimit: 'example',
-  confirmed: true,
-  metadata: {
-    'customer_id': 'cust_12345'
-  },
-  createdOn: '2026-04-09T07:35:50Z',
-  updatedOn: '2026-04-09T07:35:50Z',
-  lastUsedOn: '2026-04-09T07:35:50.000000Z',
-};
-```
-
-## QrMerchantTransactionToken
-
-### Initialization Code
-
-#### Example
-
-```ts
-const value: TransactionToken = {
-  paymentType: 'qr_merchant',
-  data: {
-    qrImageUrl: '71001234567890202604141200450',
-    brand: 'pay_pay_merchant',
   },
   id: '6426bbd2-17bd-41bf-883b-1fe970db48ee',
   storeId: 'fc264608-9a9e-495e-844e-a08129a81af4',

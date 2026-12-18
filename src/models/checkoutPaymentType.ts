@@ -11,8 +11,6 @@ import { Schema, stringEnum } from '../schema.js';
  */
 export enum CheckoutPaymentType {
   Card = 'card',
-  QrScan = 'qr_scan',
-  QrMerchant = 'qr_merchant',
   Konbini = 'konbini',
   ApplePay = 'apple_pay',
   Paidy = 'paidy',

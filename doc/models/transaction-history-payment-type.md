@@ -12,8 +12,6 @@ The payment method used for the underlying charge.
 | Name |
 |  --- |
 | `Card` |
-| `QrScan` |
-| `QrMerchant` |
 | `Konbini` |
 | `ApplePay` |
 | `Paidy` |
@@ -25,6 +23,6 @@ The payment method used for the underlying charge.
 ```ts
 import { TransactionHistoryPaymentType } from 'univapay-client-sdk';
 
-const transactionHistoryPaymentType = TransactionHistoryPaymentType.QrMerchant;
+const transactionHistoryPaymentType = TransactionHistoryPaymentType.ApplePay;
 ```
 

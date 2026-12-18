@@ -44,10 +44,6 @@ import {
   checkoutPaidyConfigurationSchema,
 } from './checkoutPaidyConfiguration.js';
 import {
-  CheckoutQrScanConfiguration,
-  checkoutQrScanConfigurationSchema,
-} from './checkoutQrScanConfiguration.js';
-import {
   CheckoutRecurringTokenPrivilege,
   checkoutRecurringTokenPrivilegeSchema,
 } from './checkoutRecurringTokenPrivilege.js';
@@ -87,8 +83,6 @@ export interface CheckoutInfo {
   subscriptionPlanConfiguration?: CheckoutSubscriptionPlanConfiguration;
   /** EC checkout feature toggles for hosted email receipts and product line items. */
   checkoutConfiguration?: CheckoutEcConfiguration;
-  /** QR-scan (CPM) payment settings applied to checkout. */
-  qrScanConfiguration?: CheckoutQrScanConfiguration;
   /** Convenience-store (konbini) payment settings applied to checkout. */
   convenienceConfiguration?: CheckoutConvenienceConfiguration;
   /** Paidy payment feature toggle. */
@@ -138,10 +132,6 @@ export const checkoutInfoSchema: Schema<CheckoutInfo> = lazy(() =>
       checkoutConfiguration: [
         'checkout_configuration',
         optional(checkoutEcConfigurationSchema),
-      ],
-      qrScanConfiguration: [
-        'qr_scan_configuration',
-        optional(checkoutQrScanConfigurationSchema),
       ],
       convenienceConfiguration: [
         'convenience_configuration',

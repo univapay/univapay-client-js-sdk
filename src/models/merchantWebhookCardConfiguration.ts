@@ -46,8 +46,6 @@ export interface MerchantWebhookCardConfiguration {
   threeDsRequired?: boolean | null;
   /** Requires billing address data when running 3-D Secure. */
   threeDsAddressRequired?: boolean | null;
-  /** Allows privileged callers to request 3-D Secure skip mode. */
-  threeDsSkipEnabled?: boolean | null;
   /** Allows direct card token creation without hosted capture flows. */
   allowDirectTokenCreation?: boolean | null;
   /** Requires a phone number when running 3-D Secure. */
@@ -87,10 +85,6 @@ export const merchantWebhookCardConfigurationSchema: Schema<MerchantWebhookCardC
     threeDsRequired: ['three_ds_required', optional(nullable(boolean()))],
     threeDsAddressRequired: [
       'three_ds_address_required',
-      optional(nullable(boolean())),
-    ],
-    threeDsSkipEnabled: [
-      'three_ds_skip_enabled',
       optional(nullable(boolean())),
     ],
     allowDirectTokenCreation: [

@@ -21,7 +21,6 @@ Merchant/store checkout configuration: enabled payment methods and their limits,
 | `installmentsConfiguration` | [`CheckoutInstallmentsConfiguration \| undefined`](../../doc/models/checkout-installments-configuration.md) | Optional | Installment plan configuration applied to checkout. |
 | `subscriptionPlanConfiguration` | [`CheckoutSubscriptionPlanConfiguration \| undefined`](../../doc/models/checkout-subscription-plan-configuration.md) | Optional | Univapay-side subscription plan configuration applied to checkout. |
 | `checkoutConfiguration` | [`CheckoutEcConfiguration \| undefined`](../../doc/models/checkout-ec-configuration.md) | Optional | EC checkout feature toggles for hosted email receipts and product line items. |
-| `qrScanConfiguration` | [`CheckoutQrScanConfiguration \| undefined`](../../doc/models/checkout-qr-scan-configuration.md) | Optional | QR-scan (CPM) payment settings applied to checkout. |
 | `convenienceConfiguration` | [`CheckoutConvenienceConfiguration \| undefined`](../../doc/models/checkout-convenience-configuration.md) | Optional | Convenience-store (konbini) payment settings applied to checkout. |
 | `paidyConfiguration` | [`CheckoutPaidyConfiguration \| undefined`](../../doc/models/checkout-paidy-configuration.md) | Optional | Paidy payment feature toggle. |
 | `paidyPublicKey` | `string \| null \| undefined` | Optional | Public key used to initialize the Paidy widget. `null` when Paidy is not configured for this store. |
@@ -68,7 +67,6 @@ const checkoutInfo: CheckoutInfo = {
       paymentType: CheckoutPaymentType.Card,
       brand: 'visa',
       cardBrand: 'visa',
-      qrBrand: 'qr_brand4',
       onlineBrand: 'online_brand2',
       dynamicInfo: false,
       supportAuthCapture: true,
@@ -78,26 +76,6 @@ const checkoutInfo: CheckoutInfo = {
       supportedCurrencies: null,
       cvvAuth: false,
       installmentCapable: true,
-      mcpCapable: false,
-      mcpOnly: false,
-      additionalProperties: {
-        'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
-      },
-    },
-    {
-      paymentType: CheckoutPaymentType.QrMerchant,
-      brand: 'alipay_merchant_qr',
-      cardBrand: 'card_brand4',
-      qrBrand: 'alipay_merchant_qr',
-      onlineBrand: 'online_brand2',
-      dynamicInfo: false,
-      supportAuthCapture: false,
-      requiresFullName: false,
-      requiresCvv: false,
-      countriesAllowed: null,
-      supportedCurrencies: null,
-      cvvAuth: false,
-      installmentCapable: false,
       mcpCapable: false,
       mcpOnly: false,
       additionalProperties: {

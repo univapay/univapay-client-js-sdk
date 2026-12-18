@@ -14,8 +14,6 @@
 | `Normal` |
 | `Require` |
 | `Force` |
-| `Skip` |
-| `IfAvailable` |
 | `Provided` |
 
 ## Example
@@ -23,6 +21,6 @@
 ```ts
 import { SubscriptionThreeDsMode } from 'univapay-client-sdk';
 
-const subscriptionThreeDsMode = SubscriptionThreeDsMode.IfAvailable;
+const subscriptionThreeDsMode = SubscriptionThreeDsMode.Force;
 ```
 

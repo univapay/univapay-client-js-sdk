@@ -110,7 +110,6 @@ export type { CheckoutMoneyAmount } from './models/checkoutMoneyAmount.js';
 export type { CheckoutOnlineConfiguration } from './models/checkoutOnlineConfiguration.js';
 export type { CheckoutPaidyConfiguration } from './models/checkoutPaidyConfiguration.js';
 export { CheckoutPaymentType } from './models/checkoutPaymentType.js';
-export type { CheckoutQrScanConfiguration } from './models/checkoutQrScanConfiguration.js';
 export { CheckoutRecurringTokenPrivilege } from './models/checkoutRecurringTokenPrivilege.js';
 export type { CheckoutSubscriptionConfiguration } from './models/checkoutSubscriptionConfiguration.js';
 export type { CheckoutSubscriptionPlanConfiguration } from './models/checkoutSubscriptionPlanConfiguration.js';
@@ -163,8 +162,6 @@ export type { MerchantWebhookLimitRefundBySalesConfiguration } from './models/me
 export type { MerchantWebhookMoneyAmount } from './models/merchantWebhookMoneyAmount.js';
 export type { MerchantWebhookOnlineConfiguration } from './models/merchantWebhookOnlineConfiguration.js';
 export type { MerchantWebhookPaidyConfiguration } from './models/merchantWebhookPaidyConfiguration.js';
-export type { MerchantWebhookQrMerchantConfiguration } from './models/merchantWebhookQrMerchantConfiguration.js';
-export type { MerchantWebhookQrScanConfiguration } from './models/merchantWebhookQrScanConfiguration.js';
 export type { MerchantWebhookRecurringCvvConfirmationConfig } from './models/merchantWebhookRecurringCvvConfirmationConfig.js';
 export type { MerchantWebhookRecurringTokenConfiguration } from './models/merchantWebhookRecurringTokenConfiguration.js';
 export type { MerchantWebhookSecurityConfiguration } from './models/merchantWebhookSecurityConfiguration.js';
@@ -177,8 +174,6 @@ export type { OnlineTransactionToken } from './models/onlineTransactionToken.js'
 export type { PaidyTransactionToken } from './models/paidyTransactionToken.js';
 export type { PaymentError } from './models/paymentError.js';
 export { PlanSettingsType } from './models/planSettingsType.js';
-export type { QrMerchantTransactionToken } from './models/qrMerchantTransactionToken.js';
-export type { QrScanTransactionToken } from './models/qrScanTransactionToken.js';
 export type { RecurringCvvConfirmation } from './models/recurringCvvConfirmation.js';
 export type { Refund } from './models/refund.js';
 export type { RefundCreateRequest } from './models/refundCreateRequest.js';
@@ -252,8 +247,6 @@ export type { TokenResponseOnlineData } from './models/tokenResponseOnlineData.j
 export type { TokenResponsePaidyData } from './models/tokenResponsePaidyData.js';
 export type { TokenResponsePaidyDataShippingAddress } from './models/tokenResponsePaidyDataShippingAddress.js';
 export type { TokenResponsePhoneNumber } from './models/tokenResponsePhoneNumber.js';
-export type { TokenResponseQrMerchantData } from './models/tokenResponseQrMerchantData.js';
-export type { TokenResponseQrScanData } from './models/tokenResponseQrScanData.js';
 export type { TokenWebhookEvent } from './models/tokenWebhookEvent.js';
 export { TransactionHistoryChargeType } from './models/transactionHistoryChargeType.js';
 export type { TransactionHistoryItem } from './models/transactionHistoryItem.js';

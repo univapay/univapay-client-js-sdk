@@ -57,14 +57,6 @@ import {
   merchantWebhookPaidyConfigurationSchema,
 } from './merchantWebhookPaidyConfiguration.js';
 import {
-  MerchantWebhookQrMerchantConfiguration,
-  merchantWebhookQrMerchantConfigurationSchema,
-} from './merchantWebhookQrMerchantConfiguration.js';
-import {
-  MerchantWebhookQrScanConfiguration,
-  merchantWebhookQrScanConfigurationSchema,
-} from './merchantWebhookQrScanConfiguration.js';
-import {
   MerchantWebhookRecurringTokenConfiguration,
   merchantWebhookRecurringTokenConfigurationSchema,
 } from './merchantWebhookRecurringTokenConfiguration.js';
@@ -133,14 +125,10 @@ export interface MerchantWebhookConfiguration {
   descriptorProvidedConfiguration?: boolean | null;
   /** Card payment settings. */
   cardConfiguration?: MerchantWebhookCardConfiguration;
-  /** QR scan payment settings. */
-  qrScanConfiguration?: MerchantWebhookQrScanConfiguration;
   /** Convenience-store payment settings. */
   convenienceConfiguration?: MerchantWebhookConvenienceConfiguration;
   /** Paidy payment settings. */
   paidyConfiguration?: MerchantWebhookPaidyConfiguration;
-  /** QR merchant payment settings. */
-  qrMerchantConfiguration?: MerchantWebhookQrMerchantConfiguration;
   /** Online payment settings. */
   onlineConfiguration?: MerchantWebhookOnlineConfiguration;
   /** Bank transfer payment settings. */
@@ -225,10 +213,6 @@ export const merchantWebhookConfigurationSchema: Schema<MerchantWebhookConfigura
           'card_configuration',
           optional(merchantWebhookCardConfigurationSchema),
         ],
-        qrScanConfiguration: [
-          'qr_scan_configuration',
-          optional(merchantWebhookQrScanConfigurationSchema),
-        ],
         convenienceConfiguration: [
           'convenience_configuration',
           optional(merchantWebhookConvenienceConfigurationSchema),
@@ -236,10 +220,6 @@ export const merchantWebhookConfigurationSchema: Schema<MerchantWebhookConfigura
         paidyConfiguration: [
           'paidy_configuration',
           optional(merchantWebhookPaidyConfigurationSchema),
-        ],
-        qrMerchantConfiguration: [
-          'qr_merchant_configuration',
-          optional(merchantWebhookQrMerchantConfigurationSchema),
         ],
         onlineConfiguration: [
           'online_configuration',

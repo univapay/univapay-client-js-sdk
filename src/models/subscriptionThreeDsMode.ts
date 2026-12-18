@@ -13,8 +13,6 @@ export enum SubscriptionThreeDsMode {
   Normal = 'normal',
   Require = 'require',
   Force = 'force',
-  Skip = 'skip',
-  IfAvailable = 'if_available',
   Provided = 'provided',
 }
 

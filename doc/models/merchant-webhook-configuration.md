@@ -34,10 +34,8 @@ Merchant configuration object as serialized by the backend.
 | `customerManagementConfiguration` | [`MerchantWebhookCustomerManagementConfiguration \| undefined`](../../doc/models/merchant-webhook-customer-management-configuration.md) | Optional | Customer-management defaults. |
 | `descriptorProvidedConfiguration` | `boolean \| null \| undefined` | Optional | Whether statement descriptors can be provided by merchants. |
 | `cardConfiguration` | [`MerchantWebhookCardConfiguration \| undefined`](../../doc/models/merchant-webhook-card-configuration.md) | Optional | Card payment settings. |
-| `qrScanConfiguration` | [`MerchantWebhookQrScanConfiguration \| undefined`](../../doc/models/merchant-webhook-qr-scan-configuration.md) | Optional | QR scan payment settings. |
 | `convenienceConfiguration` | [`MerchantWebhookConvenienceConfiguration \| undefined`](../../doc/models/merchant-webhook-convenience-configuration.md) | Optional | Convenience-store payment settings. |
 | `paidyConfiguration` | [`MerchantWebhookPaidyConfiguration \| undefined`](../../doc/models/merchant-webhook-paidy-configuration.md) | Optional | Paidy payment settings. |
-| `qrMerchantConfiguration` | [`MerchantWebhookQrMerchantConfiguration \| undefined`](../../doc/models/merchant-webhook-qr-merchant-configuration.md) | Optional | QR merchant payment settings. |
 | `onlineConfiguration` | [`MerchantWebhookOnlineConfiguration \| undefined`](../../doc/models/merchant-webhook-online-configuration.md) | Optional | Online payment settings. |
 | `bankTransferConfiguration` | [`MerchantWebhookBankTransferConfiguration \| undefined`](../../doc/models/merchant-webhook-bank-transfer-configuration.md) | Optional | Bank transfer payment settings. |
 | `platformCredentialsEnabled` | `boolean \| null \| undefined` | Optional | Whether platform credentials are enabled. |
@@ -179,20 +177,11 @@ const merchantWebhookConfiguration: MerchantWebhookConfiguration = {
     threeDsRequired: true,
     allowDirectTokenCreation: false,
   },
-  qrScanConfiguration: {
-    enabled: true,
-    forbiddenQrScanGateways: [
-      'wechat'
-    ],
-  },
   convenienceConfiguration: {
     enabled: true,
     expiration: 'P3D',
   },
   paidyConfiguration: {
-    enabled: false,
-  },
-  qrMerchantConfiguration: {
     enabled: false,
   },
   onlineConfiguration: {
